@@ -1,0 +1,32 @@
+project: pricewise-ghana
+random_seed: 42
+
+data:
+  source: WFP Ghana - Food Prices (HDX)
+  licence: CC BY-IGO
+  raw_path: data/raw/wfp_food_prices_gha.csv
+  price_type: Wholesale
+  min_history_years: 10        # keep series with >= 10 years of monthly wholesale prices
+  crops: [maize, local rice, cassava, yam]
+  n_markets_target: 12
+  # Two recording methods overlap 2019-2020; flag per row, never merge silently.
+  source_switch:
+    market_prices: [2006, 2020]
+    wfp_aggregates: [2019, 2023]
+
+gaps:
+  fill_with_future_values: false   # hard rule
+  flag_column: is_gap
+
+targets:
+  regression: next_month_price_ghs_kg
+  classification:
+    name: rise_gt_10pct
+    threshold: 0.10
+
+splits:
+  scheme: time_ordered           # no shuffling
+  # Fill in cut dates after EDA, before any modelling.
+  train_end: null
+  validation_end: null
+  test_start: null

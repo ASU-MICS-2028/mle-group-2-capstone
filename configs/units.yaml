@@ -1,0 +1,13 @@
+# Conversion factors to kilograms. Every conversion applied is logged to
+# data/processed/unit_conversions.csv (commodity, market, original unit, factor, rows affected).
+# Values marked TODO must be confirmed from the data's unit labels and WFP notes before use.
+target_unit: kg
+currency: GHS
+
+to_kg:
+  KG: 1.0
+  100 KG: 100.0
+  50 KG: 50.0
+  # Commodity-specific units (bag, tuber, etc.): fill in after inspecting raw unit labels.
+  # Example: {commodity: maize, unit: "Bag (100 kg)", factor: 100.0}
+  commodity_specific: []   # TODO

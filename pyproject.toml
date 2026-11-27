@@ -1,0 +1,18 @@
+[project]
+name = "pricewise"
+version = "0.1.0"
+description = "PriceWise Ghana: staple price forecasting and sell-or-hold signal"
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100

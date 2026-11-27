@@ -1,0 +1,12 @@
+# Error costs in GHS per 100-kg bag. Set BEFORE choosing the warning threshold.
+# A false "hold" (told to hold, price did not rise) costs more than a missed rise.
+# Placeholder values: replace with team-agreed estimates and document the reasoning
+# in the report.
+unit: GHS_per_100kg_bag
+
+false_hold:        # predicted rise, no rise: storage + spoilage + delayed cash
+  storage: null
+  spoilage: null
+  delayed_cash: null
+missed_rise:       # predicted no rise, price rose >10%: forgone gain
+  forgone_gain: null
