@@ -69,3 +69,19 @@ market-months that have both units, use a sourced published figure, or drop yam.
 **Decisions pending:** yam conversion, the "10 years" definition, Python 3.11 (not installed on
 this machine; CI will use 3.11).
 **Next:** Build download and cleaning once the team answers.
+
+### 2026-12-03 - Tooling and data download (Perfect, branch feat/data-download-clean)
+**What we did:** Added a GitHub Actions workflow (Python 3.11, installs `requirements.txt`, runs
+ruff and pytest on every pull request). Wrote `download.py`: it fetches the HDX CSV, saves it to
+`data/raw/` (gitignored) and writes `data/MANIFEST.json` (URL, UTC time, SHA-256, size) which is
+committed so everyone can check they hold the same file. Added tests that need no network.
+**Challenges:** The pinned versions had been resolved on Python 3.12, and `numpy==2.5.5` does not
+exist for Python 3.11, so CI would have failed. Python 3.11 is not installed on the machine, so
+we resolved the pins for 3.11 with pip's dry-run resolver (numpy 2.4.6, pandas 3.1.2,
+scipy 1.17.1, streamlit 1.68.0; the rest unchanged) and set `requires-python >= 3.11`.
+Ruff also flagged two style issues in the first draft of `download.py`; fixed.
+**How we resolved it:** Local checks run on Python 3.13 with the new pins (3 tests pass, ruff
+clean). The first CI run on 3.11 is the real confirmation of the 3.11 pins.
+**Evidence:** `data/MANIFEST.json`: sha256 74921b44...38d2b1, 5,209,649 bytes, downloaded
+2026-12-03T14:59:30Z.
+**Next:** `clean.py`, blocked on the team's answers about yam units and the "10 years" rule.
