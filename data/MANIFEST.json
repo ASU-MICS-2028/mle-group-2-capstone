@@ -1,0 +1,9 @@
+{
+  "source": "WFP Ghana - Food Prices (HDX)",
+  "licence": "CC BY-IGO",
+  "url": "https://data.humdata.org/dataset/626e809c-c4fc-467b-a60c-129acb5e9320/resource/e877350b-146f-4fa7-8690-db9605eea78c/download/wfp_food_prices_gha.csv",
+  "raw_file": "wfp_food_prices_gha.csv",
+  "downloaded_utc": "2026-12-03T14:59:30Z",
+  "sha256": "74921b441ccba8254a61e238ea517129c70db480744e74ca7f78e4c89f38d2b1",
+  "bytes": 5209649
+}

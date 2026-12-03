@@ -2,7 +2,7 @@
 name = "pricewise"
 version = "0.1.0"
 description = "PriceWise Ghana: staple price forecasting and sell-or-hold signal"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 [build-system]
 requires = ["setuptools>=61"]
