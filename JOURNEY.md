@@ -165,3 +165,15 @@ fitted per training window) and 4 tests. Collected the explanations in `docs/les
 `git fetch` followed by `git merge --ff-only origin/main` worked.
 **Note:** Bernard's area; Bernard should review (D-12).
 **Next:** seasonal-naive baseline with MAE, RMSE, MASE.
+
+### 2026-12-04 - Baseline running (Perfect, branch feat/baseline)
+**What we did:** Wrote `evaluate.py` (`make baseline`), `models/baselines.py`, docstring stubs for
+SARIMA, ridge/lasso, random forest and LightGBM, and 3 tests. Added lesson 6.
+**Results (walk-forward folds, 1,487 rows):** seasonal naive MAE 0.836, RMSE 1.321, MASE(m=12)
+2.866; last value MAE 0.358, RMSE 0.777, MASE(m=12) 1.242. Holdout not scored.
+**Challenges / findings:** The proposed baseline is much weaker than simply repeating last
+month's price. We report both and propose last value as the bar (D-13). MASE is well above 1
+partly because misses in cedis grow with prices. One lint error (string joining) fixed.
+**Note:** Henry's area; Henry should review. Mid-check items (data, EDA via data check, baseline)
+are now running; a fuller EDA with charts is still missing.
+**Next:** models, rise warning with cedi costs, app, report.
