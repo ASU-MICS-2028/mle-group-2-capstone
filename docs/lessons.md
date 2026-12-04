@@ -12,7 +12,7 @@ bottom. The history of what we did is in `../JOURNEY.md`; decisions are in `deci
 | 3 | 2026-12-04 | Inflation | - | open decision |
 | 4 | 2026-12-04 | Features and leakage | `features.py` | yes |
 | 5 | 2026-12-04 | Testing fairly | `splits.py` | yes |
-| 6 | 2026-12-04 | Baseline and error measures | `evaluate.py` | not yet |
+| 6 | 2026-12-04 | Baseline and error measures | `evaluate.py` | yes |
 
 ---
 
@@ -87,8 +87,31 @@ the same way.
 - Likely question: "Why five rounds?" One year could be lucky or unlucky; five show how steady
   the model is, and each covers all seasons.
 
-## Lesson 6 - Baseline and error measures (2026-12-04, preview; not built yet)
-**Seasonal-naive:** next June equals last June. Any model must beat it.
-- **MAE:** average miss in cedis.
-- **RMSE:** like MAE, but big misses count more.
-- **MASE:** our error compared with a simple reference forecast; below 1 beats the reference.
+## Lesson 6 - Baseline and error measures (2026-12-04)
+A **baseline** is the simplest sensible guess; a clever model must beat it.
+- **Seasonal naive:** next June equals last June.
+- **Last value (reference):** June equals May.
+
+Scores: **MAE** is the average miss in GHS/kg. **RMSE** is similar but punishes big misses.
+**MASE** divides each miss by the typical miss of a naive forecast on that series' *past*
+(here the seasonal one, m=12); below 1 is better than that past level, above 1 worse.
+
+Results over the five walk-forward rounds, 1,487 test rows (`reports/baseline.md`):
+
+| Forecast | MAE | RMSE | MASE (m=12) |
+|---|---|---|---|
+| Seasonal naive | 0.836 | 1.321 | 2.866 |
+| Last value | 0.358 | 0.777 | 1.242 |
+
+- **Last value beats seasonal naive by a wide margin.** Prices have risen so much that last
+  year's price is badly out of date; last month's is much closer.
+- MASE above 1: recent misses are bigger than past ones, as expected when prices (and so misses
+  in cedis) grow.
+- RMSE well above MAE: some very large misses.
+- Cassava is hardest for seasonal naive (MASE 4.771).
+- Say it: "Our required baseline misses by about 0.84 cedis per kilo; simply repeating last
+  month misses by 0.36, so that is the real bar our models must beat."
+- Likely question: "Why report a baseline that loses?" It is the agreed starting point, and
+  showing a tougher reference keeps us honest.
+- Limits: the final year has not been scored. 363 test rows were left out because they lack the
+  price 1 or 12 months earlier. No rise-warning scores or cedi costs yet.

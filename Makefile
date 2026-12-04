@@ -1,7 +1,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: data check features test app lint
+.PHONY: data check features baseline test app lint
 
 data:        ## download + clean -> data/processed/panel.csv
 	$(PY) -m pricewise.download
@@ -12,6 +12,9 @@ check:       ## sanity report vs proposal -> reports/data_check.md
 
 features:    ## features + targets -> data/processed/features.csv
 	$(PY) -m pricewise.features
+
+baseline:    ## walk-forward baseline -> reports/baseline.md
+	$(PY) -m pricewise.evaluate
 
 test:
 	pytest -q
