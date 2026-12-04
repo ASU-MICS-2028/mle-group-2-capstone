@@ -39,6 +39,8 @@ Quality issues handled explicitly (see `docs/datasheet.md`):
    `data/processed/unit_conversions.csv` (factors live in `configs/units.yaml`).
 3. Missing months: flagged, never filled with future values.
 
+**New to the project?** Read [docs/lessons.md](docs/lessons.md) first.
+
 ## Repository layout
 
 ```

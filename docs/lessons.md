@@ -1,0 +1,94 @@
+# PriceWise lessons
+
+Plain-language notes so every team member can explain the system without AI. Each lesson is
+dated and numbers come from code in this repo unless marked *background*. Add new lessons at the
+bottom. The history of what we did is in `../JOURNEY.md`; decisions are in `decision_log.md`.
+
+| Lesson | Date | Topic | Code | Built? |
+|---|---|---|---|---|
+| 0 | 2026-11-27 | The problem | - | - |
+| 1 | 2026-12-04 | The data | `download.py` | yes |
+| 2 | 2026-12-04 | Cleaning and data problems | `clean.py`, `data_check.py` | yes |
+| 3 | 2026-12-04 | Inflation | - | open decision |
+| 4 | 2026-12-04 | Features and leakage | `features.py` | yes |
+| 5 | 2026-12-04 | Testing fairly | `splits.py` | yes |
+| 6 | 2026-12-04 | Baseline and error measures | `evaluate.py` | not yet |
+
+---
+
+## Lesson 0 - The problem (2026-11-27)
+A farmer group asks each month: sell now, or store and sell later? We forecast next month's
+wholesale price (GHS/kg) of maize, local rice, cassava and yam, and warn when a rise of more than
+10% looks likely.
+- **Regression** = predicting a number (the price).
+- **Classification** = predicting yes/no (will it rise more than 10%?).
+- Mistakes are not equal: telling someone to hold when the price does not rise costs storage,
+  spoilage and delayed cash. We will price both mistakes in GHS per 100 kg bag before choosing
+  the warning threshold (not done yet).
+
+## Lesson 1 - The data (2026-12-04)
+WFP Ghana food prices (HDX, licence CC BY-IGO): 39,038 rows, Jan 2006 - Jul 2023, 44 markets,
+26 commodities. One row is one price report. Real rows, Kumasi, Jan 2006, wholesale:
+
+| Crop | Sold as | GHS | GHS per kg |
+|---|---|---|---|
+| Cassava | 91 kg | 10.31 | 0.113 |
+| Maize | 100 kg | 25.40 | 0.254 |
+| Local rice | 50 kg | 33.06 | 0.661 |
+
+Bag sizes differ, so compare per kilo only. One crop in one market over time is a **series**.
+
+## Lesson 2 - Cleaning and data problems (2026-12-04)
+- Kept wholesale only, four crops, series with at least 120 observed months: **42 series, 12
+  markets**, 8,293 monthly rows, 995 missing months (flagged, never filled).
+- Each row records how WFP collected it (`source_method`).
+- Differences from our proposal: 39,038 vs 39,037 rows; 9 regions vs 8. We report them.
+- **Yam** is often priced per "100 Tubers". We estimated 2.39 kg per tuber from 41 months with
+  both units. The spread is wide (middle half 1.93-4.54), so this is weak; rows are flagged.
+- **Suspect 2023 prices:** some cassava and rice aggregates are implausibly high (Tema cassava,
+  Feb 2023: 4,718.95 GHS per "91 KG"). Not edited; the team must decide (D-7).
+
+## Lesson 3 - Inflation (2026-12-04)
+Median maize price, GHS/kg: 2006 0.18, 2010 0.42, 2015 1.37, 2020 1.60, 2022 4.11, 2023 5.56.
+*Background:* besides inflation, Ghana's 2007 redenomination removed four zeros from the cedi.
+- A model trained on cheap years can struggle with expensive ones. Proposed (not agreed, not
+  built): predict percentage change and convert back to cedis.
+- The ">10% rise" flag includes inflation. It means the cedi price jumps, not that a farmer is
+  better off in real terms.
+
+## Lesson 4 - Features and leakage (2026-12-04)
+A **feature** is a clue the model may see. We stand at the end of May to predict June:
+prices 1, 2 and 12 months back; average and volatility over the last 6 months; month, region,
+crop. **Leakage** is any clue that contains the answer or the future: great test scores, failure
+in real life.
+- 7,298 rows have a known answer; 5,799 have every clue. 22.3% of 6,935 scorable months rose
+  more than 10%.
+- Two tests guard against leakage. We removed a one-month shift on purpose and both failed.
+- Say it: "The model only sees information available before the month it predicts, and we have
+  a test that proves it."
+
+## Lesson 5 - Testing fairly (2026-12-04)
+Never shuffle time: that lets the model learn from the future. **Walk-forward** testing repeats
+the exam five times, moving one year each time. From `python -m pricewise.splits`:
+
+| Round | Learns from before | Tested on | Training rows | Test rows | Rises in test |
+|---|---|---|---|---|---|
+| 1 | Aug 2017 | Aug 2017 - Jul 2018 | 5,072 | 332 | 22.3% |
+| 2 | Aug 2018 | Aug 2018 - Jul 2019 | 5,404 | 331 | 16.6% |
+| 3 | Aug 2019 | Aug 2019 - Jul 2020 | 5,735 | 434 | 22.1% |
+| 4 | Aug 2020 | Aug 2020 - Jul 2021 | 6,169 | 395 | 25.1% |
+| 5 | Aug 2021 | Aug 2021 - Jul 2022 | 6,564 | 358 | 16.0% |
+
+The **holdout** (Aug 2022 - Jul 2023, 376 rows) is the sealed final exam, opened once.
+Blank clues are filled with the middle value of the **training** months only; scaling is learned
+the same way.
+- Say it: "We always train on the past and test on the future, five times, and keep the last
+  year sealed."
+- Likely question: "Why five rounds?" One year could be lucky or unlucky; five show how steady
+  the model is, and each covers all seasons.
+
+## Lesson 6 - Baseline and error measures (2026-12-04, preview; not built yet)
+**Seasonal-naive:** next June equals last June. Any model must beat it.
+- **MAE:** average miss in cedis.
+- **RMSE:** like MAE, but big misses count more.
+- **MASE:** our error compared with a simple reference forecast; below 1 beats the reference.

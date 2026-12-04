@@ -17,3 +17,4 @@ These apply to every team member's agent (Claude Code or any other). Read them f
 6. **Record shared decisions** in `docs/decision_log.md` before others build on them.
 7. **Log AI use** in `AI_USE_LOG.md`: date, member, tool, what for, what was checked and how.
 8. Raw and processed data are not committed. No personal data.
+9. When a new concept is built, add a dated plain-language lesson to `docs/lessons.md`.
