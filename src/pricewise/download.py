@@ -55,7 +55,12 @@ def main() -> None:
     cfg = yaml.safe_load((ROOT / "configs" / "config.yaml").read_text())["data"]
     raw_path = ROOT / cfg["raw_path"]
     stamp = download(cfg["source_url"], raw_path)
-    rec = write_manifest(ROOT / "data" / "MANIFEST.json", cfg["source_url"], raw_path, stamp)
+    manifest = ROOT / "data" / "MANIFEST.json"
+    if manifest.exists() and json.loads(manifest.read_text())["sha256"] == sha256_file(raw_path):
+        # Same bytes as the recorded download: keep the original record (no noisy diffs).
+        print(f"Saved {raw_path.relative_to(ROOT)}; identical to MANIFEST.json, record kept")
+        return
+    rec = write_manifest(manifest, cfg["source_url"], raw_path, stamp)
     print(f"Saved {raw_path.relative_to(ROOT)}  sha256={rec['sha256']}  bytes={rec['bytes']}")
 
 
