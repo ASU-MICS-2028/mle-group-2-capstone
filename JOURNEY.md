@@ -155,3 +155,13 @@ shift from the rolling mean): both tests failed. Restored: all 19 tests pass.
 must be imputed inside each training window only.
 **Note:** This is Bernard's area; Bernard should review and can change the 6-month window (D-11).
 **Next:** walk-forward splits.
+
+### 2026-12-04 - Walk-forward splits and the lessons file (Perfect, branch feat/splits)
+**What we did:** Wrote `splits.py` (five 12-month walk-forward folds, sealed holdout, preprocessor
+fitted per training window) and 4 tests. Collected the explanations in `docs/lessons.md`, dated.
+**Results:** train rows 5,072 to 6,564; test rows 331 to 434 per fold; test rise share 16.0% to
+25.1%; holdout 376 rows (only its size has been printed). 23 tests pass, ruff clean.
+**Challenges:** `git pull --ff-only` failed with "Cannot fast-forward to multiple branches";
+`git fetch` followed by `git merge --ff-only origin/main` worked.
+**Note:** Bernard's area; Bernard should review (D-12).
+**Next:** seasonal-naive baseline with MAE, RMSE, MASE.

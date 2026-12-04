@@ -30,7 +30,8 @@ targets:
 
 splits:
   scheme: time_ordered           # no shuffling
-  # Fill in cut dates after EDA, before any modelling.
-  train_end: null
-  validation_end: null
-  test_start: null
+  # Dates refer to the TARGET month (the month being predicted).
+  holdout_start: "2022-08-01"    # final exam: opened once, never used for tuning
+  holdout_end: "2023-07-01"
+  n_folds: 5                     # walk-forward folds immediately before the holdout
+  fold_months: 12
