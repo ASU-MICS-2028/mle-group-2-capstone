@@ -16,6 +16,7 @@ new one. Dates are when the entry was written.
 | D-8 | 2026-12-04 | **A rise means next/current - 1 strictly greater than 10%.** Exactly +10% is not a rise. A 1e-9 guard stops floating-point error (110/100 - 1 = 0.10000000000000009) from counting it. | Bug caught by `tests/test_data_check.py`. Rise share is 22.3% vs the proposal's "about 23%" (our 1-point tolerance). | Perfect | draft |
 | D-9 | 2026-12-04 | **Missing months are flagged (`is_gap`), never filled**, and series are never extended past their first or last observed month. A gap breaks any rise pair. | Missing share per series: min 0.9%, median 11.4%, max 37.0%. `tests/test_clean.py`. | Perfect | draft |
 | D-10 | 2026-12-04 | **Python 3.11** in CI. Dependency pins were re-resolved for 3.11 (numpy 2.4.6, pandas 3.1.2, scipy 1.17.1, streamlit 1.68.0). | The earlier pins (numpy 2.5.5) do not exist for 3.11. Local runs used 3.13. | Eugene | draft |
+| D-11 | 2026-12-04 | **Feature rows:** one per (crop, market, target month). Stand at end of origin month t, predict t+1; price features use months up to t only. Lags 1, 2, 12; rolling mean and volatility over 6 months (at least 3 observed). Rows with no observed target are dropped; missing clues stay NaN. | `features.py`; `tests/test_features_leak.py` fails if the rolling mean includes the target month (checked by breaking it on purpose). Window of 6 is a choice, not tuned. 7,298 rows, 5,799 with every clue. | Bernard | draft |
 
 ## Open mismatches with the proposal (reported, not adjusted)
 - Rows: 39,038 in the file vs 39,037 in the proposal.
