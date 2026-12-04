@@ -141,3 +141,17 @@ conflicts between teammates. Now the original record is kept when the SHA-256 is
 (8,293 rows, 42 series, 12 markets); 15 tests pass; ruff clean.
 **Next:** Bernard can start features and splits from `data/processed/panel.csv`; Henry the
 baseline. Both should read D-4, D-6, D-7 first.
+
+### 2026-12-04 - Leak-safe features (Perfect, branch feat/features)
+**What we did:** Wrote `features.py` (`make features`) and `tests/test_features_leak.py`. We stand
+at the end of month t and predict t+1. Clues: prices 1, 2 and 12 months back, 6-month rolling mean
+and volatility, calendar month, region, crop. Answers: next price and the >10% rise flag.
+**Results:** 7,298 rows with an observed target, 5,799 with every clue present; rise share 22.3%
+(n=6,935), the same as the data check.
+**How we know there is no peeking:** two tests (recompute by hand from earlier months only; change
+present and future prices and confirm clues do not move). We broke the code on purpose (removed the
+shift from the rolling mean): both tests failed. Restored: all 19 tests pass.
+**Challenges:** Missing months leave 1,499 rows lacking at least one clue; they are left blank and
+must be imputed inside each training window only.
+**Note:** This is Bernard's area; Bernard should review and can change the 6-month window (D-11).
+**Next:** walk-forward splits.

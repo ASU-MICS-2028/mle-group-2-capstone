@@ -10,7 +10,7 @@ data:        ## download + clean -> data/processed/panel.csv
 check:       ## sanity report vs proposal -> reports/data_check.md
 	$(PY) -m pricewise.data_check
 
-features:    ## features, targets, splits (to be implemented)
+features:    ## features + targets -> data/processed/features.csv
 	$(PY) -m pricewise.features
 
 test:

@@ -64,7 +64,7 @@ python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make data       # download + clean -> data/processed/panel.csv
 make check      # sanity report vs the proposal -> reports/data_check.md
-make features   # features, targets, splits (to be implemented)
+make features   # leak-safe features + targets -> data/processed/features.csv
 make app
 make test
 ```
