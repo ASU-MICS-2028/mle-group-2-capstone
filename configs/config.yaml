@@ -8,7 +8,9 @@ data:
   source_url: https://data.humdata.org/dataset/626e809c-c4fc-467b-a60c-129acb5e9320/resource/e877350b-146f-4fa7-8690-db9605eea78c/download/wfp_food_prices_gha.csv
   raw_path: data/raw/wfp_food_prices_gha.csv
   price_type: Wholesale
-  min_history_years: 10        # keep series with >= 10 years of monthly wholesale prices
+  # "10 years" = at least 120 months with an observed wholesale price (draft D-2: this is the
+  # reading that reproduces the proposal's 42 series / 12 markets; calendar span gives 52 / 13).
+  min_observed_months: 120
   crops: [maize, local rice, cassava, yam]
   n_markets_target: 12
   # Two recording methods overlap 2019-2020; flag per row, never merge silently.

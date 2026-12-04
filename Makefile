@@ -1,10 +1,14 @@
 PY ?= python
+export PYTHONPATH := src
 
-.PHONY: data features test app lint
+.PHONY: data check features test app lint
 
-data:        ## download + clean (to be implemented)
+data:        ## download + clean -> data/processed/panel.csv
 	$(PY) -m pricewise.download
 	$(PY) -m pricewise.clean
+
+check:       ## sanity report vs proposal -> reports/data_check.md
+	$(PY) -m pricewise.data_check
 
 features:    ## features, targets, splits (to be implemented)
 	$(PY) -m pricewise.features

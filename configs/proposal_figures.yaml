@@ -1,0 +1,14 @@
+# Figures stated in our proposal. data_check.py compares the real data against these and reports
+# every mismatch. NEVER edit a value here to make a check pass; edit only to correct a transcription
+# error against the proposal document itself.
+rows: 39037
+first_month: "2006-01"
+last_month: "2023-07"
+markets_all: 44
+commodities_all: 26
+series_ge_10y: 42
+markets_in_series: 12
+regions: 8
+rise_gt_10pct_share: 0.23     # "about 23% of months"
+rise_share_tolerance: 0.01    # "about": we call it consistent within 1 percentage point
+july_vs_january_maize_ratio: null   # TODO: not supplied in the brief; copy from the proposal
