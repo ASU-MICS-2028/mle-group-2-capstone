@@ -13,6 +13,7 @@ bottom. The history of what we did is in `../JOURNEY.md`; decisions are in `deci
 | 4 | 2026-12-04 | Features and leakage | `features.py` | yes |
 | 5 | 2026-12-04 | Testing fairly | `splits.py` | yes |
 | 6 | 2026-12-04 | Baseline and error measures | `evaluate.py` | yes |
+| 7 | 2026-12-04 | Models and what they achieved | `train.py`, `models/` | yes |
 
 ---
 
@@ -115,3 +116,31 @@ Results over the five walk-forward rounds, 1,487 test rows (`reports/baseline.md
   showing a tougher reference keeps us honest.
 - Limits: the final year has not been scored. 363 test rows were left out because they lack the
   price 1 or 12 months earlier. No rise-warning scores or cedi costs yet.
+
+## Lesson 7 - Models (2026-12-04)
+- **Ridge regression:** a weighted sum of the clues, with weights kept from getting extreme.
+- **Random forest:** many yes/no question trees, averaged. It cannot predict above the values it
+  was trained on.
+- Each was tried two ways: predict the **price**, or predict the **change** from last month.
+
+Same 1,487 rows for all, five walk-forward rounds (`reports/models.md`), GHS/kg:
+
+| Forecast | MAE | RMSE |
+|---|---|---|
+| Last value | 0.358 | 0.777 |
+| Ridge (change) | 0.400 | 0.731 |
+| Ridge (price) | 0.401 | 0.738 |
+| Random forest (change) | 0.420 | 0.758 |
+| Random forest (price) | 0.427 | 0.766 |
+| Seasonal naive | 0.836 | 1.321 |
+
+- **Every model beats the seasonal baseline; none beats last value on average miss.**
+- Ridge has a lower RMSE than last value (0.731 vs 0.777): it makes the large misses somewhat
+  smaller, while being a little worse on typical months.
+- Ridge (change) beats last value in one round of five (2017-18) and for yam only.
+- Predicting the change helped only slightly; the simpler model (ridge) did better than the forest.
+- Say it: "Next month's price is very hard to beat with price history alone. Our models halve the
+  seasonal baseline's error but do not yet beat repeating last month."
+- Likely question: "So is the model useless?" Last value always says "no change", so it can never
+  warn of a rise. The warning (classification) is where a model can add value; that is not yet
+  tested.
