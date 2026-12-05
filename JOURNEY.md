@@ -177,3 +177,30 @@ partly because misses in cedis grow with prices. One lint error (string joining)
 **Note:** Henry's area; Henry should review. Mid-check items (data, EDA via data check, baseline)
 are now running; a fuller EDA with charts is still missing.
 **Next:** models, rise warning with cedi costs, app, report.
+
+### 2026-12-04 - Ridge and random forest compared (Perfect, branch feat/models)
+**What we did:** Added `models/common.py`, ridge, random forest, `train.py` (`make train`), tests
+and lesson 7.
+**Results:** On 1,487 walk-forward rows MAE: last value 0.358, ridge 0.400-0.401, random forest
+0.420-0.427, seasonal naive 0.836. No model beats last value on MAE; ridge has lower RMSE
+(0.731 vs 0.777). Holdout not scored.
+**Challenges:** A test failed because our stand-in model did not inherit scikit-learn's base
+class; fixed in the test. Not an issue in the real models.
+**Not done:** lasso, SARIMA, LightGBM, tuning of the forest, rise warning and cedi costs.
+**Next:** rise warning (classification) compared by cost in GHS per 100 kg bag; costs must be
+agreed by the team first (`configs/costs.yaml`).
+
+### 2026-12-05 - Searched for published cost inputs (Perfect, branch feat/models)
+**What we did:** The WFP data holds prices only, so we searched online for storage, spoilage and
+interest figures. No repository code or config changed; `configs/costs.yaml` is still empty.
+**Found:** Bank of Ghana average lending rate 15.79% a year, Oct 2026
+([summary, Nov 2026](https://www.bog.gov.gh/wp-content/uploads/2026/11/Summary-of-Economic-and-Financial-Data-November-2026.pdf));
+IFPRI 2018 scenario: GHC 4 per 100-kg bag warehouse storage and transport on a GHC 80 bag, and
+on-farm pest losses generally not above 20% over five months
+([policy note 13](https://cgspace.cgiar.org/server/api/core/bitstreams/80470bbc-7f0f-4743-a4a1-aa3fbf1338d1/content));
+on-farm storage losses maize 2%, rice 4.3%, yam 9.8%, duration not given
+([2018 review](https://cgspace.cgiar.org/server/api/core/bitstreams/72abb4ee-5b89-40c8-bb6f-99565ddb3068/content));
+fresh cassava usually unacceptable within two to three days unless cured
+([FAO](https://www.fao.org/4/V4510E/V4510E08.htm)).
+**Not found:** a current Ghana storage fee, or clean monthly spoilage rates per crop.
+**Next:** Perfect to accept or change assumed low/high ranges; propose no hold advice for cassava.

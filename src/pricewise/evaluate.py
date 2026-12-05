@@ -38,14 +38,17 @@ def score_fold(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
     idx = pd.MultiIndex.from_frame(rows[KEYS])
     s12 = naive_scale(train, "lag_12").reindex(idx).to_numpy()
     s1 = naive_scale(train, "lag_1").reindex(idx).to_numpy()
-    out = []
-    for name, p in preds.items():
-        err = (rows["target_price"] - p[usable]).to_numpy()
-        out.append(pd.DataFrame({
-            "model": name, "crop": rows["crop"].to_numpy(), "abs_err": np.abs(err),
-            "sq_err": err**2, "scaled_12": np.abs(err) / np.where(s12 > 0, s12, np.nan),
-            "scaled_1": np.abs(err) / np.where(s1 > 0, s1, np.nan)}))
-    return pd.concat(out, ignore_index=True)
+    return pd.concat([score_rows(name, rows, p[usable], s12, s1) for name, p in preds.items()],
+                     ignore_index=True)
+
+
+def score_rows(name, rows: pd.DataFrame, pred, s12, s1) -> pd.DataFrame:
+    """Per-row errors of one forecast; s12 and s1 are the per-row MASE scales."""
+    err = np.asarray(rows["target_price"]) - np.asarray(pred)
+    return pd.DataFrame({
+        "model": name, "crop": rows["crop"].to_numpy(), "abs_err": np.abs(err),
+        "sq_err": err**2, "scaled_12": np.abs(err) / np.where(s12 > 0, s12, np.nan),
+        "scaled_1": np.abs(err) / np.where(s1 > 0, s1, np.nan)})
 
 
 def summarise(scores: pd.DataFrame, by: list[str]) -> pd.DataFrame:

@@ -68,6 +68,7 @@ make data       # download + clean -> data/processed/panel.csv
 make check      # sanity report vs the proposal -> reports/data_check.md
 make features   # leak-safe features + targets -> data/processed/features.csv
 make baseline   # walk-forward baseline -> reports/baseline.md
+make train      # models vs baselines -> reports/models.md
 make app
 make test
 ```
