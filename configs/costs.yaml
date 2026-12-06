@@ -1,12 +1,32 @@
-# Error costs in GHS per 100-kg bag. Set BEFORE choosing the warning threshold.
-# A false "hold" (told to hold, price did not rise) costs more than a missed rise.
-# Placeholder values: replace with team-agreed estimates and document the reasoning
-# in the report.
+# Error costs for the sell-or-hold warning. Set BEFORE the warning threshold is chosen (D-15).
+#
+# STATUS: draft ASSUMPTIONS, not quotes. The WFP data holds prices only, so these come from the
+# published sources listed below; every "assumed" line is our own judgement. Each is a share of
+# the bag's value per month of holding, so the cedi amount per 100-kg bag follows the price:
+#   holding cost (GHS per bag) = share * price per kg * 100.
+# False "hold" (warned of a rise, none came): the holding cost.
+# Missed rise (said sell, price rose >10%): the price gain per bag minus the holding cost
+# (computed from the realised price in costs.py, never below zero), so it is not set here.
 unit: GHS_per_100kg_bag
+bag_kg: 100
 
-false_hold:        # predicted rise, no rise: storage + spoilage + delayed cash
-  storage: null
-  spoilage: null
-  delayed_cash: null
-missed_rise:       # predicted no rise, price rose >10%: forgone gain
-  forgone_gain: null
+# No hold advice is given for these crops (fresh cassava spoils in days; FAO, see D-16).
+no_hold_advice: [cassava]
+
+monthly_share_of_bag_value:
+  storage:           # IFPRI 2018: GHC 4 per GHC 80 bag over 5 months = 5% -> 1% a month
+    low: 0.01
+    high: 0.01       # assumed equal; no current Ghana fee found
+  delayed_cash:      # interest on money not received
+    low: 0.013       # Bank of Ghana average lending rate 15.79% a year (Oct 2026) / 12
+    high: 0.03       # assumed: informal borrowing costs more than the bank average
+  spoilage:
+    maize:
+      low: 0.02      # 2018 review: 2% on-farm storage loss; duration not given, treated as monthly (assumed)
+      high: 0.04     # IFPRI 2018: pest losses up to 20% over 5 months = 4% a month
+    local rice:
+      low: 0.043     # 2018 review: 4.3% on-farm storage loss; treated as monthly (assumed)
+      high: 0.043    # no higher figure found
+    yam:
+      low: 0.098     # 2018 review: 9.8% on-farm storage loss; weak, treated as monthly (assumed)
+      high: 0.098    # no higher figure found

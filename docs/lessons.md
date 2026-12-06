@@ -14,6 +14,7 @@ bottom. The history of what we did is in `../JOURNEY.md`; decisions are in `deci
 | 5 | 2026-12-04 | Testing fairly | `splits.py` | yes |
 | 6 | 2026-12-04 | Baseline and error measures | `evaluate.py` | yes |
 | 7 | 2026-12-04 | Models and what they achieved | `train.py`, `models/` | yes |
+| 8 | 2026-12-06 | The sell-or-hold warning and its cost | `costs.py`, `warning.py` | yes |
 
 ---
 
@@ -144,3 +145,45 @@ Same 1,487 rows for all, five walk-forward rounds (`reports/models.md`), GHS/kg:
 - Likely question: "So is the model useless?" Last value always says "no change", so it can never
   warn of a rise. The warning (classification) is where a model can add value; that is not yet
   tested.
+
+## Lesson 8 - The sell-or-hold warning and its cost (2026-12-06)
+- **The question:** each month, should a farmer sell now or hold the bag for a month? The model
+  gives the **chance** that next month's price is more than 10% higher. A **threshold** turns
+  that chance into advice: hold if the chance reaches it.
+- **Holding costs money** even if the price rises: storage, spoilage, and interest on cash not
+  yet received. Per month we assume a share of the bag's value (`configs/costs.yaml`).
+- **Two mistakes:** a *false hold* (warned, no rise) costs the holding cost; a *missed rise*
+  (said sell, price jumped) costs the gain given up minus the holding cost.
+- **Prices first, threshold second:** the costs were fixed before the threshold was chosen. A
+  low threshold warns often (more false holds, fewer misses); a high one the reverse. The
+  threshold with the lowest total cedi cost on past data is used (inside each training window).
+- **The numbers are assumptions.** The data holds only prices. Our figures come from the Bank of
+  Ghana and two 2018 studies; where they were silent (monthly rates, informal interest, a current
+  storage fee) we assumed, and run a **low** and a **high** set to show how much it matters.
+- **Cassava gets no hold advice:** fresh roots spoil within days (FAO).
+
+Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg bag per decision
+(`reports/warning.md`):
+
+| Advice | Cost, low | Cost, high | AUC |
+|---|---|---|---|
+| Always sell | 11.39 | 10.28 | - |
+| Always hold | 15.68 | 20.71 | - |
+| Calendar rule | 11.79 | 10.28 | 0.586 |
+| Logistic regression | 9.65 | 9.06 | 0.630 |
+| Random forest | 10.37 | 9.97 | 0.644 |
+
+- **Logistic regression is the best**: about 15% (low) and 12% (high) cheaper than always selling,
+  and gains about GHS 1 per bag per decision over always selling. It beats always selling in 3
+  of 5 rounds in both scenarios, so the evidence is modest.
+- **AUC** (0.5 is a coin flip, 1.0 perfect) is 0.63-0.64: the models are only a little better
+  than guessing at which months will rise.
+- **Surprise:** the brief says a false hold costs more than a missed rise. With our assumptions a
+  missed rise costs 1.8 to 4.2 times as much on average, because rises are large. We report it
+  and do not change the numbers (decision log, mismatches).
+- Say it: "We priced both mistakes in cedis first, then picked the warning threshold that
+  loses least. The gain is small and rests on assumed costs, so we show a low and a high case."
+- Likely question: "Where do your costs come from?" Published figures plus clearly labelled
+  assumptions; the team should replace them with local quotes if any can be found.
+- Limits: the final year has not been scored; prices are nominal; yam and rice use one spoilage
+  figure for both scenarios.
