@@ -15,6 +15,7 @@ bottom. The history of what we did is in `../JOURNEY.md`; decisions are in `deci
 | 6 | 2026-12-04 | Baseline and error measures | `evaluate.py` | yes |
 | 7 | 2026-12-04 | Models and what they achieved | `train.py`, `models/` | yes |
 | 8 | 2026-12-06 | The sell-or-hold warning and its cost | `costs.py`, `warning.py` | yes |
+| 9 | 2026-12-06 | The app | `predict.py`, `app/app.py` | yes |
 
 ---
 
@@ -187,3 +188,23 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
   assumptions; the team should replace them with local quotes if any can be found.
 - Limits: the final year has not been scored; prices are nominal; yam and rice use one spoilage
   figure for both scenarios.
+
+## Lesson 9 - The app (2026-12-06)
+- **What it does:** pick a crop and market; see the latest price, the forecast for next month,
+  the chance of a rise of more than 10%, and a sell-or-hold signal with its cedi holding cost.
+- **How the forecast row is made:** `predict.py` takes each series' latest observed month
+  (July 2023) and builds the clues for August 2023. The answer does not exist yet, so nothing can
+  leak. Series that stopped earlier are left out.
+- **Which models:** ridge for the price, logistic regression for the warning (threshold from
+  lesson 8). Both are fitted on months **before August 2022**, so the sealed final year is still
+  unused. The cost is that the models are a year old.
+- **Cassava:** the forecast is shown but there is no hold advice (D-16), and 2023 cassava prices
+  are suspect (D-7): one Sekondi/Takoradi series jumps between 1.4, 13.5 and 32 GHS/kg.
+- **What it says today:** for August 2023, every maize, rice and yam market gets **sell**; the
+  chance of a rise is 5% to 21%, below the 0.30 threshold. That is a valid answer, not a bug.
+- Say it: "The app shows the model's view and its cost, and says how weak the evidence is. It
+  never uses the sealed final year."
+- Likely question: "Why never 'hold'?" The warning only says hold when the chance of a rise
+  reaches 0.30; none did this month. Earlier months do reach it (the warning scored holds on 12% to
+  22% of past decisions).
+- Limits: not tested with real users; no farm-gate prices; costs are assumptions (D-15).

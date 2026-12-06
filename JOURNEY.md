@@ -220,3 +220,16 @@ the top threshold (never holds), so it equals always selling.
 objects. The costs are assumptions, not quotes; the team should replace them if local figures appear.
 **Next:** team votes on D-15 to D-17; app; report; datasheet and model card; fairness plan.
 
+### 2026-12-06 - Streamlit app (Perfect, branch feat/app)
+**What we did:** Wrote `predict.py` (latest-month features, ridge forecast, logistic warning with
+D-17 thresholds), `app/app.py` (crop and market pick, forecast, chance of a rise, advice with
+holding cost, price chart, trust notes, all-markets table), 2 tests, lesson 9, decision D-18.
+**Results:** 37 series shown; for Aug 2023 every maize, rice and yam market is "sell" (chance of
+a rise 5% to 21%, threshold 0.30). Headless run with Streamlit's test runner: no errors for
+maize, local rice, yam, cassava. 41 tests pass, ruff clean. Not opened in a browser by us.
+**Challenges / findings:** The first view was cassava, which has no advice; default is now maize.
+2023 cassava series are erratic (D-7), so the cassava forecast carries a warning. The app cannot
+currently demonstrate a "hold"; we have not invented one.
+**Note:** Eugene's area (app); Eugene should review and open it in a browser.
+**Next:** datasheet, model card, fairness plan, final report, README status table.
+
