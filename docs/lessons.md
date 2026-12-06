@@ -16,6 +16,7 @@ bottom. The history of what we did is in `../JOURNEY.md`; decisions are in `deci
 | 7 | 2026-12-04 | Models and what they achieved | `train.py`, `models/` | yes |
 | 8 | 2026-12-06 | The sell-or-hold warning and its cost | `costs.py`, `warning.py` | yes |
 | 9 | 2026-12-06 | The app | `predict.py`, `app/app.py` | yes |
+| 10 | 2026-12-06 | The datasheet | `docs/datasheet.md`, `data/README.md` | yes |
 
 ---
 
@@ -208,3 +209,21 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
   reaches 0.30; none did this month. Earlier months do reach it (the warning scored holds on 12% to
   22% of past decisions).
 - Limits: not tested with real users; no farm-gate prices; costs are assumptions (D-15).
+
+## Lesson 10 - The datasheet (2026-12-06)
+- **What it is:** a short document that tells a stranger what a dataset is, where it came from,
+  what is wrong with it and what it should not be used for. Ours follows Gebru et al.'s sections:
+  motivation, composition, collection, preprocessing, uses, distribution, maintenance.
+- **Why we need it:** our results depend on choices in the data (which crops, which series, how
+  yam is converted to kilos, what we do about gaps). A reader cannot judge the forecasts without them.
+- **What it says that matters most:**
+  1. The data are WFP market prices, recorded two different ways that overlap (D-5).
+  2. Yam weight per tuber is an estimate (D-6), and some 2023 cassava and rice prices look wrong
+     (D-7). Both are still open team votes, and the datasheet says so.
+  3. Prices are nominal cedis, so a "rise" includes inflation.
+- **Rule we follow:** every number comes from our own reports; where a fact is background we
+  say it was not verified here.
+- Say it: "The datasheet is the data's label. It tells you what is in it, what we changed, and
+  what we could not check."
+- Likely question: "Is the data reliable?" Mostly, with named exceptions: the yam conversion
+  and the 2023 aggregates. We report them rather than hide or silently edit them.

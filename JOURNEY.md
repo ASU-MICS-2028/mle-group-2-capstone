@@ -233,3 +233,15 @@ currently demonstrate a "hold"; we have not invented one.
 **Note:** Eugene's area (app); Eugene should review and open it in a browser.
 **Next:** datasheet, model card, fairness plan, final report, README status table.
 
+### 2026-12-06 - Datasheet and data note (Perfect, branch feat/datasheet)
+**What we did:** Filled `docs/datasheet.md` (Gebru sections) and `data/README.md` from
+`reports/data_check.md`, the processed summary files and `data/MANIFEST.json`. Added lesson 10.
+**Marked as pending:** D-5, D-6, D-7 (team votes). The datasheet describes the data as it is
+today (nothing excluded). If D-7 passes, every count and result must be re-run and re-written.
+**Challenges:** A first draft said the north is worse recorded than the south. We had only
+computed that by hand, and the repo does not produce it, so the claim was replaced by a pointer
+to the missing-months table and left for the fairness plan.
+**Still open:** the proposal's July/January maize ratio must come from Perfect's proposal copy
+(`configs/proposal_figures.yaml` is still null); we did not guess it.
+**Next:** model card, fairness plan, README status table, report.
+
