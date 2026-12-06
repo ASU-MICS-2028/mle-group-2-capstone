@@ -1,7 +1,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: data check features baseline train test app lint
+.PHONY: data check features baseline train warn test app lint
 
 data:        ## download + clean -> data/processed/panel.csv
 	$(PY) -m pricewise.download
@@ -18,6 +18,9 @@ baseline:    ## walk-forward baseline -> reports/baseline.md
 
 train:       ## models vs baselines -> reports/models.md
 	$(PY) -m pricewise.train
+
+warn:        ## sell-or-hold warning by cost -> reports/warning.md
+	$(PY) -m pricewise.warning
 
 test:
 	pytest -q

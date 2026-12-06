@@ -204,3 +204,19 @@ fresh cassava usually unacceptable within two to three days unless cured
 ([FAO](https://www.fao.org/4/V4510E/V4510E08.htm)).
 **Not found:** a current Ghana storage fee, or clean monthly spoilage rates per crop.
 **Next:** Perfect to accept or change assumed low/high ranges; propose no hold advice for cassava.
+
+### 2026-12-06 - Cost-based rise warning (Perfect, branch feat/warning)
+**What we did:** Filled `configs/costs.yaml` with draft low/high assumptions (D-15), wrote
+`costs.py`, `warning.py` (`make warn`), 7 tests, lesson 8, and decisions D-15 to D-17. Cassava gets
+no hold advice (D-16).
+**Results (1,346 walk-forward decisions, GHS per 100-kg bag, low/high scenario):** always sell
+11.39/10.28; logistic regression 9.65/9.06; random forest 10.37/9.97; calendar rule 11.79/10.28;
+always hold 15.68/20.71. Logistic regression best, beats always selling in 3 of 5 folds; AUC 0.63.
+Holdout not scored. 39 tests pass, ruff clean.
+**Findings:** A missed rise costs 1.8 to 4.2 times a false hold on average, the opposite of the
+brief's premise; logged as a mismatch, not adjusted. The calendar rule at the high scenario picks
+the top threshold (never holds), so it equals always selling.
+**Challenges:** `make warn` table printed counts as "1346.000"; fixed by keeping integers as
+objects. The costs are assumptions, not quotes; the team should replace them if local figures appear.
+**Next:** team votes on D-15 to D-17; app; report; datasheet and model card; fairness plan.
+
