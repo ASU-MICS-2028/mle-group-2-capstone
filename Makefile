@@ -3,7 +3,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: data check features baseline train warn diagnostics readme test app lint all
+.PHONY: data check features baseline train warn diagnostics ablation readme test app lint all
 
 data:        ## download + clean -> data/processed/panel.csv
 	$(PY) -m pricewise.download
@@ -26,6 +26,9 @@ warn:        ## sell-or-hold warning by cost -> reports/warning.md
 
 diagnostics: ## pre-run data adequacy, D-6/D-7 audit & overfitting -> reports/diagnostics.md
 	$(PY) -m pricewise.diagnostics
+
+ablation:    ## exogenous FX + NASA rainfall ablation -> reports/ablation_exogenous.md
+	$(PY) -m pricewise.exogenous
 
 readme:      ## rebuild README status tables from GitHub issues (needs gh)
 	$(PY) -m scripts.update_readme
