@@ -21,7 +21,7 @@ from sklearn.pipeline import make_pipeline
 
 from pricewise import costs, splits
 from pricewise import evaluate as ev
-from pricewise.models import common
+from pricewise.models import common, mlp
 
 ROOT = Path(__file__).resolve().parents[2]
 GRID = np.round(np.arange(0.05, 1.0, 0.05), 2)
@@ -111,6 +111,7 @@ MODELS = {
     "logistic regression": _classifier(lambda: LogisticRegression(max_iter=1000)),
     "random forest": _calibrated_classifier(lambda: RandomForestClassifier(**RF_CLF_PARAMS)),
     "lightgbm": _calibrated_classifier(lambda: lgb.LGBMClassifier(**LGB_CLF_PARAMS)),
+    "small mlp": _calibrated_classifier(mlp.make_classifier),
 }
 
 

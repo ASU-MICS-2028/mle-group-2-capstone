@@ -282,6 +282,20 @@ monthly precipitation at each of the 12 markets' GPS coordinates.
 runtime API dependency) and report the full 4-way ablation table.
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` 50 passed.
 
+### 2026-12-09 - Per-series SARIMA and small MLP comparator (Bernard, branch feat/sarima-and-mlp)
+**What we did:** Implemented `src/pricewise/models/sarima.py` (per-series SARIMA(1,0,0)(1,0,0,12)
+on monthly log-returns using causal Kalman filtering) and `src/pricewise/models/mlp.py` (small
+regularised (32, 16) MLP comparator for regression and Platt-calibrated classification). Pinned
+`statsmodels==0.15.0` in `requirements.txt` and added both to `train.py`, `warning.py`, and
+leakage tests in `tests/test_models.py`.
+**Results (walk-forward folds only; holdout untouched):**
+- Regression (`reports/models.md`, 1,487 rows): `sarima (change)` MAE 0.389 / RMSE 0.774 (beats
+  Ridge 0.390 on MAE); `small mlp (change)` MAE 0.418 / RMSE 0.765. `lightgbm (change)` stays #1
+  (MAE 0.357).
+- Warning (`reports/warning.md`, 1,346 decisions): calibrated `small mlp` earns +0.978 (low) and
+  +1.066 (high) GHS/bag (AUC 0.607), still clearly behind calibrated `lightgbm` (+1.818 / +1.497).
+**Evidence:** `ruff check src scripts tests` clean; `pytest -q` passes all leakage and model tests.
+
 ### 2026-12-09 - Full LO4 benchmarks and LO5 fairness audit (Bernard, branch feat/benchmarks-and-fairness)
 **What we did:** Implemented `src/pricewise/benchmarks.py` (`make benchmarks`) and
 `src/pricewise/fairness.py` (`make fairness`) with unit tests (`tests/test_benchmarks_and_fairness.py`).
