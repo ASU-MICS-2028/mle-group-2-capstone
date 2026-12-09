@@ -73,7 +73,7 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 | Workstream | Closed | Still open |
 | --- | :---: | --- |
 | **Data & Quality (D-6, D-7)** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#11](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/11) |
-| **Features, Splits & Diagnostics** | ![1/2](https://img.shields.io/badge/1%2F2-closed-d4a72c?style=flat-square) | [#13](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/13) ⏳ |
+| **Features, Splits & Diagnostics** | ![1/2](https://img.shields.io/badge/1%2F2-closed-d4a72c?style=flat-square) | [#13](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/13) |
 | **Models, Calibration & Uncertainty** | ![1/3](https://img.shields.io/badge/1%2F3-closed-d4a72c?style=flat-square) | [#15](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/15) [#16](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/16) |
 | **Fairness & Subgroup Audit** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#17](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/17) |
 | **App & Figures** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#18](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/18) |
@@ -112,7 +112,7 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 <h3 id="adjeibernardmarfo">Bernard Marfo Adjei</h3>
 
 <details>
-<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#13 · Exogenous macro & climate ablation (BoG USD/GHS FX + CHIRPS rainfall)</b></summary>
+<summary><img alt="not started" src="https://img.shields.io/badge/-to_do-9aa0a6?style=flat-square"> <b>#13 · Exogenous macro & climate ablation (BoG USD/GHS FX + CHIRPS rainfall)</b></summary>
 
 | | |
 | --- | --- |
