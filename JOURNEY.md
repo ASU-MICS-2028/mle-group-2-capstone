@@ -266,3 +266,19 @@ Random Forest, and added inner-block Platt probability calibration in `warning.p
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` 48 passed.
 **Next:** Resolve D-6/D-7, implement `fairness.py`, `sarima.py`, small NN comparator, and model card.
 
+### 2026-12-09 - Exogenous FX & NASA POWER rainfall ablation (Bernard, PR #21)
+**What we did:** Added `src/pricewise/exogenous.py` (`make ablation`) and leak tests in
+`tests/test_exogenous_leak.py`. Extracted monthly USD/GHS from WFP raw `price / usdprice`
+(211/211 months, strictly lagged) and fetched NASA POWER Agrometeorology (`PRECTOTCORR`)
+monthly precipitation at each of the 12 markets' GPS coordinates.
+**Results (`reports/ablation_exogenous.md`, walk-forward folds only, holdout untouched):**
+- Regression (1,487 rows): FX slightly lowers RMSE (`0.755 -> 0.751` LightGBM; `0.721 -> 0.717`
+  Ridge) but does not improve MAE (`0.360`).
+- Warning (1,346 decisions): `Price + Rainfall` raises Logistic Regression AUC to `0.663`
+  (Brier `0.152`); `Price + FX + Rainfall` raises Logistic Regression net gain to `+1.973` (low)
+  and `+0.643` (high). For LightGBM, `Price only` remains best overall (`AUC 0.657`, `Brier 0.154`,
+  `+1.683` high-cost net gain).
+**Decision:** Keep `Price only` for the primary LightGBM pipeline (best high-cost robustness, no
+runtime API dependency) and report the full 4-way ablation table.
+**Evidence:** `ruff check src scripts tests` clean; `pytest -q` 50 passed.
+
