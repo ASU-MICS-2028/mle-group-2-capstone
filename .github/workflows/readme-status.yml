@@ -27,18 +27,31 @@ jobs:
         with:
           ref: main
 
+      - name: Check generator exists on main
+        id: guard
+        run: |
+          if [ -f scripts/update_readme.py ] && [ -f docs/issue_cards.yaml ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.ready == 'true'
         with:
           python-version: "3.11"
 
-      - run: pip install pyyaml
+      - if: steps.guard.outputs.ready == 'true'
+        run: pip install pyyaml
 
       - name: Rebuild README status from issues and pull requests
+        if: steps.guard.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m scripts.update_readme
 
       - name: Commit if the status changed
+        if: steps.guard.outputs.ready == 'true'
         run: |
           if git diff --quiet README.md; then
             echo "README status unchanged."
