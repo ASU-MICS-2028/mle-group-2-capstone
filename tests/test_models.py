@@ -4,7 +4,7 @@ import pytest
 from sklearn.base import BaseEstimator, RegressorMixin
 
 from pricewise import features as ft
-from pricewise.models import boosting, common, forest, linear
+from pricewise.models import boosting, common, forest, linear, mlp, sarima
 
 
 def _features():
@@ -18,7 +18,7 @@ def _features():
     return ft.build_features(panel)
 
 
-@pytest.mark.parametrize("module", [linear, forest, boosting])
+@pytest.mark.parametrize("module", [linear, forest, boosting, mlp, sarima])
 @pytest.mark.parametrize("target", common.TARGETS)
 def test_predictions_do_not_depend_on_test_answers(module, target):
     f = _features()

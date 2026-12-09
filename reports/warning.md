@@ -18,6 +18,7 @@ training window, never on the test rows.
 | logistic regression | 1346 | 0.236 | 206 | 163 | 9.508 | 1.458 | 0.239 | 0.659 | 0.153 |
 | random forest | 1346 | 0.137 | 114 | 204 | 9.857 | 1.020 | 0.300 | 0.620 | 0.157 |
 | lightgbm | 1346 | 0.091 | 68 | 221 | 9.423 | 1.818 | 0.379 | 0.643 | 0.155 |
+| small mlp | 1346 | 0.121 | 98 | 210 | 9.763 | 0.978 | 0.311 | 0.607 | 0.158 |
 
 ## Overall, high cost scenario
 
@@ -29,6 +30,7 @@ training window, never on the test rows.
 | logistic regression | 1346 | 0.095 | 75 | 222 | 9.718 | 0.314 | 0.442 | 0.659 | 0.153 |
 | random forest | 1346 | 0.110 | 88 | 215 | 9.170 | 0.884 | 0.353 | 0.620 | 0.157 |
 | lightgbm | 1346 | 0.091 | 68 | 221 | 8.623 | 1.497 | 0.379 | 0.643 | 0.155 |
+| small mlp | 1346 | 0.094 | 71 | 220 | 9.055 | 1.066 | 0.328 | 0.607 | 0.158 |
 
 ## Cost per bag by fold, low scenario
 
@@ -40,6 +42,7 @@ training window, never on the test rows.
 | logistic regression | 12.902 | 7.095 | 7.507 | 9.990 | 10.600 |
 | random forest | 11.855 | 5.325 | 11.632 | 10.709 | 9.037 |
 | lightgbm | 10.965 | 5.500 | 9.854 | 10.836 | 9.481 |
+| small mlp | 11.600 | 5.713 | 9.648 | 11.392 | 10.104 |
 
 ## Cost per bag by fold, high scenario
 
@@ -51,6 +54,7 @@ training window, never on the test rows.
 | logistic regression | 15.553 | 6.586 | 8.206 | 8.891 | 10.167 |
 | random forest | 11.061 | 5.026 | 11.083 | 9.730 | 8.252 |
 | lightgbm | 10.813 | 5.182 | 9.198 | 9.601 | 8.007 |
+| small mlp | 12.103 | 5.497 | 8.905 | 10.066 | 8.650 |
 
 ## Net gain per bag by crop, low scenario
 
@@ -62,6 +66,7 @@ training window, never on the test rows.
 | logistic regression | -0.048 | 1.468 | 3.227 |
 | random forest | 1.149 | 1.273 | 0.494 |
 | lightgbm | 1.471 | 0.863 | 3.636 |
+| small mlp | 0.722 | 0.820 | 1.515 |
 
 ## Net gain per bag by crop, high scenario
 
@@ -73,6 +78,7 @@ training window, never on the test rows.
 | logistic regression | -0.237 | 0.591 | 0.559 |
 | random forest | 1.412 | 0.590 | 0.690 |
 | lightgbm | 1.299 | 0.466 | 3.251 |
+| small mlp | 1.455 | 0.557 | 1.357 |
 
 ## What each mistake costs on average
 
@@ -122,4 +128,10 @@ predicted chance: in a well calibrated model `mean predicted` is close to
 | lightgbm | 0.3-0.4 | 109 | 0.346 | 0.312 |
 | lightgbm | 0.4-0.5 | 72 | 0.449 | 0.417 |
 | lightgbm | 0.5-1.0 | 38 | 0.558 | 0.500 |
+| small mlp | 0.0-0.1 | 59 | 0.086 | 0.169 |
+| small mlp | 0.1-0.2 | 668 | 0.159 | 0.153 |
+| small mlp | 0.2-0.3 | 444 | 0.235 | 0.223 |
+| small mlp | 0.3-0.4 | 93 | 0.348 | 0.301 |
+| small mlp | 0.4-0.5 | 35 | 0.443 | 0.429 |
+| small mlp | 0.5-1.0 | 47 | 0.631 | 0.447 |
 
