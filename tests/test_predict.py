@@ -38,3 +38,4 @@ def test_advice_fits_before_holdout_and_has_expected_fields():
     assert len(out) == 2 and out["p_rise"].between(0, 1).all()
     assert out["forecast"].gt(0).all() and out["advice_low"].isin(["hold", "sell"]).all()
     assert (out["hold_cost_high"] >= out["hold_cost_low"]).all()
+    assert ((out["forecast_low"] < out["forecast"]) & (out["forecast"] < out["forecast_high"])).all()

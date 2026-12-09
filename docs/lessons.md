@@ -227,3 +227,25 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
   what we could not check."
 - Likely question: "Is the data reliable?" Mostly, with named exceptions: the yam conversion
   and the 2023 aggregates. We report them rather than hide or silently edit them.
+
+## Lesson 11 - Price ranges and honest chances (2026-12-09)
+- **What it is:** instead of one number ("GHS 5.00 next month"), the forecast also gives a range
+  ("between X and Y"), with a promise like "80% of the time the real price lands inside".
+- **How we build it (split conformal prediction):** inside the training window, hide the last
+  12 months, forecast them from the months before, and see how far off each forecast was (as a
+  percentage). Sort those misses; the miss that 80% of them are smaller than becomes the half-width
+  of the range. Different crops get different widths, because cassava jumps around more than maize.
+- **Why it is leak-safe:** the widths come only from months inside the training window, so the
+  test months never shape their own ranges (`tests/test_intervals.py` checks this).
+- **The catch:** the 80% promise is only guaranteed when every month behaves like a random draw
+  from the same pot. Prices do not (shocks, inflation), so we measure coverage on every fold and
+  report it in `reports/intervals.md`. Overall it is close to 80%; in rough years such as
+  2017-18 it falls to about two thirds.
+- **Honest chances (calibration):** the warning says "30% chance of a rise". Calibrated means that
+  among all the times it said about 30%, prices really rose about 30% of the time. We check it
+  with the Brier score (lower is better) and a table of predicted chance against what happened,
+  at the end of `reports/warning.md`.
+- Say it: "The range shows how unsure the forecast is. We learned its width from past mistakes
+  inside the training window and then checked that it really caught the price about 80% of the time."
+- Likely question: "Why are the ranges so wide?" Because next month's price is genuinely hard to
+  predict: our best models barely beat repeating this month's price. A narrow range would be a lie.

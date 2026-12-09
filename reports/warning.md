@@ -10,27 +10,27 @@ training window, never on the test rows.
 
 ## Overall, low cost scenario
 
-| model | n | holds | false holds | missed rises | cost/bag | net gain/bag | avg threshold | AUC |
-|---|---|---|---|---|---|---|---|---|
-| always sell | 1346 | 0.000 | 0 | 275 | 11.390 | 0.000 | nan | nan |
-| always hold | 1346 | 1.000 | 1071 | 0 | 15.680 | -17.238 | nan | nan |
-| calendar rule | 1346 | 0.100 | 98 | 239 | 11.788 | -0.732 | 0.404 | 0.586 |
-| logistic regression | 1346 | 0.236 | 206 | 163 | 9.508 | 1.458 | 0.239 | 0.659 |
-| random forest | 1346 | 0.137 | 114 | 204 | 9.857 | 1.020 | 0.300 | 0.620 |
-| lightgbm | 1346 | 0.091 | 68 | 221 | 9.423 | 1.818 | 0.379 | 0.643 |
-| small mlp | 1346 | 0.121 | 98 | 210 | 9.763 | 0.978 | 0.311 | 0.607 |
+| model | n | holds | false holds | missed rises | cost/bag | net gain/bag | avg threshold | AUC | Brier |
+|---|---|---|---|---|---|---|---|---|---|
+| always sell | 1346 | 0.000 | 0 | 275 | 11.390 | 0.000 | nan | nan | nan |
+| always hold | 1346 | 1.000 | 1071 | 0 | 15.680 | -17.238 | nan | nan | nan |
+| calendar rule | 1346 | 0.100 | 98 | 239 | 11.788 | -0.732 | 0.404 | 0.586 | 0.163 |
+| logistic regression | 1346 | 0.236 | 206 | 163 | 9.508 | 1.458 | 0.239 | 0.659 | 0.153 |
+| random forest | 1346 | 0.137 | 114 | 204 | 9.857 | 1.020 | 0.300 | 0.620 | 0.157 |
+| lightgbm | 1346 | 0.091 | 68 | 221 | 9.423 | 1.818 | 0.379 | 0.643 | 0.155 |
+| small mlp | 1346 | 0.121 | 98 | 210 | 9.763 | 0.978 | 0.311 | 0.607 | 0.158 |
 
 ## Overall, high cost scenario
 
-| model | n | holds | false holds | missed rises | cost/bag | net gain/bag | avg threshold | AUC |
-|---|---|---|---|---|---|---|---|---|
-| always sell | 1346 | 0.000 | 0 | 275 | 10.275 | 0.000 | nan | nan |
-| always hold | 1346 | 1.000 | 1071 | 0 | 20.714 | -23.403 | nan | nan |
-| calendar rule | 1346 | 0.000 | 0 | 275 | 10.275 | 0.000 | 0.950 | 0.586 |
-| logistic regression | 1346 | 0.095 | 75 | 222 | 9.718 | 0.314 | 0.442 | 0.659 |
-| random forest | 1346 | 0.112 | 88 | 212 | 9.129 | 0.924 | 0.340 | 0.620 |
-| lightgbm | 1346 | 0.091 | 68 | 221 | 8.623 | 1.497 | 0.379 | 0.643 |
-| small mlp | 1346 | 0.094 | 71 | 220 | 9.055 | 1.066 | 0.328 | 0.607 |
+| model | n | holds | false holds | missed rises | cost/bag | net gain/bag | avg threshold | AUC | Brier |
+|---|---|---|---|---|---|---|---|---|---|
+| always sell | 1346 | 0.000 | 0 | 275 | 10.275 | 0.000 | nan | nan | nan |
+| always hold | 1346 | 1.000 | 1071 | 0 | 20.714 | -23.403 | nan | nan | nan |
+| calendar rule | 1346 | 0.000 | 0 | 275 | 10.275 | 0.000 | 0.950 | 0.586 | 0.163 |
+| logistic regression | 1346 | 0.095 | 75 | 222 | 9.718 | 0.314 | 0.442 | 0.659 | 0.153 |
+| random forest | 1346 | 0.110 | 88 | 215 | 9.170 | 0.884 | 0.353 | 0.620 | 0.157 |
+| lightgbm | 1346 | 0.091 | 68 | 221 | 8.623 | 1.497 | 0.379 | 0.643 | 0.155 |
+| small mlp | 1346 | 0.094 | 71 | 220 | 9.055 | 1.066 | 0.328 | 0.607 | 0.158 |
 
 ## Cost per bag by fold, low scenario
 
@@ -52,7 +52,7 @@ training window, never on the test rows.
 | always hold | 17.204 | 17.602 | 17.902 | 20.251 | 30.183 |
 | calendar rule | 15.553 | 6.219 | 11.125 | 9.719 | 8.879 |
 | logistic regression | 15.553 | 6.586 | 8.206 | 8.891 | 10.167 |
-| random forest | 10.940 | 5.026 | 10.999 | 9.730 | 8.252 |
+| random forest | 11.061 | 5.026 | 11.083 | 9.730 | 8.252 |
 | lightgbm | 10.813 | 5.182 | 9.198 | 9.601 | 8.007 |
 | small mlp | 12.103 | 5.497 | 8.905 | 10.066 | 8.650 |
 
@@ -76,7 +76,7 @@ training window, never on the test rows.
 | always hold | -32.165 | -12.474 | -29.117 |
 | calendar rule | 0.000 | 0.000 | 0.000 |
 | logistic regression | -0.237 | 0.591 | 0.559 |
-| random forest | 1.412 | 0.632 | 0.776 |
+| random forest | 1.412 | 0.590 | 0.690 |
 | lightgbm | 1.299 | 0.466 | 3.251 |
 | small mlp | 1.455 | 0.557 | 1.357 |
 
@@ -93,4 +93,45 @@ on months with a rise (missed rise).
 | low | local rice | 26.436 | 78.088 | 2.954 |
 | low | maize | 8.802 | 36.765 | 4.177 |
 | low | yam | 27.145 | 65.573 | 2.416 |
+
+## Are the chances honest? (calibration)
+
+`Brier` in the tables above is the mean squared gap between the predicted chance and
+what happened (1 = rose, 0 = did not); lower is better. For reference, always
+guessing the test rows' own rise share (0.204) would score 0.163
+(it uses the answers, so no model could do this). Below, test rows are grouped by
+predicted chance: in a well calibrated model `mean predicted` is close to
+`share that rose`.
+
+| model | predicted chance | n | mean predicted | share that rose |
+|---|---|---|---|---|
+| calendar rule | 0.0-0.1 | 145 | 0.073 | 0.110 |
+| calendar rule | 0.1-0.2 | 499 | 0.151 | 0.172 |
+| calendar rule | 0.2-0.3 | 452 | 0.249 | 0.228 |
+| calendar rule | 0.3-0.4 | 140 | 0.355 | 0.229 |
+| calendar rule | 0.4-0.5 | 110 | 0.437 | 0.345 |
+| logistic regression | 0.0-0.1 | 413 | 0.064 | 0.111 |
+| logistic regression | 0.1-0.2 | 503 | 0.148 | 0.185 |
+| logistic regression | 0.2-0.3 | 236 | 0.244 | 0.225 |
+| logistic regression | 0.3-0.4 | 102 | 0.343 | 0.333 |
+| logistic regression | 0.4-0.5 | 63 | 0.449 | 0.524 |
+| logistic regression | 0.5-1.0 | 29 | 0.595 | 0.552 |
+| random forest | 0.0-0.1 | 91 | 0.088 | 0.154 |
+| random forest | 0.1-0.2 | 744 | 0.149 | 0.152 |
+| random forest | 0.2-0.3 | 331 | 0.239 | 0.242 |
+| random forest | 0.3-0.4 | 87 | 0.348 | 0.287 |
+| random forest | 0.4-0.5 | 44 | 0.449 | 0.523 |
+| random forest | 0.5-1.0 | 49 | 0.563 | 0.408 |
+| lightgbm | 0.0-0.1 | 136 | 0.085 | 0.132 |
+| lightgbm | 0.1-0.2 | 705 | 0.146 | 0.145 |
+| lightgbm | 0.2-0.3 | 286 | 0.242 | 0.252 |
+| lightgbm | 0.3-0.4 | 109 | 0.346 | 0.312 |
+| lightgbm | 0.4-0.5 | 72 | 0.449 | 0.417 |
+| lightgbm | 0.5-1.0 | 38 | 0.558 | 0.500 |
+| small mlp | 0.0-0.1 | 59 | 0.086 | 0.169 |
+| small mlp | 0.1-0.2 | 668 | 0.159 | 0.153 |
+| small mlp | 0.2-0.3 | 444 | 0.235 | 0.223 |
+| small mlp | 0.3-0.4 | 93 | 0.348 | 0.301 |
+| small mlp | 0.4-0.5 | 35 | 0.443 | 0.429 |
+| small mlp | 0.5-1.0 | 47 | 0.631 | 0.447 |
 

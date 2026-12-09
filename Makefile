@@ -3,7 +3,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: data check features baseline train warn diagnostics ablation benchmarks fairness readme test app lint all
+.PHONY: data check features baseline train warn intervals holdout diagnostics ablation benchmarks fairness readme test app lint all
 
 data:        ## download + clean -> data/processed/panel.csv
 	$(PY) -m pricewise.download
@@ -23,6 +23,12 @@ train:       ## models vs baselines -> reports/models.md
 
 warn:        ## sell-or-hold warning by cost -> reports/warning.md
 	$(PY) -m pricewise.warning
+
+intervals:   ## conformal price ranges and their coverage -> reports/intervals.md
+	$(PY) -m pricewise.intervals
+
+holdout:     ## FINAL, run ONCE after D-15 and D-20 are agreed -> reports/holdout.md
+	$(PY) -m pricewise.holdout --confirm-frozen
 
 diagnostics: ## pre-run data adequacy, D-6/D-7 audit & overfitting -> reports/diagnostics.md
 	$(PY) -m pricewise.diagnostics
@@ -48,4 +54,4 @@ app:         ## launch Streamlit app
 lint:        ## ruff static checks across src, scripts, and tests
 	$(PY) -m ruff check src scripts tests
 
-all: data check features baseline train warn diagnostics test
+all: data check features baseline train warn intervals diagnostics test

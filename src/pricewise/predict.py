@@ -12,11 +12,12 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from pricewise import costs, splits, warning
+from pricewise import costs, intervals, splits, warning
 from pricewise import features as ft
-from pricewise.models import linear
 
 PROBA = warning.MODELS["logistic regression"]
+FORECAST = intervals.FORECASTERS["ridge (change)"]
+RANGE_LEVEL = 0.8
 
 
 def next_month_rows(panel: pd.DataFrame) -> pd.DataFrame:
@@ -45,11 +46,13 @@ class Fitted:
     train: pd.DataFrame
     thresholds: dict
     cfg: dict
+    quantiles: dict
 
 
 def fit(features: pd.DataFrame, cfg: dict) -> Fitted:
     dev = splits.development_rows(features, splits.load_config())
-    return Fitted(dev, warning.choose_thresholds(dev, PROBA, cfg), cfg)
+    return Fitted(dev, warning.choose_thresholds(dev, PROBA, cfg), cfg,
+                  intervals.fit_quantiles(dev, FORECAST, [RANGE_LEVEL]))
 
 
 def advise(fitted: Fitted, rows: pd.DataFrame) -> pd.DataFrame:
@@ -59,9 +62,12 @@ def advise(fitted: Fitted, rows: pd.DataFrame) -> pd.DataFrame:
         "crop": rows["crop"], "market": rows["market"], "region": rows["region"],
         "month_now": rows["origin_month"], "month_next": rows["target_month"],
         "price_now": rows["lag_1"],
-        "forecast": linear.fit_predict(fitted.train, rows, target="change"),
+        "forecast": FORECAST(fitted.train, rows),
         "p_rise": p})
     out["forecast_change"] = out["forecast"] / out["price_now"] - 1
+    # 80% conformal range (D-19); measured coverage is in reports/intervals.md.
+    out["forecast_low"], out["forecast_high"] = intervals.price_range(
+        out["forecast"], rows["crop"], fitted.quantiles, RANGE_LEVEL)
     for s in costs.SCENARIOS:
         rate = warning.rates(rows, fitted.cfg, s)
         out[f"hold_cost_{s}"] = costs.holding_cost(rows["lag_1"], rate, fitted.cfg["bag_kg"])

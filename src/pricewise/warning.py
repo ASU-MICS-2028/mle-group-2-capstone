@@ -9,6 +9,7 @@ Cassava gets no hold advice (D-16). Writes reports/warning.md.
 from __future__ import annotations
 
 import warnings
+from itertools import pairwise
 from pathlib import Path
 
 import lightgbm as lgb
@@ -182,13 +183,14 @@ def score_fold(train: pd.DataFrame, test: pd.DataFrame, cfg: dict, models: dict 
 def summarise(scores: pd.DataFrame, by: list[str]) -> pd.DataFrame:
     def one(g: pd.DataFrame) -> pd.Series:
         hold, rise = g["hold"], g["rise"]
-        auc = (roc_auc_score(rise, g["p"]) if g["p"].notna().all() and rise.nunique() == 2
-               else np.nan)
+        has_p = g["p"].notna().all()
+        auc = roc_auc_score(rise, g["p"]) if has_p and rise.nunique() == 2 else np.nan
+        brier = float(np.mean((g["p"] - rise) ** 2)) if has_p else np.nan
         return pd.Series({
             "n": len(g), "holds": hold.mean(), "false holds": int((hold & ~rise).sum()),
             "missed rises": int((~hold & rise).sum()), "cost/bag": g["cost"].mean(),
             "net gain/bag": g["net_gain"].mean(), "avg threshold": g["threshold"].mean(),
-            "AUC": auc}, dtype=object)
+            "AUC": auc, "Brier": brier}, dtype=object)
     return scores.groupby(by, sort=False)[list(scores.columns)].apply(one).reset_index()
 
 
@@ -200,6 +202,28 @@ def unit_costs(scores: pd.DataFrame) -> pd.DataFrame:
                         "missed rise": base.groupby(keys)["missed_cost"].mean()})
     out["missed / false hold"] = out["missed rise"] / out["false hold"]
     return out.reset_index()
+
+
+CALIBRATION_BINS = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 1.0]
+
+
+def calibration_table(scores: pd.DataFrame) -> pd.DataFrame:
+    """Per model and band of predicted chance: rows, mean predicted chance, share that rose.
+
+    Well calibrated means the last two columns are close. The chance does not depend on the
+    cost scenario, so one scenario's rows are used.
+    """
+    s = scores[scores["p"].notna() & (scores["scenario"] == scores["scenario"].iloc[0])]
+    labels = [f"{a:.1f}-{b:.1f}" for a, b in pairwise(CALIBRATION_BINS)]
+    band = pd.cut(s["p"], CALIBRATION_BINS, labels=labels, include_lowest=True)
+    g = s.groupby([s["model"], band], sort=False, observed=True)
+    out = pd.DataFrame({"n": g.size(), "mean predicted": g["p"].mean(),
+                        "share that rose": g["rise"].mean()}).reset_index()
+    out = out.rename(columns={"p": "predicted chance"})
+    out["predicted chance"] = out["predicted chance"].astype(str)
+    order = {m: i for i, m in enumerate(dict.fromkeys(s["model"]))}
+    return out.sort_values(["model", "predicted chance"], key=lambda c: (
+        c.map(order) if c.name == "model" else c)).reset_index(drop=True)
 
 
 def render(scores: pd.DataFrame, cfg: dict) -> str:
@@ -230,6 +254,15 @@ def render(scores: pd.DataFrame, cfg: dict) -> str:
     out += ["## What each mistake costs on average", "",
             "Mean holding cost on months with no rise (false hold) against mean net gain given up",
             "on months with a rise (missed rise).", "", *ev._table(unit_costs(scores))]
+    base = scores.loc[(scores["model"] == "always sell")
+                      & (scores["scenario"] == scores["scenario"].iloc[0]), "rise"].mean()
+    out += ["## Are the chances honest? (calibration)", "",
+            "`Brier` in the tables above is the mean squared gap between the predicted chance and",
+            "what happened (1 = rose, 0 = did not); lower is better. For reference, always",
+            f"guessing the test rows' own rise share ({base:.3f}) would score {base * (1 - base):.3f}",
+            "(it uses the answers, so no model could do this). Below, test rows are grouped by",
+            "predicted chance: in a well calibrated model `mean predicted` is close to",
+            "`share that rose`.", "", *ev._table(calibration_table(scores))]
     return "\n".join(out) + "\n"
 
 

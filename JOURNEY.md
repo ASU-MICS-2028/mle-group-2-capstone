@@ -313,3 +313,63 @@ leakage tests in `tests/test_models.py`.
   (`5.2%` vs `6.6%`) but lower recall (`12.0%` vs `21.3%`) and PR-AUC (`0.302` vs `0.349`).
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` 54 passed.
 
+
+### 2026-12-09 - Review of PR #24, SARIMA and small MLP (Henry, with Claude Code)
+**What we did:** Reviewed Bernard's PR #24 as modelling owner and approved it with follow-ups.
+**Challenges / what went wrong:** The PR's leak test only tampers test-row answers; SARIMA also reads
+`lag_1` from later test months, so that path was untested.
+**How we resolved it (or why still open):** Extra check on the PR's synthetic series: tripling
+`lag_1` for later test rows left earlier SARIMA forecasts unchanged (max difference 0.0), so it
+uses one-step filtering only. Follow-ups asked in the review: "beats Ridge" (0.389 vs 0.390) is a
+tie; unexplained Ridge drift (0.401 to 0.400); count of series falling back to last value; missing
+D-n entry and lesson; MLP early stopping uses a random split inside the training window.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** PR #24 review (approved); `pytest tests/test_models.py`
+12 passed on the PR branch (Python 3.14, scikit-learn 1.10.0, not the pinned 1.9.1).
+**Next:** Conformal prediction intervals (#16); sign off D-13 to D-17.
+
+### 2026-12-09 - Conformal price ranges and calibration check (Henry, with Claude Code, branch feat/conformal-intervals)
+**What we did:** Added `src/pricewise/intervals.py` (split conformal ranges per crop, learned inside
+each training window, `make intervals` -> `reports/intervals.md`), Brier score and a calibration
+table in `reports/warning.md`, and an 80% range (`forecast_low`, `forecast_high`) in
+`predict.advise` for the app. Closes the remaining part of #16 (Platt calibration came in PR #21).
+**Challenges / what went wrong:** Regenerating `reports/warning.md` changed the random forest's
+high-scenario row (net gain 0.924 -> 0.884, threshold 0.340 -> 0.353) although the forest code was
+not touched. Two runs on this machine gave identical output, so it is a machine/version
+difference (Python 3.14 here; the project pins 3.11), not randomness.
+**How we resolved it (or why still open):** Kept the regenerated report and reported the
+difference in the PR. Still open: agree on one machine/Python version for the final numbers.
+**Decisions made (link D-n in docs/decision_log.md):** D-19 (draft).
+**Evidence (file, test output, report):** `pytest -q` 58 passed; `ruff check src scripts tests`
+clean; `reports/intervals.md`: 80% coverage 0.785-0.808, 90% coverage 0.897-0.900 overall, lower
+in 2017-18 and 2019-20; `reports/warning.md`: Brier 0.153 (logistic regression) to 0.163
+(calendar rule).
+**Next:** Eugene can show the range in the app (#18); team vote on D-19; sign off D-13 to D-17.
+
+### 2026-12-09 - Final model proposal (Henry, with Claude Code, branch feat/conformal-intervals)
+**What we did:** Compared the fold results and proposed LightGBM for both the warning and the
+price forecast (D-20), to freeze before the holdout.
+**Challenges / what went wrong:** No model clearly beats last value on price (LightGBM 0.357 vs
+0.358 MAE; ahead in 2 of 5 folds by at most 0.008). The app uses ridge, which is worse (0.390).
+**How we resolved it (or why still open):** Chose LightGBM for one consistent model and its lower
+RMSE, and committed to reporting it next to last value on the holdout whatever the result. Open
+until the team agrees.
+**Decisions made (link D-n in docs/decision_log.md):** D-20 (proposed).
+**Evidence (file, test output, report):** `reports/models.md`, `reports/warning.md` (cost per bag
+by fold, both scenarios).
+**Next:** Team agrees D-15 and D-20; write the one-off holdout script; Eugene switches the app.
+
+### 2026-12-09 - Decision sign-off and holdout script (Henry, with Claude Code, branch feat/conformal-intervals)
+**What we did:** Henry agreed D-13 to D-17 as owner (status now "draft; owner agreed, team
+pending", since the log needs the team's agreement for `agreed`). Wrote `src/pricewise/holdout.py`
+(`make holdout`) to score the D-20 models once on the sealed holdout: LightGBM next to last value
+and seasonal naive, the LightGBM warning against always sell / always hold, and LightGBM's
+conformal ranges.
+**Challenges / what went wrong:** The holdout must be scored once only, and nothing stopped a
+second run.
+**How we resolved it (or why still open):** The script refuses to run without `--confirm-frozen`
+and refuses to overwrite `reports/holdout.md`. It has NOT been run on the real holdout.
+**Decisions made (link D-n in docs/decision_log.md):** None new; implements D-20.
+**Evidence (file, test output, report):** `tests/test_holdout.py` (refusals; training rows end
+before the holdout, scored rows lie inside it); `pytest -q` all pass; ruff clean.
+**Next:** Team agrees D-15 and D-20, PRs merged, then one run with Python 3.11 (`make holdout`).
