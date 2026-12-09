@@ -13,7 +13,9 @@ reported next to the baselines whatever the result, and no model is switched aft
 from __future__ import annotations
 
 import argparse
+import platform
 from functools import partial
+from importlib.metadata import version
 from pathlib import Path
 
 import pandas as pd
@@ -54,7 +56,10 @@ def render(res: dict, split_cfg: splits.SplitConfig) -> str:
            f"{split_cfg.holdout_start:%b %Y} - {split_cfg.holdout_end:%b %Y}. Models frozen in D-20;",
            f"trained on {res['train_rows']:,} development rows; {res['test_rows']:,} holdout rows.",
            "This is the only unbiased result in the project; the fold results chose the models.",
-           "Open data caveat: some 2023 aggregate prices look wrong (D-7, team vote pending).", "",
+           "Open data caveat: some 2023 aggregate prices look wrong (D-7, team vote pending).",
+           f"Run with Python {platform.python_version()}, scikit-learn {version('scikit-learn')},",
+           f"LightGBM {version('lightgbm')}, pandas {version('pandas')}, numpy {version('numpy')}.",
+           "The project pins Python 3.11; other versions can shift tree-model results slightly.", "",
            "## Price forecast", "", f"Errors in GHS per kg on {len(f) // len(order):,} rows.", "",
            *ev._table(ev.summarise(f, ["model"]).set_index("model").loc[order].reset_index()),
            "## Price forecast, MAE by crop", "",

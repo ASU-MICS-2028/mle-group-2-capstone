@@ -373,3 +373,20 @@ and refuses to overwrite `reports/holdout.md`. It has NOT been run on the real h
 **Evidence (file, test output, report):** `tests/test_holdout.py` (refusals; training rows end
 before the holdout, scored rows lie inside it); `pytest -q` all pass; ruff clean.
 **Next:** Team agrees D-15 and D-20, PRs merged, then one run with Python 3.11 (`make holdout`).
+
+### 2026-12-09 - Final holdout scored once (Henry, with Claude Code, branch feat/holdout)
+**What we did:** Team agreed D-15 and D-20 (reported by Henry). Ran `make holdout` once on
+Python 3.14.3 (project pins 3.11; the report records the versions). Result in `reports/holdout.md`.
+**Challenges / what went wrong:** The holdout year was much harder than the folds.
+- Price forecast: LightGBM MAE 1.422 vs last value 1.423 and seasonal naive 3.311 (260 rows).
+  It matches last value, as on the folds, but errors are about four times the fold errors (0.357).
+- Warning: net gain +0.159 GHS/bag (low costs) and -1.064 (high costs) against always sell;
+  AUC 0.523. Gains on local rice and (low costs) maize, losses on yam.
+- Ranges: 80% ranges covered 0.650, 90% ranges 0.746; maize and yam close to target
+  (0.843 / 0.836 at 80%), cassava and local rice far below (0.432 / 0.403). Those two crops are
+  the ones with the open 2023 data issue (D-7).
+**How we resolved it (or why still open):** Reported as scored; no model, threshold or range was
+changed afterwards (D-20). Not re-run.
+**Decisions made (link D-n in docs/decision_log.md):** D-15 and D-20 marked agreed.
+**Evidence (file, test output, report):** `reports/holdout.md`; `pytest -q` passes; ruff clean.
+**Next:** Results section of the report and slides; model card (#19) should use these numbers.
