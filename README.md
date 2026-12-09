@@ -74,7 +74,7 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 | --- | :---: | --- |
 | **Data & Quality (D-6, D-7)** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#11](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/11) |
 | **Features, Splits & Diagnostics** | ![2/2](https://img.shields.io/badge/2%2F2-closed-2e7d32?style=flat-square) | — |
-| **Models, Calibration & Uncertainty** | ![1/3](https://img.shields.io/badge/1%2F3-closed-d4a72c?style=flat-square) | [#15](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/15) [#16](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/16) |
+| **Models, Calibration & Uncertainty** | ![1/3](https://img.shields.io/badge/1%2F3-closed-d4a72c?style=flat-square) | [#15](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/15) ⏳ [#16](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/16) |
 | **Fairness & Subgroup Audit** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#17](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/17) |
 | **App & Figures** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#18](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/18) |
 | **Model Card, Holdout & Report** | ![0/2](https://img.shields.io/badge/0%2F2-closed-9aa0a6?style=flat-square) | [#19](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/19) [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) |
@@ -116,7 +116,7 @@ All assigned issues closed.
 <h3 id="henryhkb">Henry Kofi Brandoh</h3>
 
 <details>
-<summary><img alt="not started" src="https://img.shields.io/badge/-to_do-9aa0a6?style=flat-square"> <b>#15 · Implement SARIMA per-series benchmark and small PyTorch MLP comparator</b></summary>
+<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#15 · Implement SARIMA per-series benchmark and small PyTorch MLP comparator</b></summary>
 
 | | |
 | --- | --- |
