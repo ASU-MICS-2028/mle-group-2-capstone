@@ -314,3 +314,16 @@ clean; `reports/intervals.md`: 80% coverage 0.785-0.808, 90% coverage 0.897-0.90
 in 2017-18 and 2019-20; `reports/warning.md`: Brier 0.153 (logistic regression) to 0.163
 (calendar rule).
 **Next:** Eugene can show the range in the app (#18); team vote on D-19; sign off D-13 to D-17.
+
+### 2026-12-09 - Final model proposal (Henry, with Claude Code, branch feat/conformal-intervals)
+**What we did:** Compared the fold results and proposed LightGBM for both the warning and the
+price forecast (D-20), to freeze before the holdout.
+**Challenges / what went wrong:** No model clearly beats last value on price (LightGBM 0.357 vs
+0.358 MAE; ahead in 2 of 5 folds by at most 0.008). The app uses ridge, which is worse (0.390).
+**How we resolved it (or why still open):** Chose LightGBM for one consistent model and its lower
+RMSE, and committed to reporting it next to last value on the holdout whatever the result. Open
+until the team agrees.
+**Decisions made (link D-n in docs/decision_log.md):** D-20 (proposed).
+**Evidence (file, test output, report):** `reports/models.md`, `reports/warning.md` (cost per bag
+by fold, both scenarios).
+**Next:** Team agrees D-15 and D-20; write the one-off holdout script; Eugene switches the app.
