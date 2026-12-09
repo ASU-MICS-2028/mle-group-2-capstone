@@ -282,3 +282,20 @@ monthly precipitation at each of the 12 markets' GPS coordinates.
 runtime API dependency) and report the full 4-way ablation table.
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` 50 passed.
 
+### 2026-12-09 - Full LO4 benchmarks and LO5 fairness audit (Bernard, branch feat/benchmarks-and-fairness)
+**What we did:** Implemented `src/pricewise/benchmarks.py` (`make benchmarks`) and
+`src/pricewise/fairness.py` (`make fairness`) with unit tests (`tests/test_benchmarks_and_fairness.py`).
+**Results (walk-forward folds only; holdout untouched):**
+- Classification (`reports/benchmarks.md`): calibrated `lightgbm` is the only model whose 95%
+  block-bootstrap CI on net GHS/bag is strictly positive in both scenarios (`+1.818 [0.40, 3.51]`
+  low; `+1.497 [0.09, 3.15]` high). Threshold sweep shows F1 peaks at `0.20` (`-2.85 / -4.61`
+  GHS/bag loss), whereas cost-optimal threshold (`~0.38-0.40`) maximises farmer profit.
+- Validation integrity: random 5-fold CV understates real walk-forward MAE by `55.5%` on LightGBM
+  (`0.159` vs `0.357`). CPU latency: LightGBM trains in `139-196 ms`, predicts in `~14 ms/row`
+  (5.5x faster than Random Forest).
+- Fairness (`reports/fairness.md`): the 120-month filter retains `13.6%` of Northern markets (3/22)
+  vs `40.9%` of South/Middle (9/22), with higher missingness (`17.8%` vs `11.5%`). On retained
+  markets, North achieves positive net gain (`+1.92 / +1.69 GHS/bag`) and lower false-hold rate
+  (`5.2%` vs `6.6%`) but lower recall (`12.0%` vs `21.3%`) and PR-AUC (`0.302` vs `0.349`).
+**Evidence:** `ruff check src scripts tests` clean; `pytest -q` 54 passed.
+
