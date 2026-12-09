@@ -282,3 +282,35 @@ monthly precipitation at each of the 12 markets' GPS coordinates.
 runtime API dependency) and report the full 4-way ablation table.
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` 50 passed.
 
+
+### 2026-12-09 - Review of PR #24, SARIMA and small MLP (Henry, with Claude Code)
+**What we did:** Reviewed Bernard's PR #24 as modelling owner and approved it with follow-ups.
+**Challenges / what went wrong:** The PR's leak test only tampers test-row answers; SARIMA also reads
+`lag_1` from later test months, so that path was untested.
+**How we resolved it (or why still open):** Extra check on the PR's synthetic series: tripling
+`lag_1` for later test rows left earlier SARIMA forecasts unchanged (max difference 0.0), so it
+uses one-step filtering only. Follow-ups asked in the review: "beats Ridge" (0.389 vs 0.390) is a
+tie; unexplained Ridge drift (0.401 to 0.400); count of series falling back to last value; missing
+D-n entry and lesson; MLP early stopping uses a random split inside the training window.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** PR #24 review (approved); `pytest tests/test_models.py`
+12 passed on the PR branch (Python 3.14, scikit-learn 1.10.0, not the pinned 1.9.1).
+**Next:** Conformal prediction intervals (#16); sign off D-13 to D-17.
+
+### 2026-12-09 - Conformal price ranges and calibration check (Henry, with Claude Code, branch feat/conformal-intervals)
+**What we did:** Added `src/pricewise/intervals.py` (split conformal ranges per crop, learned inside
+each training window, `make intervals` -> `reports/intervals.md`), Brier score and a calibration
+table in `reports/warning.md`, and an 80% range (`forecast_low`, `forecast_high`) in
+`predict.advise` for the app. Closes the remaining part of #16 (Platt calibration came in PR #21).
+**Challenges / what went wrong:** Regenerating `reports/warning.md` changed the random forest's
+high-scenario row (net gain 0.924 -> 0.884, threshold 0.340 -> 0.353) although the forest code was
+not touched. Two runs on this machine gave identical output, so it is a machine/version
+difference (Python 3.14 here; the project pins 3.11), not randomness.
+**How we resolved it (or why still open):** Kept the regenerated report and reported the
+difference in the PR. Still open: agree on one machine/Python version for the final numbers.
+**Decisions made (link D-n in docs/decision_log.md):** D-19 (draft).
+**Evidence (file, test output, report):** `pytest -q` 58 passed; `ruff check src scripts tests`
+clean; `reports/intervals.md`: 80% coverage 0.785-0.808, 90% coverage 0.897-0.900 overall, lower
+in 2017-18 and 2019-20; `reports/warning.md`: Brier 0.153 (logistic regression) to 0.163
+(calendar rule).
+**Next:** Eugene can show the range in the app (#18); team vote on D-19; sign off D-13 to D-17.
