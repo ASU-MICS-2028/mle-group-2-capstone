@@ -1,8 +1,4 @@
-"""Random forest. Settings are fixed in advance and not tuned.
-
-With target="price", trees cannot predict above the prices seen in training, which matters with
-inflation; target="change" avoids most of that.
-"""
+"""Regularised Random Forest regressor."""
 
 from __future__ import annotations
 
@@ -11,8 +7,14 @@ from sklearn.ensemble import RandomForestRegressor
 
 from pricewise.models import common
 
-PARAMS = {"n_estimators": 300, "min_samples_leaf": 5, "max_features": 0.5,
-          "random_state": 42, "n_jobs": -1}
+PARAMS = {
+    "n_estimators": 300,
+    "max_depth": 8,
+    "min_samples_leaf": 15,
+    "max_features": 0.5,
+    "random_state": 42,
+    "n_jobs": -1,
+}
 
 
 def fit_predict(train: pd.DataFrame, test: pd.DataFrame, target: str = "change") -> pd.Series:

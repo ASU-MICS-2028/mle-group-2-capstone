@@ -1,0 +1,140 @@
+# Issue cards for PriceWise Ghana (ICS553 Group 2 Capstone).
+# Consumed by scripts/update_readme.py to render the README's "What's left, by person" section.
+
+people:
+  peaElorm:
+    name: Perfect Elorm Avugla
+    role: Data lead
+  adjeibernardmarfo:
+    name: Bernard Marfo Adjei
+    role: Features, validation & project manager
+  henryhkb:
+    name: Henry Kofi Brandoh
+    role: Modelling & evaluation
+  eugene-sew:
+    name: Eugene Emmanuel Sewor
+    role: App, tooling & fairness
+  everyone:
+    name: Everyone
+    role: Shared capstone deliverables
+
+cards:
+  - issue: 11
+    owner: peaElorm
+    part: part-data
+    status: urgent
+    title: "Resolve D-6 (yam kg/tuber factor) and D-7 (2023 aggregate anomalies)"
+    what: "Finalise yam unit-conversion sensitivity check and handle the 265 extreme 2023 WFP-aggregate prices (cassava, local rice) before scoring the sealed holdout."
+    why: "Unresolved 2023 anomalies sit directly inside the Aug 2022 - Jul 2023 holdout window and corrupt final metrics."
+    done: "Diagnostics audited in reports/diagnostics.md; team votes recorded in docs/decision_log.md (D-6, D-7)."
+    where: "src/pricewise/clean.py, configs/units.yaml, docs/decision_log.md"
+    run: "make data && make check && make diagnostics"
+    done_when: "D-6 and D-7 are marked agreed in docs/decision_log.md and sensitivity results are logged."
+
+  - issue: 12
+    owner: adjeibernardmarfo
+    part: part-features
+    status: urgent
+    title: "Add crop x month / region x month seasonal interactions and L1/Huber diagnostics"
+    what: "Upgrade features.py with cyclical seasonality and crop/region seasonal interactions, plus pre-run overfitting and data-adequacy checks."
+    why: "Linear models currently share one seasonality curve across all 4 crops and lose to last-value on MAE (0.400 vs 0.358)."
+    done: "Leak-safe lag/rolling features, walk-forward splits, and leak tests are merged on main."
+    where: "src/pricewise/features.py, src/pricewise/splits.py, src/pricewise/diagnostics.py, tests/test_overfitting_and_e2e.py"
+    run: "make features && make diagnostics && make test"
+    done_when: "Leak tests and overfitting tests pass, and reports/diagnostics.md is committed."
+
+  - issue: 13
+    owner: adjeibernardmarfo
+    part: part-features
+    status: todo
+    title: "Exogenous macro & climate ablation (BoG USD/GHS FX + CHIRPS rainfall)"
+    what: "Test whether lagged Bank of Ghana USD/GHS exchange rate and regional CHIRPS rainfall improve walk-forward MAE/PR-AUC."
+    why: "2022-2023 inflation and cedi depreciation drove price spikes that past prices alone cannot foresee."
+    done: "Core price-only feature pipeline is merged."
+    where: "src/pricewise/features.py, notebooks/bernard/"
+    run: "make features && make train"
+    done_when: "Controlled ablation table (Price-only vs +FX vs +Rainfall) is reported; features kept only if they win out-of-sample."
+
+  - issue: 14
+    owner: henryhkb
+    part: part-models
+    status: urgent
+    title: "Implement LightGBM (boosting.py) and Lasso / Huber regression"
+    what: "Implement LightGBM with L1/Huber objective and early stopping inside each training fold, plus Lasso/Huber linear comparators."
+    why: "Current Ridge and Random Forest do not yet beat the last-value baseline on MAE (0.358)."
+    done: "Stub exists at src/pricewise/models/boosting.py; Ridge and RF comparison is in reports/models.md."
+    where: "src/pricewise/models/boosting.py, src/pricewise/models/linear.py, requirements.txt"
+    run: "make train"
+    done_when: "LightGBM runs cleanly on all 5 walk-forward folds and is reported in reports/models.md."
+
+  - issue: 15
+    owner: henryhkb
+    part: part-models
+    status: todo
+    title: "Implement SARIMA per-series benchmark and small PyTorch MLP comparator"
+    what: "Implement SARIMA in models/sarima.py and a small regularized MLP comparator (PyTorch/Lightning) obeying the classical-ML-primary rule."
+    why: "Both SARIMA and a small neural network comparator were committed in the proposal."
+    done: "Stub exists at src/pricewise/models/sarima.py."
+    where: "src/pricewise/models/sarima.py, src/pricewise/models/"
+    run: "make train"
+    done_when: "SARIMA and small NN comparator are evaluated on the exact same 1,487 walk-forward rows."
+
+  - issue: 16
+    owner: henryhkb
+    part: part-models
+    status: urgent
+    title: "Calibrate rise probabilities (Platt/Isotonic) and add conformal prediction intervals"
+    what: "Calibrate classifier probabilities strictly out-of-fold before cost thresholding, and replace heuristic intervals with split/rolling conformal prediction."
+    why: "Random Forest has higher AUC than Logistic Regression (0.644 vs 0.630) yet loses money due to probability miscalibration."
+    done: "Cost-based thresholding and economic net-gain backtest are in src/pricewise/warning.py."
+    where: "src/pricewise/warning.py, src/pricewise/predict.py, reports/warning.md"
+    run: "make warn"
+    done_when: "Brier score, calibration check, and empirical conformal interval coverage are reported."
+
+  - issue: 17
+    owner: eugene-sew
+    part: part-fairness
+    status: urgent
+    title: "Implement subgroup fairness & geographic audit (fairness.py)"
+    what: "Audit MAE, MASE, Recall, False-Hold Rate, and Net GHS utility by region (North vs South), crop, season, and source_method, plus market selection bias."
+    why: "Ensures PriceWise Ghana does not systematically lose money for northern/rural farmer cooperatives."
+    done: "Stub exists at src/pricewise/fairness.py."
+    where: "src/pricewise/fairness.py, reports/fairness.md"
+    run: "python -m pricewise.fairness"
+    done_when: "Subgroup table with bootstrap confidence intervals is generated and linked in the report."
+
+  - issue: 18
+    owner: eugene-sew
+    part: part-app
+    status: partly
+    title: "Polish Streamlit app with conformal range, cost sensitivity, and figures pack"
+    what: "Display calibrated rise probability, conformal forecast band, plain-language sell/hold explanation, and generate defence figures in reports/figures/."
+    why: "Delivers the user-facing app and publication-grade visual evidence for the report and presentation."
+    done: "Working v1 Streamlit app is merged in app/app.py and src/pricewise/predict.py."
+    where: "app/app.py, src/pricewise/predict.py, reports/figures/"
+    run: "make app"
+    done_when: "App runs cleanly end to end and all report figures are saved in reports/figures/."
+
+  - issue: 19
+    owner: eugene-sew
+    part: part-docs
+    status: todo
+    title: "Complete Model Card (docs/model_card.md)"
+    what: "Fill in intended use, out-of-scope uses, metrics across subgroups, caveats (yam conversion, 2023 anomalies, cassava exclusion), and ethical risks."
+    why: "Required capstone deliverable."
+    done: "Template exists at docs/model_card.md; docs/datasheet.md is already filled."
+    where: "docs/model_card.md"
+    run: "make test"
+    done_when: "docs/model_card.md has zero TODO placeholders and cites verified report numbers."
+
+  - issue: 20
+    owner: everyone
+    part: part-docs
+    status: todo
+    title: "Final sealed holdout evaluation, report, contribution statements, and slides"
+    what: "Freeze all choices, run the single sealed holdout evaluation (Aug 2022 - Jul 2023), write final report + 4 individual contribution statements + slides."
+    why: "Final capstone submission and oral defence."
+    done: "Holdout remains strictly sealed; contribution templates exist in contributions/."
+    where: "reports/, contributions/, docs/decision_log.md, AI_USE_LOG.md"
+    run: "make all"
+    done_when: "All decisions agreed, holdout scored once, report & slides complete, and all 4 contributions filled."

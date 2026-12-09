@@ -16,7 +16,7 @@ import yaml
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 ROOT = Path(__file__).resolve().parents[2]
 NUMERIC = ["lag_1", "lag_2", "lag_12", "roll_mean", "roll_vol"]
@@ -69,14 +69,27 @@ def holdout_split(df: pd.DataFrame, cfg: SplitConfig) -> tuple[pd.DataFrame, pd.
     return development_rows(df, cfg), test
 
 
+def _seasonal_interactions(df: pd.DataFrame) -> pd.DataFrame:
+    month = df["month"].astype(str)
+    return pd.DataFrame({
+        "crop_month": df["crop"].astype(str) + "_" + month,
+        "region_month": df["region"].astype(str) + "_" + month,
+    })
+
+
 def make_preprocessor() -> ColumnTransformer:
     """Unfitted. Call fit on a training window only, then transform that window and its test."""
     numeric = Pipeline([("impute", SimpleImputer(strategy="median", add_indicator=True)),
                         ("scale", StandardScaler())])
+    seasonal = Pipeline([
+        ("join", FunctionTransformer(_seasonal_interactions, validate=False)),
+        ("ohe", OneHotEncoder(handle_unknown="ignore")),
+    ])
     return ColumnTransformer([
         ("num", numeric, NUMERIC),
         ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL),
-    ])
+        ("seasonal", seasonal, ["crop", "region", "month"]),
+    ], sparse_threshold=0.0)
 
 
 def main() -> None:

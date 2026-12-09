@@ -8,8 +8,10 @@ Cassava gets no hold advice (D-16). Writes reports/warning.md.
 
 from __future__ import annotations
 
+import warnings
 from pathlib import Path
 
+import lightgbm as lgb
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -42,16 +44,73 @@ def _classifier(make_model):
     def proba(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
         train = usable(train)
         pipe = make_pipeline(splits.make_preprocessor(), make_model())
-        pipe.fit(common.relative_clues(train), train["target_rise"].astype(int))
-        return pipe.predict_proba(common.relative_clues(test))[:, 1]
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            pipe.fit(common.relative_clues(train), train["target_rise"].astype(int))
+            return pipe.predict_proba(common.relative_clues(test))[:, 1]
     return proba
+
+
+def _calibrated_classifier(make_model):
+    """Fit Platt sigmoid calibration on inner walk-forward blocks strictly inside `train`."""
+    base = _classifier(make_model)
+
+    def proba(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
+        raw_test = base(train, test)
+        oof_p, oof_y = [], []
+        for early, block in inner_blocks(train):
+            early_u, block_u = usable(early), usable(block)
+            if len(early_u) < 50 or len(block_u) < 20 or early_u["target_rise"].nunique() < 2:
+                continue
+            oof_p.append(base(early_u, block_u))
+            oof_y.append(block_u["target_rise"].astype(int).to_numpy())
+        if not oof_p:
+            return raw_test
+        cal_x = np.concatenate(oof_p)
+        cal_y = np.concatenate(oof_y)
+        if np.unique(cal_y).size < 2:
+            return raw_test
+        clipped = np.clip(cal_x, 1e-6, 1 - 1e-6)
+        logits = np.log(clipped / (1 - clipped)).reshape(-1, 1)
+        platt = LogisticRegression(C=1.0).fit(logits, cal_y)
+        test_clipped = np.clip(raw_test, 1e-6, 1 - 1e-6)
+        test_logits = np.log(test_clipped / (1 - test_clipped)).reshape(-1, 1)
+        return platt.predict_proba(test_logits)[:, 1]
+
+    return proba
+
+
+RF_CLF_PARAMS = {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "min_samples_leaf": 20,
+    "max_features": 0.5,
+    "random_state": 42,
+    "n_jobs": -1,
+}
+
+LGB_CLF_PARAMS = {
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "max_depth": 5,
+    "min_child_samples": 25,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 1.0,
+    "reg_lambda": 5.0,
+    "n_estimators": 150,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1,
+}
 
 
 MODELS = {
     "calendar rule": calendar_rule,
     "logistic regression": _classifier(lambda: LogisticRegression(max_iter=1000)),
-    "random forest": _classifier(lambda: RandomForestClassifier(
-        n_estimators=300, min_samples_leaf=5, max_features=0.5, random_state=42, n_jobs=-1)),
+    "random forest": _calibrated_classifier(lambda: RandomForestClassifier(**RF_CLF_PARAMS)),
+    "lightgbm": _calibrated_classifier(lambda: lgb.LGBMClassifier(**LGB_CLF_PARAMS)),
 }
 
 

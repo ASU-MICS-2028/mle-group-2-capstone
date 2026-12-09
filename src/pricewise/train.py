@@ -12,7 +12,7 @@ import pandas as pd
 
 from pricewise import evaluate as ev
 from pricewise import splits
-from pricewise.models import forest, linear
+from pricewise.models import boosting, forest, linear
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -22,6 +22,9 @@ def models() -> dict:
     for name, module in [("ridge", linear), ("random forest", forest)]:
         for target in ("price", "change"):
             out[f"{name} ({target})"] = partial(module.fit_predict, target=target)
+    out["lasso (change)"] = partial(linear.fit_predict_lasso, target="change")
+    out["huber (change)"] = partial(linear.fit_predict_huber, target="change")
+    out["lightgbm (change)"] = partial(boosting.fit_predict, target="change")
     return out
 
 
