@@ -11,7 +11,7 @@
   <img alt="CI" src="https://img.shields.io/badge/pipeline-script--driven-2e7d32?style=flat-square">
   <img alt="Data" src="https://img.shields.io/badge/data-WFP_HDX_(CC_BY--IGO)-1f4e79?style=flat-square">
   <!-- status:badge -->
-<img alt="Issues" src="https://img.shields.io/badge/issues-0_of_10_closed-d4a72c?style=flat-square">
+<img alt="Issues" src="https://img.shields.io/badge/issues-2_of_10_closed-d4a72c?style=flat-square">
 <!-- /status:badge -->
 </p>
 
@@ -73,8 +73,8 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 | Workstream | Closed | Still open |
 | --- | :---: | --- |
 | **Data & Quality (D-6, D-7)** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#11](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/11) |
-| **Features, Splits & Diagnostics** | ![0/2](https://img.shields.io/badge/0%2F2-closed-9aa0a6?style=flat-square) | [#12](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/12) [#13](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/13) |
-| **Models, Calibration & Uncertainty** | ![0/3](https://img.shields.io/badge/0%2F3-closed-9aa0a6?style=flat-square) | [#14](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/14) [#15](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/15) [#16](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/16) |
+| **Features, Splits & Diagnostics** | ![1/2](https://img.shields.io/badge/1%2F2-closed-d4a72c?style=flat-square) | [#13](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/13) |
+| **Models, Calibration & Uncertainty** | ![1/3](https://img.shields.io/badge/1%2F3-closed-d4a72c?style=flat-square) | [#15](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/15) [#16](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/16) |
 | **Fairness & Subgroup Audit** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#17](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/17) |
 | **App & Figures** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#18](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/18) |
 | **Model Card, Holdout & Report** | ![0/2](https://img.shields.io/badge/0%2F2-closed-9aa0a6?style=flat-square) | [#19](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/19) [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) |
@@ -88,8 +88,8 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 | Person | Open | Priority blockers | Jump to |
 | --- | :---: | :---: | --- |
 | **Perfect Elorm Avugla** · Data lead | 1 | 1 | [Perfect](#peaelorm) |
-| **Bernard Marfo Adjei** · Features, validation & project manager | 2 | 1 | [Bernard](#adjeibernardmarfo) |
-| **Henry Kofi Brandoh** · Modelling & evaluation | 3 | 2 | [Henry](#henryhkb) |
+| **Bernard Marfo Adjei** · Features, validation & project manager | 1 | 0 | [Bernard](#adjeibernardmarfo) |
+| **Henry Kofi Brandoh** · Modelling & evaluation | 2 | 1 | [Henry](#henryhkb) |
 | **Eugene Emmanuel Sewor** · App, tooling & fairness | 3 | 1 | [Eugene](#eugene-sew) |
 | **Everyone** · Shared capstone deliverables | 1 | 0 | [Everyone](#everyone) |
 
@@ -112,19 +112,6 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 <h3 id="adjeibernardmarfo">Bernard Marfo Adjei</h3>
 
 <details>
-<summary><img alt="priority blocker" src="https://img.shields.io/badge/-start_now-b03a2e?style=flat-square"> <b>#12 · Add crop x month / region x month seasonal interactions and L1/Huber diagnostics</b></summary>
-
-| | |
-| --- | --- |
-| **What** | Upgrade features.py with cyclical seasonality and crop/region seasonal interactions, plus pre-run overfitting and data-adequacy checks. |
-| **Why** | Linear models currently share one seasonality curve across all 4 crops and lose to last-value on MAE (0.400 vs 0.358). |
-| **Already done** | Leak-safe lag/rolling features, walk-forward splits, and leak tests are merged on main. |
-| **Where** | `src/pricewise/features.py, src/pricewise/splits.py, src/pricewise/diagnostics.py, tests/test_overfitting_and_e2e.py` |
-| **Run** | `make features && make diagnostics && make test` |
-| **Done when** | Leak tests and overfitting tests pass, and reports/diagnostics.md is committed. |
-
-</details>
-<details>
 <summary><img alt="not started" src="https://img.shields.io/badge/-to_do-9aa0a6?style=flat-square"> <b>#13 · Exogenous macro & climate ablation (BoG USD/GHS FX + CHIRPS rainfall)</b></summary>
 
 | | |
@@ -140,19 +127,6 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 
 <h3 id="henryhkb">Henry Kofi Brandoh</h3>
 
-<details>
-<summary><img alt="priority blocker" src="https://img.shields.io/badge/-start_now-b03a2e?style=flat-square"> <b>#14 · Implement LightGBM (boosting.py) and Lasso / Huber regression</b></summary>
-
-| | |
-| --- | --- |
-| **What** | Implement LightGBM with L1/Huber objective and early stopping inside each training fold, plus Lasso/Huber linear comparators. |
-| **Why** | Current Ridge and Random Forest do not yet beat the last-value baseline on MAE (0.358). |
-| **Already done** | Stub exists at src/pricewise/models/boosting.py; Ridge and RF comparison is in reports/models.md. |
-| **Where** | `src/pricewise/models/boosting.py, src/pricewise/models/linear.py, requirements.txt` |
-| **Run** | `make train` |
-| **Done when** | LightGBM runs cleanly on all 5 walk-forward folds and is reported in reports/models.md. |
-
-</details>
 <details>
 <summary><img alt="not started" src="https://img.shields.io/badge/-to_do-9aa0a6?style=flat-square"> <b>#15 · Implement SARIMA per-series benchmark and small PyTorch MLP comparator</b></summary>
 
