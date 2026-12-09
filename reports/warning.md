@@ -15,8 +15,9 @@ training window, never on the test rows.
 | always sell | 1346 | 0.000 | 0 | 275 | 11.390 | 0.000 | nan | nan |
 | always hold | 1346 | 1.000 | 1071 | 0 | 15.680 | -17.238 | nan | nan |
 | calendar rule | 1346 | 0.100 | 98 | 239 | 11.788 | -0.732 | 0.404 | 0.586 |
-| logistic regression | 1346 | 0.224 | 204 | 178 | 9.648 | 1.101 | 0.245 | 0.630 |
-| random forest | 1346 | 0.164 | 147 | 201 | 10.367 | -0.002 | 0.349 | 0.644 |
+| logistic regression | 1346 | 0.236 | 206 | 163 | 9.508 | 1.458 | 0.239 | 0.659 |
+| random forest | 1346 | 0.137 | 114 | 204 | 9.857 | 1.020 | 0.300 | 0.620 |
+| lightgbm | 1346 | 0.091 | 68 | 221 | 9.423 | 1.818 | 0.379 | 0.643 |
 
 ## Overall, high cost scenario
 
@@ -25,8 +26,9 @@ training window, never on the test rows.
 | always sell | 1346 | 0.000 | 0 | 275 | 10.275 | 0.000 | nan | nan |
 | always hold | 1346 | 1.000 | 1071 | 0 | 20.714 | -23.403 | nan | nan |
 | calendar rule | 1346 | 0.000 | 0 | 275 | 10.275 | 0.000 | 0.950 | 0.586 |
-| logistic regression | 1346 | 0.120 | 94 | 208 | 9.059 | 0.914 | 0.298 | 0.630 |
-| random forest | 1346 | 0.129 | 114 | 215 | 9.969 | -0.331 | 0.384 | 0.644 |
+| logistic regression | 1346 | 0.095 | 75 | 222 | 9.718 | 0.314 | 0.442 | 0.659 |
+| random forest | 1346 | 0.112 | 88 | 212 | 9.129 | 0.924 | 0.340 | 0.620 |
+| lightgbm | 1346 | 0.091 | 68 | 221 | 8.623 | 1.497 | 0.379 | 0.643 |
 
 ## Cost per bag by fold, low scenario
 
@@ -35,8 +37,9 @@ training window, never on the test rows.
 | always sell | 16.330 | 6.889 | 11.951 | 11.258 | 10.557 |
 | always hold | 13.237 | 13.277 | 13.746 | 15.413 | 22.389 |
 | calendar rule | 16.330 | 7.166 | 12.778 | 12.347 | 10.152 |
-| logistic regression | 12.965 | 7.718 | 7.444 | 9.928 | 10.848 |
-| random forest | 12.736 | 6.462 | 11.333 | 11.067 | 9.824 |
+| logistic regression | 12.902 | 7.095 | 7.507 | 9.990 | 10.600 |
+| random forest | 11.855 | 5.325 | 11.632 | 10.709 | 9.037 |
+| lightgbm | 10.965 | 5.500 | 9.854 | 10.836 | 9.481 |
 
 ## Cost per bag by fold, high scenario
 
@@ -45,8 +48,9 @@ training window, never on the test rows.
 | always sell | 15.553 | 6.219 | 11.125 | 9.719 | 8.879 |
 | always hold | 17.204 | 17.602 | 17.902 | 20.251 | 30.183 |
 | calendar rule | 15.553 | 6.219 | 11.125 | 9.719 | 8.879 |
-| logistic regression | 13.635 | 6.604 | 6.966 | 9.021 | 9.851 |
-| random forest | 12.332 | 6.396 | 10.701 | 10.482 | 9.623 |
+| logistic regression | 15.553 | 6.586 | 8.206 | 8.891 | 10.167 |
+| random forest | 10.940 | 5.026 | 10.999 | 9.730 | 8.252 |
+| lightgbm | 10.813 | 5.182 | 9.198 | 9.601 | 8.007 |
 
 ## Net gain per bag by crop, low scenario
 
@@ -55,8 +59,9 @@ training window, never on the test rows.
 | always sell | 0.000 | 0.000 | 0.000 |
 | always hold | -25.527 | -4.938 | -25.534 |
 | calendar rule | -0.267 | 0.188 | -2.637 |
-| logistic regression | 0.412 | 0.932 | 2.165 |
-| random forest | 1.025 | 0.734 | -2.301 |
+| logistic regression | -0.048 | 1.468 | 3.227 |
+| random forest | 1.149 | 1.273 | 0.494 |
+| lightgbm | 1.471 | 0.863 | 3.636 |
 
 ## Net gain per bag by crop, high scenario
 
@@ -65,8 +70,9 @@ training window, never on the test rows.
 | always sell | 0.000 | 0.000 | 0.000 |
 | always hold | -32.165 | -12.474 | -29.117 |
 | calendar rule | 0.000 | 0.000 | 0.000 |
-| logistic regression | 0.030 | 0.592 | 2.436 |
-| random forest | 0.269 | -0.111 | -1.366 |
+| logistic regression | -0.237 | 0.591 | 0.559 |
+| random forest | 1.412 | 0.632 | 0.776 |
+| lightgbm | 1.299 | 0.466 | 3.251 |
 
 ## What each mistake costs on average
 

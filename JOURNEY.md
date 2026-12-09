@@ -245,3 +245,24 @@ to the missing-months table and left for the fairness plan.
 (`configs/proposal_figures.yaml` is still null); we did not guess it.
 **Next:** model card, fairness plan, README status table, report.
 
+### 2026-12-09 - Scaffolding, diagnostics, seasonal interactions, LightGBM & calibration (Bernard, branch feat/scaffolding-diagnostics-lightgbm)
+**What we did:** Added Prosit 2-style README and GitHub issue automation (`docs/issue_cards.yaml`,
+`scripts/update_readme.py`, `scripts/seed_issues.py`, `.github/workflows/readme-status.yml`),
+pinned `.python-version` to `3.11`, added `diagnostics.py` (`make diagnostics`) and synthetic
+end-to-end / overfitting tests (`tests/test_overfitting_and_e2e.py`). Added `crop x month` and
+`region x month` seasonal interactions in `splits.py`, implemented `models/boosting.py` (LightGBM
+L1 with time-ordered early stopping), added Lasso and Huber in `models/linear.py`, regularised
+Random Forest, and added inner-block Platt probability calibration in `warning.py`.
+**Results (walk-forward folds only; holdout untouched):**
+- Regression (`reports/models.md`, 1,487 rows): `lightgbm (change)` MAE 0.357 / RMSE 0.765
+  beats `last value` (0.358 / 0.777); `lasso (change)` reaches best RMSE 0.711; `random forest
+  (change)` improves from 0.420 to 0.388.
+- Warning (`reports/warning.md`, 1,346 decisions): calibrated `lightgbm` earns +1.818 GHS/bag
+  (low) and +1.497 GHS/bag (high), beating `always sell` in 5/5 folds and all 3 crops; regularised
+  and calibrated `random forest` flips from -0.002/-0.331 to +1.020/+0.924 GHS/bag.
+- Diagnostics (`reports/diagnostics.md`): RF classifier `AUC_gap` drops from 0.343 to 0.107;
+  all 41 overlapping yam rows are confounded across `market_price` vs `wfp_aggregate` (CV 0.541);
+  cassava 2023 anomalies reach 63.05x series median.
+**Evidence:** `ruff check src scripts tests` clean; `pytest -q` 48 passed.
+**Next:** Resolve D-6/D-7, implement `fairness.py`, `sarima.py`, small NN comparator, and model card.
+

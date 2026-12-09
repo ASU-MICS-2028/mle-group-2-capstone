@@ -1,0 +1,51 @@
+name: README status
+
+on:
+  issues:
+    types: [opened, edited, closed, reopened, assigned, unassigned, labeled, unlabeled]
+  pull_request:
+    types: [opened, edited, closed, reopened]
+  push:
+    branches: [main]
+    paths: ["docs/issue_cards.yaml", "scripts/update_readme.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: readme-status
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install pyyaml
+
+      - name: Rebuild README status from issues and pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.update_readme
+
+      - name: Commit if the status changed
+        run: |
+          if git diff --quiet README.md; then
+            echo "README status unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "README status: sync with issues and pull requests [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

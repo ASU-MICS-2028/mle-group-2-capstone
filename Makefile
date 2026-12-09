@@ -1,7 +1,9 @@
+# Reproduce everything from a clean clone:  make all
+# Override the interpreter if needed:       make all PY=.venv/Scripts/python
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: data check features baseline train warn test app lint
+.PHONY: data check features baseline train warn diagnostics readme test app lint all
 
 data:        ## download + clean -> data/processed/panel.csv
 	$(PY) -m pricewise.download
@@ -10,7 +12,7 @@ data:        ## download + clean -> data/processed/panel.csv
 check:       ## sanity report vs proposal -> reports/data_check.md
 	$(PY) -m pricewise.data_check
 
-features:    ## features + targets -> data/processed/features.csv
+features:    ## leak-safe features + targets -> data/processed/features.csv
 	$(PY) -m pricewise.features
 
 baseline:    ## walk-forward baseline -> reports/baseline.md
@@ -22,11 +24,19 @@ train:       ## models vs baselines -> reports/models.md
 warn:        ## sell-or-hold warning by cost -> reports/warning.md
 	$(PY) -m pricewise.warning
 
-test:
-	pytest -q
+diagnostics: ## pre-run data adequacy, D-6/D-7 audit & overfitting -> reports/diagnostics.md
+	$(PY) -m pricewise.diagnostics
 
-app:
+readme:      ## rebuild README status tables from GitHub issues (needs gh)
+	$(PY) -m scripts.update_readme
+
+test:        ## unit, leakage, overfitting & synthetic e2e tests
+	$(PY) -m pytest -q
+
+app:         ## launch Streamlit app
 	streamlit run app/app.py
 
-lint:
-	ruff check src tests
+lint:        ## ruff static checks across src, scripts, and tests
+	$(PY) -m ruff check src scripts tests
+
+all: data check features baseline train warn diagnostics test

@@ -9,32 +9,41 @@ only unbiased final figure.
 
 | model | n | MAE | RMSE | MASE (m=12) | MASE (m=1) |
 |---|---|---|---|---|---|
+| lightgbm (change) | 1487 | 0.357 | 0.765 | 1.239 | 3.353 |
 | last value (reference) | 1487 | 0.358 | 0.777 | 1.242 | 3.352 |
-| ridge (change) | 1487 | 0.400 | 0.731 | 1.389 | 3.880 |
-| ridge (price) | 1487 | 0.401 | 0.738 | 1.387 | 3.790 |
-| random forest (change) | 1487 | 0.420 | 0.758 | 1.435 | 3.954 |
-| random forest (price) | 1487 | 0.427 | 0.766 | 1.453 | 4.063 |
+| huber (change) | 1487 | 0.372 | 0.733 | 1.289 | 3.531 |
+| lasso (change) | 1487 | 0.375 | 0.711 | 1.307 | 3.611 |
+| random forest (change) | 1487 | 0.388 | 0.726 | 1.338 | 3.652 |
+| ridge (change) | 1487 | 0.390 | 0.719 | 1.358 | 3.790 |
+| ridge (price) | 1487 | 0.401 | 0.733 | 1.384 | 3.773 |
+| random forest (price) | 1487 | 0.431 | 0.784 | 1.456 | 4.093 |
 | seasonal naive | 1487 | 0.836 | 1.321 | 2.866 | 8.142 |
 
 ## MAE by fold
 
 | model | 2017-18 | 2018-19 | 2019-20 | 2020-21 | 2021-22 |
 |---|---|---|---|---|---|
+| lightgbm (change) | 0.358 | 0.226 | 0.484 | 0.414 | 0.267 |
 | last value (reference) | 0.366 | 0.227 | 0.483 | 0.413 | 0.266 |
-| ridge (change) | 0.350 | 0.240 | 0.519 | 0.484 | 0.356 |
-| ridge (price) | 0.368 | 0.250 | 0.483 | 0.487 | 0.372 |
-| random forest (change) | 0.372 | 0.245 | 0.517 | 0.518 | 0.390 |
-| random forest (price) | 0.370 | 0.242 | 0.536 | 0.521 | 0.410 |
+| huber (change) | 0.346 | 0.229 | 0.497 | 0.439 | 0.306 |
+| lasso (change) | 0.337 | 0.237 | 0.495 | 0.478 | 0.281 |
+| random forest (change) | 0.359 | 0.239 | 0.491 | 0.478 | 0.326 |
+| ridge (change) | 0.338 | 0.241 | 0.506 | 0.475 | 0.343 |
+| ridge (price) | 0.364 | 0.247 | 0.481 | 0.487 | 0.376 |
+| random forest (price) | 0.366 | 0.245 | 0.534 | 0.531 | 0.419 |
 | seasonal naive | 0.629 | 0.465 | 0.981 | 0.895 | 1.110 |
 
 ## MAE by crop
 
 | model | cassava | local rice | maize | yam |
 |---|---|---|---|---|
+| lightgbm (change) | 0.512 | 0.324 | 0.208 | 0.462 |
 | last value (reference) | 0.510 | 0.322 | 0.209 | 0.471 |
-| ridge (change) | 0.589 | 0.377 | 0.249 | 0.460 |
-| ridge (price) | 0.590 | 0.359 | 0.251 | 0.485 |
-| random forest (change) | 0.613 | 0.411 | 0.252 | 0.484 |
-| random forest (price) | 0.605 | 0.427 | 0.256 | 0.504 |
+| huber (change) | 0.544 | 0.343 | 0.222 | 0.456 |
+| lasso (change) | 0.563 | 0.338 | 0.224 | 0.455 |
+| random forest (change) | 0.595 | 0.353 | 0.222 | 0.469 |
+| ridge (change) | 0.581 | 0.354 | 0.249 | 0.451 |
+| ridge (price) | 0.594 | 0.358 | 0.251 | 0.479 |
+| random forest (price) | 0.607 | 0.444 | 0.252 | 0.504 |
 | seasonal naive | 1.192 | 0.796 | 0.624 | 0.836 |
 
