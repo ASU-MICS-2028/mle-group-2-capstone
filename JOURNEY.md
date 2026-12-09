@@ -327,3 +327,18 @@ until the team agrees.
 **Evidence (file, test output, report):** `reports/models.md`, `reports/warning.md` (cost per bag
 by fold, both scenarios).
 **Next:** Team agrees D-15 and D-20; write the one-off holdout script; Eugene switches the app.
+
+### 2026-12-09 - Decision sign-off and holdout script (Henry, with Claude Code, branch feat/conformal-intervals)
+**What we did:** Henry agreed D-13 to D-17 as owner (status now "draft; owner agreed, team
+pending", since the log needs the team's agreement for `agreed`). Wrote `src/pricewise/holdout.py`
+(`make holdout`) to score the D-20 models once on the sealed holdout: LightGBM next to last value
+and seasonal naive, the LightGBM warning against always sell / always hold, and LightGBM's
+conformal ranges.
+**Challenges / what went wrong:** The holdout must be scored once only, and nothing stopped a
+second run.
+**How we resolved it (or why still open):** The script refuses to run without `--confirm-frozen`
+and refuses to overwrite `reports/holdout.md`. It has NOT been run on the real holdout.
+**Decisions made (link D-n in docs/decision_log.md):** None new; implements D-20.
+**Evidence (file, test output, report):** `tests/test_holdout.py` (refusals; training rows end
+before the holdout, scored rows lie inside it); `pytest -q` all pass; ruff clean.
+**Next:** Team agrees D-15 and D-20, PRs merged, then one run with Python 3.11 (`make holdout`).
