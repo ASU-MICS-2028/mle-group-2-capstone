@@ -11,7 +11,7 @@
   <img alt="CI" src="https://img.shields.io/badge/pipeline-script--driven-2e7d32?style=flat-square">
   <img alt="Data" src="https://img.shields.io/badge/data-WFP_HDX_(CC_BY--IGO)-1f4e79?style=flat-square">
   <!-- status:badge -->
-<img alt="Issues" src="https://img.shields.io/badge/issues-5_of_10_closed-d4a72c?style=flat-square">
+<img alt="Issues" src="https://img.shields.io/badge/issues-6_of_10_closed-d4a72c?style=flat-square">
 <!-- /status:badge -->
 </p>
 
@@ -74,7 +74,7 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 | --- | :---: | --- |
 | **Data & Quality (D-6, D-7)** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#11](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/11) |
 | **Features, Splits & Diagnostics** | ![2/2](https://img.shields.io/badge/2%2F2-closed-2e7d32?style=flat-square) | — |
-| **Models, Calibration & Uncertainty** | ![2/3](https://img.shields.io/badge/2%2F3-closed-d4a72c?style=flat-square) | [#16](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/16) ⏳ |
+| **Models, Calibration & Uncertainty** | ![3/3](https://img.shields.io/badge/3%2F3-closed-2e7d32?style=flat-square) | — |
 | **Fairness & Subgroup Audit** | ![1/1](https://img.shields.io/badge/1%2F1-closed-2e7d32?style=flat-square) | — |
 | **App & Figures** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#18](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/18) |
 | **Model Card, Holdout & Report** | ![0/2](https://img.shields.io/badge/0%2F2-closed-9aa0a6?style=flat-square) | [#19](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/19) [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) |
@@ -89,7 +89,7 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 | --- | :---: | :---: | --- |
 | **Perfect Elorm Avugla** · Data lead | 1 | 1 | [Perfect](#peaelorm) |
 | **Bernard Marfo Adjei** · Features, validation & project manager | 0 | 0 | [Bernard](#adjeibernardmarfo) |
-| **Henry Kofi Brandoh** · Modelling & evaluation | 1 | 1 | [Henry](#henryhkb) |
+| **Henry Kofi Brandoh** · Modelling & evaluation | 0 | 0 | [Henry](#henryhkb) |
 | **Eugene Emmanuel Sewor** · App, tooling & fairness | 2 | 0 | [Eugene](#eugene-sew) |
 | **Everyone** · Shared capstone deliverables | 1 | 0 | [Everyone](#everyone) |
 
@@ -115,19 +115,7 @@ All assigned issues closed.
 
 <h3 id="henryhkb">Henry Kofi Brandoh</h3>
 
-<details>
-<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#16 · Calibrate rise probabilities (Platt/Isotonic) and add conformal prediction intervals</b></summary>
-
-| | |
-| --- | --- |
-| **What** | Calibrate classifier probabilities strictly out-of-fold before cost thresholding, and replace heuristic intervals with split/rolling conformal prediction. |
-| **Why** | Random Forest has higher AUC than Logistic Regression (0.644 vs 0.630) yet loses money due to probability miscalibration. |
-| **Already done** | Cost-based thresholding and economic net-gain backtest are in src/pricewise/warning.py. |
-| **Where** | `src/pricewise/warning.py, src/pricewise/predict.py, reports/warning.md` |
-| **Run** | `make warn` |
-| **Done when** | Brier score, calibration check, and empirical conformal interval coverage are reported. |
-
-</details>
+All assigned issues closed.
 
 <h3 id="eugene-sew">Eugene Emmanuel Sewor</h3>
 
