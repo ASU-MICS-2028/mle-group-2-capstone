@@ -77,7 +77,7 @@ Generated from GitHub on **10 Dec 2026** by `scripts/update_readme.py`.
 | **Models, Calibration & Uncertainty** | ![3/3](https://img.shields.io/badge/3%2F3-closed-2e7d32?style=flat-square) | — |
 | **Fairness & Subgroup Audit** | ![1/1](https://img.shields.io/badge/1%2F1-closed-2e7d32?style=flat-square) | — |
 | **App & Figures** | ![1/1](https://img.shields.io/badge/1%2F1-closed-2e7d32?style=flat-square) | — |
-| **Model Card, Holdout & Report** | ![1/2](https://img.shields.io/badge/1%2F2-closed-d4a72c?style=flat-square) | [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) ⏳ |
+| **Model Card, Holdout & Report** | ![1/2](https://img.shields.io/badge/1%2F2-closed-d4a72c?style=flat-square) | [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) |
 <!-- /status:progress -->
 
 ---
@@ -124,7 +124,7 @@ All assigned issues closed.
 <h3 id="everyone">Everyone</h3>
 
 <details>
-<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#20 · Final sealed holdout evaluation, report, contribution statements, and slides</b></summary>
+<summary><img alt="not started" src="https://img.shields.io/badge/-to_do-9aa0a6?style=flat-square"> <b>#20 · Final sealed holdout evaluation, report, contribution statements, and slides</b></summary>
 
 | | |
 | --- | --- |
