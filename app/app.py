@@ -4,8 +4,13 @@ Mobile-first: one crop/market choice, one verdict card, money in GHS per bag.
 Model detail stays in the expanders for analysts and the defence panel.
 """
 
+import os
 import sys
 from pathlib import Path
+
+# Small cloud containers report the host's cores; uncapped OpenMP threads then thrash the CPU
+# quota and Streamlit Cloud throttles the app. Must be set before lightgbm/sklearn load.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 import pandas as pd
 import streamlit as st
