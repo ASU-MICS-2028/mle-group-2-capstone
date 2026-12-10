@@ -100,6 +100,10 @@ never adjusted) · [reports/diagnostics.md](reports/diagnostics.md).
 
 ## How it works
 
+<p align="center">
+  <img src="docs/img/walk_forward.svg" width="900" alt="Animated diagram: five walk-forward folds, each training on all earlier months and testing on the next 12, then a sealed holdout (Aug 2022 - Jul 2023) scored once">
+</p>
+
 ```mermaid
 flowchart LR
     A[HDX download<br/>download.py] --> B[Clean to monthly panel<br/>GHS/kg, gaps flagged<br/>clean.py]
@@ -338,6 +342,7 @@ make all        # data -> check -> features -> baseline -> train -> warn -> inte
 | `make test` | All tests | – |
 | `make lint` | Ruff checks | – |
 | `make app` | Launch the app | – |
+| `make diagram` | Redraw the animated walk-forward diagram from `configs/config.yaml` | `docs/img/walk_forward.svg` |
 | `make readme` | Refresh the status sections of this README from GitHub (needs `gh`) | `README.md` |
 
 ---
