@@ -410,13 +410,13 @@ Full text, evidence and status in [docs/decision_log.md](docs/decision_log.md). 
 | D-10 | Python 3.11 | Eugene | draft |
 | D-11 | Feature rows and clues | Bernard | draft |
 | D-12 | Split details | Bernard | draft |
-| D-13 | Last value is the bar to beat | Henry | owner agreed |
-| D-14 | First model comparison (Ridge, forest) | Henry | owner agreed |
+| D-13 | Last value is the bar to beat | Henry | **agreed** |
+| D-14 | First model comparison (Ridge, forest) | Henry | **agreed** |
 | D-15 | Cost assumptions per bag | Henry | **agreed** |
-| D-16 | No hold advice for cassava | Henry | owner agreed |
-| D-17 | Cost-based warning threshold | Henry | owner agreed |
+| D-16 | No hold advice for cassava | Henry | **agreed** |
+| D-17 | Cost-based warning threshold | Henry | **agreed** |
 | D-18 | App fits on development rows only | Eugene | draft |
-| D-19 | Split-conformal price ranges | Henry | draft |
+| D-19 | Split-conformal price ranges | Henry | **agreed** |
 | D-20 | Final models frozen before the holdout: LightGBM | Henry | **agreed** |
 | D-21 | Price-only features for the main pipeline; FX and rainfall as ablation | Bernard | agreed |
 | D-22 | scikit-learn MLP comparator; no synthetic data augmentation | Bernard | agreed |

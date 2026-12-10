@@ -502,3 +502,14 @@ and here, rather than weakening the rule after the fact.
 **Evidence (file, test output, report):** `gh pr list --state merged --json number,reviews`
 (2026-12-10).
 **Next:** Team read-through.
+
+### 2026-12-10 - Henry's decisions agreed by the team (Henry, with Claude Code, branch docs/henry-decisions-agreed)
+**What we did:** The team agreed D-13, D-14, D-16, D-17 and D-19 (reported by Henry); status set
+to `agreed 2026-12-10` in `docs/decision_log.md` and in the README decision table. D-15 and D-20
+were already agreed on 2026-12-09.
+**Challenges / what went wrong:** Correction to the CONTRIBUTING.md entry above: #38 was also
+merged without an approving review.
+**How we resolved it (or why still open):** Recorded here.
+**Decisions made (link D-n in docs/decision_log.md):** D-13, D-14, D-16, D-17, D-19 agreed.
+**Evidence (file, test output, report):** `docs/decision_log.md`.
+**Next:** Remaining draft decisions belong to other members.
