@@ -14,7 +14,7 @@ export function Dashboard({ s }: { s: Sel }) {
 
   return (
     <div className="space-y-6">
-      <header className="flex items-end justify-between gap-4">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-stone-900">Aggregator Dashboard</h1>
           <AsOf data={data} />
@@ -24,10 +24,10 @@ export function Dashboard({ s }: { s: Sel }) {
 
       <CropPicker crops={data.crops} value={crop.id} onChange={s.setCrop} variant="tab" />
 
-      <div className="grid grid-cols-5 gap-6">
-        <Card className="col-span-3">
+      <div className="grid gap-6 lg:grid-cols-5">
+        <Card className="min-w-0 lg:col-span-3">
           <h2 className="text-lg font-bold">{crop.label} Price Outlook <span className="font-normal text-stone-500">· {market}</span></h2>
-          <dl className="mt-3 flex gap-8">
+          <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
             <div><dt className="text-xs text-stone-500">Current</dt><dd className="text-2xl font-bold">{money(row?.price_now ?? null)}</dd></div>
             <div className="border-l border-stone-200 pl-8">
               <dt className="text-xs text-stone-500">Forecast (80% range)</dt>
@@ -44,7 +44,7 @@ export function Dashboard({ s }: { s: Sel }) {
           <p className="text-xs text-stone-500">GHS per {data.bag_kg}-kg bag, last 24 months. Dashed: forecast; shaded: 80% range.</p>
         </Card>
 
-        <Card className="col-span-2 flex flex-col gap-3">
+        <Card className="flex flex-col gap-3 lg:col-span-2">
           <h2 className="text-lg font-bold">Recommendation</h2>
           <Storehouse className="mx-auto h-auto w-48" />
           <p className={`flex items-center gap-2 font-extrabold ${v === "hold" || v === "sell" ? "text-4xl" : "text-xl"} ${tone.text}`}>
@@ -59,9 +59,9 @@ export function Dashboard({ s }: { s: Sel }) {
         </Card>
       </div>
 
-      <Card>
+      <Card className="overflow-x-auto">
         <h2 className="mb-3 text-lg font-bold">Market Snapshot · {crop.label}</h2>
-        <table className="w-full text-left text-sm">
+        <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="text-xs uppercase text-stone-500">
             <tr><th className="py-2">Market</th><th>Region</th><th>Current price</th><th>Forecast</th><th>Chance of rise</th><th>Status</th></tr>
           </thead>

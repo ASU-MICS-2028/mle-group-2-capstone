@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChartIcon, GearIcon, HomeIcon, Logo } from "./assets/icons";
+import { ChartIcon, GearIcon, HomeIcon, Logo, MonitorIcon, PhoneIcon } from "./assets/icons";
 import { Dashboard } from "./components/Dashboard";
 import { FarmerHome } from "./components/FarmerHome";
 import { MarketsPage } from "./components/MarketsPage";
@@ -8,6 +8,7 @@ import { OfflineBanner } from "./components/ui";
 import { defaultCosts, type Costs } from "./lib/advice";
 import { useBootstrap, useStored } from "./lib/data";
 import type { Advice, Bootstrap, Crop } from "./lib/types";
+import { asMode, hashMode, MODE_HASH, resolveView, type Mode } from "./lib/view";
 
 /** Everything a page needs about the current selection. */
 export interface Sel {
@@ -18,6 +19,7 @@ export interface Sel {
   row: Advice | undefined;
   history: [string, number | null][];
   costs: Costs | null;
+  mode: Mode; // layout choice: auto (by width), farmer or dashboard
   setCrop: (id: string) => void;
   setMarket: (m: string) => void;
   setCosts: (c: Costs | null) => void; // null = back to defaults
@@ -36,7 +38,7 @@ function useHash() {
     addEventListener("hashchange", on);
     return () => removeEventListener("hashchange", on);
   }, []);
-  return ROUTES.some((r) => r.hash === hash) ? hash : "#/";
+  return ROUTES.some((r) => r.hash === hash) || hashMode(hash) ? hash : "#/";
 }
 
 function useMedia(q: string) {
@@ -68,8 +70,14 @@ export default function App() {
 }
 
 function Shell({ data, offline, refresh }: { data: Bootstrap; offline: boolean; refresh: () => void }) {
-  const route = useHash();
-  const desktop = useMedia("(min-width: 1024px)");
+  const hash = useHash();
+  const wide = useMedia("(min-width: 1024px)");
+  const [storedMode, setMode] = useStored<Mode>("pw:view", "auto");
+  const forced = hashMode(hash); // #/farmer, #/dashboard, #/auto: remember the choice, show Home
+  useEffect(() => { if (forced) setMode(forced); }, [forced, setMode]);
+  const mode = forced ?? asMode(storedMode);
+  const desktop = resolveView(mode, wide, hash) === "dashboard";
+  const route = forced ? "#/" : hash;
   const fallbackCrop = (data.crops.find((c) => c.hold_advice) ?? data.crops[0])?.id ?? "";
   const [cropId, setCrop] = useStored("pw:crop", fallbackCrop);
   const [savedMarket, setMarket] = useStored<string | null>("pw:market", null);
@@ -84,6 +92,7 @@ function Shell({ data, offline, refresh }: { data: Bootstrap; offline: boolean; 
     row: data.advice.find((a) => a.crop === crop.id && a.market === market),
     history: data.history[`${crop.id}|${market}`] ?? [],
     costs: allCosts[crop.id] ?? defaultCosts(crop),
+    mode,
     setCrop, setMarket,
     setCosts: (c) => setAllCosts((all) => {
       const next = { ...all };
@@ -100,29 +109,39 @@ function Shell({ data, offline, refresh }: { data: Bootstrap; offline: boolean; 
 
   if (desktop) {
     return (
-      <div className="flex min-h-dvh">
-        <nav aria-label="Main" className="sticky top-0 flex h-dvh w-60 shrink-0 flex-col gap-1 bg-brand-900 p-4">
-          <div className="mb-8 px-2 pt-2"><Logo dark /></div>
+      <div className="flex min-h-dvh flex-col lg:flex-row">
+        <nav aria-label="Main" className="flex shrink-0 items-center gap-1 overflow-x-auto bg-brand-900 p-2 lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:flex-col lg:items-stretch lg:overflow-visible lg:p-4">
+          <div className="shrink-0 px-2 lg:mb-8 lg:pt-2"><Logo dark /></div>
           {ROUTES.map(({ hash, label, Icon }) => (
             <a key={hash} href={hash} aria-current={route === hash ? "page" : undefined}
-              className={`flex min-h-11 items-center gap-3 rounded-xl px-3 font-semibold ${route === hash ? "bg-brand-800 text-white" : "text-green-100 hover:bg-brand-950"}`}>
+              className={`flex min-h-11 shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3 font-semibold ${route === hash ? "bg-brand-800 text-white" : "text-green-100 hover:bg-brand-950"}`}>
               <Icon className="h-5 w-5" /> {label}
             </a>
           ))}
+          <a href={MODE_HASH.farmer} className="flex min-h-11 shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3 font-semibold text-green-100 hover:bg-brand-950 lg:mt-auto">
+            <PhoneIcon className="h-5 w-5" /> Farmer view
+          </a>
         </nav>
         <div className="min-w-0 flex-1">
           {banner}
-          <main className="mx-auto max-w-6xl p-8">{page}</main>
+          <main className="mx-auto max-w-6xl p-4 lg:p-8">{page}</main>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-dvh pb-20">
+    <div className={`min-h-dvh pb-20 ${wide ? "mx-auto max-w-[430px] border-x border-stone-200" : ""}`}>
       {banner}
-      <main className="mx-auto max-w-xl px-4 pt-4">{page}</main>
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-10 flex border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)]">
+      <main className="mx-auto max-w-xl px-4 pt-1">
+        <div className="flex justify-end">
+          <a href={MODE_HASH.dashboard} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-800 hover:underline">
+            <MonitorIcon className="h-4 w-4" /> Dashboard view
+          </a>
+        </div>
+        {page}
+      </main>
+      <nav aria-label="Main" className={`fixed inset-x-0 bottom-0 z-10 flex border-t ${wide ? "mx-auto max-w-[430px]" : ""} border-stone-200 bg-white pb-[env(safe-area-inset-bottom)]`}>
         {ROUTES.map(({ hash, mobileLabel, Icon }) => (
           <a key={hash} href={hash} aria-current={route === hash ? "page" : undefined}
             className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${route === hash ? "text-brand-900" : "text-stone-500"}`}>

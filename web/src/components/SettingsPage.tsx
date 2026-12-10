@@ -1,7 +1,10 @@
 import type { Sel } from "../App";
 import { monthLabel } from "../lib/advice";
+import { MODE_HASH, type Mode } from "../lib/view";
 import { CostSliders, noHoldText, YourEstimate } from "./Advice";
 import { AsOf, Card, CropPicker, marketOptions, Select } from "./ui";
+
+const LAYOUTS: [Mode, string][] = [["auto", "Auto"], ["farmer", "Farmer view"], ["dashboard", "Dashboard"]];
 
 export function SettingsPage({ s }: { s: Sel }) {
   const { data, crop } = s;
@@ -30,6 +33,19 @@ export function SettingsPage({ s }: { s: Sel }) {
             <YourEstimate s={s} />
           </>
         ) : <p className="rounded-xl bg-stone-100 p-3 text-sm text-stone-700">{noHoldText(crop)}</p>}
+      </Card>
+
+      <Card className="space-y-2">
+        <h2 className="font-bold">Layout</h2>
+        <p className="text-sm text-stone-600">Auto shows the farmer view on phones and the dashboard on wide screens.</p>
+        <nav aria-label="Layout" className="flex flex-wrap gap-2">
+          {LAYOUTS.map(([m, label]) => (
+            <a key={m} href={MODE_HASH[m]} aria-current={s.mode === m ? "true" : undefined}
+              className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold ${s.mode === m ? "border-brand-900 bg-brand-900 text-white" : "border-stone-300 bg-white text-stone-700"}`}>
+              {label}
+            </a>
+          ))}
+        </nav>
       </Card>
 
       <Card className="space-y-2 text-sm text-stone-700">

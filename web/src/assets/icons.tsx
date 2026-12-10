@@ -30,7 +30,9 @@ export const WifiOff = (p: P) => (
     <path d="M12 20h.01" />
   </Line>
 );
-export const CloseIcon = (p: P) => <Line {...p}><path d="M6 6l12 12M18 6 6 18" /></Line>;
+export const PhoneIcon = (p: P) => <Line {...p}><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></Line>;
+export const MonitorIcon = (p: P) => <Line {...p}><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></Line>;
+export const CloseIcon =(p: P) => <Line {...p}><path d="M6 6l12 12M18 6 6 18" /></Line>;
 
 /** Brand mark: rising bars with an upward arrow. */
 export const LogoMark = (p: P) => (

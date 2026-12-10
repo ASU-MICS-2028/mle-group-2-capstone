@@ -521,3 +521,18 @@ vitest 7 passed; `tests/test_api.py` 4 passed; ruff clean; Docker image 573 MB, 
 **Open issue:** 2023 local rice and cassava prices are the suspect D-7 aggregates (e.g. Accra rice
 ~500 -> ~1,600 GHS/bag), and the app gives advice on them. Needs a team decision (#11).
 **Next:** Deploy (Render), offline test on a real phone, D-7 handling, retire Streamlit after the defence.
+
+### 2026-12-10 - Farmer/dashboard view switch (Eugene, with Claude Code, branch feat/view-switch)
+**What we did:** The web app no longer picks its layout from screen width alone. New `web/src/lib/view.ts`
+resolves the layout from a mode (auto / farmer / dashboard) and the URL. `#/farmer` and `#/dashboard`
+force a view and are remembered on the device; Settings has a Layout choice to go back to Auto. The
+dashboard sidebar has a "Farmer view" link and the farmer view has a "Dashboard view" link. On a wide
+screen the farmer view is shown at phone width (430 px), centred.
+**Challenges:** If the dashboard were forced on a phone, its 240 px sidebar, five-column grid and table would overflow.
+**How we resolved it:** Below 1024 px the sidebar becomes a scrolling top bar, the grid stacks, and the table
+scrolls inside its card. All changes use `lg:` classes, so the desktop dashboard looks the same as before.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** `npx tsc --noEmit` clean; vitest 12 passed (5 new in
+`web/src/lib/view.test.ts`); build JS 80.94 + 2.20 KB gzipped (budget 90). Checked in Chrome on the fixture,
+and at 390 px width there is no horizontal scroll on any route. Work log: `docs/worklogs/2026-12-10-view-switch.md`.
+**Next:** Eugene to review and commit; demo URLs `#/farmer` and `#/dashboard`.
