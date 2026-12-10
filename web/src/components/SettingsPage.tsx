@@ -1,0 +1,43 @@
+import type { Sel } from "../App";
+import { monthLabel } from "../lib/advice";
+import { CostSliders, noHoldText, YourEstimate } from "./Advice";
+import { AsOf, Card, CropPicker, marketOptions, Select } from "./ui";
+
+export function SettingsPage({ s }: { s: Sel }) {
+  const { data, crop } = s;
+  const allMarkets = [...new Set(data.crops.flatMap((c) => c.markets))].sort();
+
+  return (
+    <div className="space-y-4">
+      <header>
+        <h1 className="text-2xl font-extrabold text-stone-900 lg:text-3xl">Settings</h1>
+        <AsOf data={data} />
+      </header>
+
+      <Card className="space-y-2">
+        <h2 className="font-bold">Default market</h2>
+        <Select label="Default market" value={s.savedMarket ?? s.market} options={marketOptions(allMarkets)} onChange={s.setMarket} className="w-full max-w-xs" />
+        {s.savedMarket && !crop.markets.includes(s.savedMarket) && <p className="text-xs text-stone-500">Not every crop is priced in every market; for crops not priced there, we show the first market alphabetically.</p>}
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="font-bold">My storage costs</h2>
+        <p className="text-sm text-stone-600">Monthly costs as a share of the bag’s value. Defaults add up to the model’s low-cost estimate for each crop.</p>
+        <CropPicker crops={data.crops} value={crop.id} onChange={s.setCrop} variant="tab" />
+        {s.costs ? (
+          <>
+            <CostSliders costs={s.costs} onChange={s.setCosts} />
+            <YourEstimate s={s} />
+          </>
+        ) : <p className="rounded-xl bg-stone-100 p-3 text-sm text-stone-700">{noHoldText(crop)}</p>}
+      </Card>
+
+      <Card className="space-y-2 text-sm text-stone-700">
+        <h2 className="text-base font-bold text-stone-900">About the data</h2>
+        <p>Prices are monthly wholesale market prices from the World Food Programme (WFP), published on the Humanitarian Data Exchange (HDX), shown in GHS per {data.bag_kg}-kg bag.</p>
+        <p>The latest prices are from {monthLabel(data.data_as_of)}, so the advice is for {monthLabel(data.advice_for)}. This is historical data, not today’s prices.</p>
+        <p>Farm-gate prices are usually lower than these market prices.</p>
+      </Card>
+    </div>
+  );
+}
