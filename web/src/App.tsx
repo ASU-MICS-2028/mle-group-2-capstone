@@ -124,7 +124,7 @@ function Shell({ data, offline, refresh }: { data: Bootstrap; offline: boolean; 
         </nav>
         <div className="min-w-0 flex-1">
           {banner}
-          <main className="mx-auto max-w-6xl p-4 lg:p-8">{page}</main>
+          <main className="mx-auto max-w-[1600px] p-4 lg:p-8 2xl:px-12">{page}</main>
         </div>
       </div>
     );
