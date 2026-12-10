@@ -461,3 +461,13 @@ the #30 joblib bundle, whose separately calibrated classifier may differ; revisi
 **Evidence:** ruff clean on `app` and `src`; app checked in the browser for maize/Accra (SELL) and
 cassava (no hold advice).
 **Next:** Deploy on Streamlit Community Cloud; fix the hardcoded reason-code weights (0.22/0.15/0.5).
+
+### 2026-12-10 - Henry's contribution statement (Henry)
+**What we did:** Filled in `contributions/henry.md` (modelling and evaluation) after a walkthrough of
+the splits, metrics, model choice (D-20) and sell/hold warning.
+**Challenges / what went wrong:** None in the repo; the statement was drafted with AI help.
+**How we resolved it (or why still open):** Henry read and approved the draft before commit.
+**Decisions made (link D-n in docs/decision_log.md):** None new; refers to D-7, D-20.
+**Evidence (file, test output, report):** Numbers copied from `reports/models.md`,
+`reports/warning.md` and `docs/decision_log.md` (D-20).
+**Next:** Final report and slides (#20).
