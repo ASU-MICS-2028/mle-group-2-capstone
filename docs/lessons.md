@@ -249,3 +249,17 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
   inside the training window and then checked that it really caught the price about 80% of the time."
 - Likely question: "Why are the ranges so wide?" Because next month's price is genuinely hard to
   predict: our best models barely beat repeating this month's price. A narrow range would be a lie.
+
+## Lesson 12 - Your own break-even: when is holding worth it? (2026-12-10, D-24)
+
+- **Idea:** holding a bag for a month costs a fixed share of its value (storage + spoilage +
+  waiting for cash), say 8%. It only pays if prices rise enough often enough.
+- **The rule in the app:** hold if (chance of a >10% rise) x (how big rises usually are) is
+  bigger than your monthly cost. "How big rises usually are" is measured from past months that
+  did rise more than 10%, development years only (maize: about 22%).
+- **Example:** chance 16%, typical rise 22% -> expected gain 0.16 x 0.22 = 3.5% of the bag.
+  Cost 8% -> sell. You would need about a 36% chance (0.08 / 0.22) before holding pays.
+- **Why it is only "your estimate":** the model's official advice uses a threshold chosen to
+  minimise real past losses (D-17). This simpler rule lets a farmer plug in their own costs
+  on the phone, offline, but it ignores small moves under 10%.
+- Say it: "Enter your own costs and the app tells you how likely a rise must be before storing pays."
