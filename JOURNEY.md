@@ -461,3 +461,19 @@ the #30 joblib bundle, whose separately calibrated classifier may differ; revisi
 **Evidence:** ruff clean on `app` and `src`; app checked in the browser for maize/Accra (SELL) and
 cassava (no hold advice).
 **Next:** Deploy on Streamlit Community Cloud; fix the hardcoded reason-code weights (0.22/0.15/0.5).
+
+### 2026-12-10 - API backend for the React app (Eugene, with Claude Code, branch off feat/react-app)
+**What we did:** Added `api/main.py` (FastAPI). It builds the `api/payload.py` JSON once at startup,
+keeps the bytes and a sha256 ETag in memory, and serves `GET /v1/bootstrap` (304 on a matching
+`If-None-Match`, 1-hour cache + 1-day stale-while-revalidate, gzip) and `GET /healthz`. If
+`web/dist` exists the same service serves the built app with SPA fallback; unknown `/v1/*` paths stay
+404. CORS only for origins listed in `ALLOWED_ORIGINS`. Added `Dockerfile` (node build stage +
+python slim with `libgomp1`), `.dockerignore`, `render.yaml` (one free Docker web service),
+`make api`, and `tests/test_api.py` (fake payload, no data needed).
+**Challenges:** Starlette's TestClient warns that `httpx` is deprecated for it.
+**How we resolved it:** Pinned `httpx2` instead; the tests pass with only `httpx2` installed.
+**Decisions:** One service for app + API so no CORS is needed in production.
+**Evidence:** `ruff check src scripts tests api` clean; `pytest -q tests/test_api.py` 4 passed;
+local smoke test: `/v1/bootstrap` 31535 B plain, 5049 B gzipped, 0 B on 304.
+**Next:** `web/package.json` does not exist yet, so the Docker build fails until the React app is
+committed; then deploy to Render.

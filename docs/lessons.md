@@ -263,3 +263,17 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
   minimise real past losses (D-17). This simpler rule lets a farmer plug in their own costs
   on the phone, offline, but it ignores small moves under 10%.
 - Say it: "Enter your own costs and the app tells you how likely a rise must be before storing pays."
+
+## Lesson 13 - One small cached request (2026-12-10)
+
+- **The idea:** a farmer's phone on a weak network should download the app's data once and then
+  only ask "has anything changed?". The server builds all advice once when it starts and keeps it
+  in memory, so every request is instant.
+- **ETag:** a fingerprint of the data. The phone sends it back; if it still matches, the server
+  answers "304 Not Modified" with no body, so nothing is downloaded again.
+- **Gzip:** the data is squeezed before sending; on our local test it went from about 31 KB to
+  about 5 KB.
+- **One service:** the same server hosts the web app and the data, so the browser never needs
+  cross-site (CORS) permission.
+- Say it: "The app makes one request. After the first time, checking for new advice costs almost
+  nothing, which matters on rural mobile data."

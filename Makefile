@@ -3,7 +3,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: data check features baseline train warn intervals holdout diagnostics ablation benchmarks fairness figures v2 artifacts monitor readme test app lint all
+.PHONY: data check features baseline train warn intervals holdout diagnostics ablation benchmarks fairness figures v2 artifacts monitor readme test app api lint all
 
 data:        ## download + clean -> data/processed/panel.csv
 	$(PY) -m pricewise.download
@@ -63,7 +63,10 @@ test:        ## unit, leakage, overfitting & synthetic e2e tests
 app:         ## launch Streamlit app
 	streamlit run app/app.py
 
-lint:        ## ruff static checks across src, scripts, and tests
-	$(PY) -m ruff check src scripts tests
+api:         ## FastAPI: /v1/bootstrap + built web app (web/dist) on :8000
+	$(PY) -m uvicorn api.main:app --reload
+
+lint:        ## ruff static checks across src, scripts, tests, and api
+	$(PY) -m ruff check src scripts tests api
 
 all: data check features baseline train warn intervals diagnostics test
