@@ -31,8 +31,8 @@ export default defineConfig({
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.endsWith("/v1/bootstrap"),
-            handler: "StaleWhileRevalidate",
-            options: { cacheName: "bootstrap", expiration: { maxEntries: 2 } },
+            handler: "NetworkFirst", // fresh when online; saved copy if the network is slow or gone
+            options: { cacheName: "bootstrap", networkTimeoutSeconds: 4, expiration: { maxEntries: 2 } },
           },
         ],
       },

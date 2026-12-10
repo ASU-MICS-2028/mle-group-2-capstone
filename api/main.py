@@ -27,7 +27,7 @@ from fastapi.responses import FileResponse
 from api import payload
 
 DIST = payload.ROOT / "web" / "dist"
-API_CACHE = "public, max-age=3600, stale-while-revalidate=86400"
+API_CACHE = "no-cache"  # always revalidate: the ETag makes an unchanged check a tiny 304
 IMMUTABLE = "public, max-age=31536000, immutable"
 
 

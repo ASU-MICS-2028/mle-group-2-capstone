@@ -28,6 +28,7 @@ export interface Advice {
   net_gain_low: number | null; // forecast - price - holding cost, per bag
   net_gain_high: number | null;
   reasons: string[];
+  data_warning: string | null; // suspect-data note from configs/config.yaml (D-7)
 }
 
 export interface Bootstrap {

@@ -4,7 +4,7 @@ import type { Sel } from "../App";
 import { money, range, monthLabel, netGainText, pct, VERDICT_TEXT } from "../lib/advice";
 import { CostExpander, noHoldText, TONE, verdictFor, WhyButton } from "./Advice";
 import { PriceChart } from "./PriceChart";
-import { AsOf, Card, CropPicker, marketOptions, Select } from "./ui";
+import { AsOf, Card, CropPicker, DataWarning, marketOptions, Select } from "./ui";
 
 function greeting() {
   const h = new Date().getHours();
@@ -67,6 +67,7 @@ export function FarmerHome({ s }: { s: Sel }) {
               <TrendUp className="h-4 w-4" /> {pct(row.p_rise)} chance of &gt;10% rise
             </p>
             {net && <p className="text-sm text-stone-700">{net}</p>}
+            <DataWarning text={row.data_warning} />
           </>
         )}
         <CostExpander s={s} />

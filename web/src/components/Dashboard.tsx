@@ -3,7 +3,7 @@ import type { Sel } from "../App";
 import { money, range, netGainText, pct, VERDICT_TEXT } from "../lib/advice";
 import { CostExpander, noHoldText, TONE, verdictFor, WhyButton } from "./Advice";
 import { PriceChart } from "./PriceChart";
-import { AsOf, Card, CropPicker, marketOptions, Select, StatusPill } from "./ui";
+import { AsOf, Card, CropPicker, DataWarning, marketOptions, Select, StatusPill } from "./ui";
 
 /** Desktop aggregator dashboard. */
 export function Dashboard({ s }: { s: Sel }) {
@@ -53,6 +53,7 @@ export function Dashboard({ s }: { s: Sel }) {
           <p className="text-sm text-stone-700">{v === "none" ? noHoldText(crop) : VERDICT_TEXT[v].reason}</p>
           {row && v !== "none" && <p className="text-sm font-semibold text-stone-800">{netGainText(row)}</p>}
           {row && <p className={`self-start rounded-full px-3 py-1 text-sm font-semibold ${tone.tint}`}>{pct(row.p_rise)} chance of &gt;10% rise</p>}
+          <DataWarning text={row?.data_warning} />
           <CostExpander s={s} />
           <WhyButton row={row} />
         </Card>

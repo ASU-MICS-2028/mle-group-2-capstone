@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ChevronDown, CropIcon, WifiOff } from "../assets/icons";
+import { ChevronDown, CropIcon, InfoIcon, WifiOff } from "../assets/icons";
 import { monthLabel, VERDICT_TEXT, type Verdict } from "../lib/advice";
 import type { Bootstrap, Crop } from "../lib/types";
 
@@ -72,5 +72,14 @@ export function OfflineBanner({ data, onRetry }: { data: Bootstrap; onRetry: () 
       <span className="flex-1">Offline — showing saved advice from {monthLabel(data.data_as_of)}</span>
       <button type="button" onClick={onRetry} className="min-h-11 rounded-full px-3 font-semibold underline">Retry</button>
     </div>
+  );
+}
+
+export function DataWarning({ text }: { text: string | null | undefined }) {
+  if (!text) return null;
+  return (
+    <p role="note" className="flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-950 ring-1 ring-amber-200">
+      <InfoIcon className="mt-0.5 h-4 w-4 shrink-0" /> {text}
+    </p>
   );
 }

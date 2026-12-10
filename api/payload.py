@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -48,6 +49,15 @@ def _r(x: float, nd: int = 0) -> float | None:
     return None if pd.isna(x) else round(float(x), nd) if nd else round(float(x))
 
 
+def suspect(crop: str, month_now: pd.Timestamp) -> str | None:
+    """Data warning for series whose latest prices fall under a suspect-data decision (D-7)."""
+    rule = yaml.safe_load((ROOT / "configs" / "config.yaml").read_text())["data"].get("suspect_prices")
+    if rule and crop in rule["crops"] and month_now >= pd.Timestamp(rule["from_month"]):
+        return (f"Recent {crop} prices in this dataset look unreliable ({rule['decision']}): "
+                "treat this advice with extra caution.")
+    return None
+
+
 def build(panel: pd.DataFrame, features: pd.DataFrame) -> dict:
     cfg = costs.load()
     fitted = predict.fit(features, cfg)
@@ -67,6 +77,7 @@ def build(panel: pd.DataFrame, features: pd.DataFrame) -> dict:
             "hold_cost_low": _r(r["hold_cost_low"]), "hold_cost_high": _r(r["hold_cost_high"]),
             "net_gain_low": _r(gains["low"]), "net_gain_high": _r(gains["high"]),
             "reasons": str(r["reasons"]).split(" | "),
+            "data_warning": suspect(r["crop"], r["month_now"]),
         })
 
     keys = table[["crop", "market"]].itertuples(index=False)

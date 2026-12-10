@@ -23,7 +23,7 @@ def test_bootstrap_etag_304_gzip(client):
     r = client.get("/v1/bootstrap", headers={"Accept-Encoding": "gzip"})
     assert r.status_code == 200 and r.json() == FAKE
     assert r.headers["content-encoding"] == "gzip"
-    assert "max-age=3600" in r.headers["cache-control"]
+    assert r.headers["cache-control"] == "no-cache"
     etag = r.headers["etag"]
     r2 = client.get("/v1/bootstrap", headers={"If-None-Match": etag})
     assert r2.status_code == 304 and r2.content == b"" and r2.headers["etag"] == etag
