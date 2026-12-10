@@ -32,7 +32,7 @@ in this repository (`reports/models.md`, `reports/warning.md`, `reports/benchmar
 ## 4. Quantitative Performance
 
 ### Walk-Forward Development Folds (`Aug 2017 – Jul 2022`)
-- **Regression (1,487 rows):** LightGBM MAE **0.357** (95% block-bootstrap CI `[0.299, 0.420]`), RMSE **0.765**, MASE(m=12) **1.239** — matching/slightly beating `last value` (`0.358 / 0.777`); `lasso (change)` achieved lowest RMSE (`0.711`).
+- **Regression (1,487 rows):** LightGBM MAE **0.357** (95% block-bootstrap CI `[0.299, 0.420]`), RMSE **0.765**, MASE(m=12) **1.239** — **statistically indistinguishable from a random walk** (`last value 0.358`, Diebold–Mariano `p = 0.539`). The point forecast is an anchor only; the primary ML value is the calibrated Sell/Hold decision engine, 80% conformal bands, and the v2 spatial hub stack (`reports/v2_experiments.md`). `lasso (change)` achieved lowest RMSE (`0.711`).
 - **Sell/Hold warning (1,346 decisions):** PR-AUC **0.337**, ROC-AUC **0.643**, Brier **0.155**, Confusion Matrix `TP=54, FP=68, FN=221, TN=1003` (low cost). Net gain vs. `always sell`: **+1.82 GHS/bag** (`95% CI [0.40, 3.51]`, low) and **+1.50 GHS/bag** (`95% CI [0.09, 3.15]`, high) — the only model strictly above zero in both scenarios, winning **5/5 folds**.
 - **Conformal coverage (`D-19`):** 80% range achieved **80.2%** coverage; 90% range achieved **90.0%**.
 

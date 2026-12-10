@@ -142,14 +142,17 @@ All assigned issues closed.
 
 ## Key results so far
 
-All metrics below are **walk-forward development folds only** (`Aug 2017 – Jul 2022`, 5 × 12-month folds). The final 12 months (`Aug 2022 – Jul 2023`) remain **strictly sealed**.
+Development metrics come from 5 expanding walk-forward folds (`Aug 2017 – Jul 2022`). The frozen `D-20` models were scored **once** on the sealed holdout (`Aug 2022 – Jul 2023`, [reports/holdout.md](reports/holdout.md)).
 
 | Stage | Key finding | Report |
 |---|---|---|
 | **Data check** | 39,038 raw rows (Jan 2006 – Jul 2023), 42 series across 12 markets / 9 regions, 22.3% `>10%` monthly rise share | [reports/data_check.md](reports/data_check.md) |
-| **Regression** | `lightgbm (change)` beats `last value` on MAE (**0.357** vs 0.358) and RMSE (**0.765** vs 0.777); `lasso (change)` achieves best RMSE (**0.711**) | [reports/models.md](reports/models.md) |
-| **Sell / Hold warning** | Calibrated `lightgbm` earns **+1.82 GHS/bag** (low) and **+1.50 GHS/bag** (high), beating `always sell` in **5/5 folds** and all 3 crops | [reports/warning.md](reports/warning.md) |
-| **Pre-run diagnostics** | Data adequacy, D-6 yam overlap confounding, D-7 2023 anomalies, and train-vs-val overfitting checks | [reports/diagnostics.md](reports/diagnostics.md) |
+| **Regression (point)** | `lightgbm (change)` MAE **0.357** is **statistically indistinguishable from a random walk** (`last value` 0.358, DM `p = 0.539`); `lasso (change)` achieves best RMSE (**0.711**). Point forecasts anchor the 80% conformal band (`80.2%` CV coverage) | [reports/models.md](reports/models.md) · [reports/intervals.md](reports/intervals.md) |
+| **Sell / Hold warning** | **Primary ML contribution:** Calibrated `lightgbm` earns **+1.82 GHS/bag** (`95% CI [0.40, 3.51]`, low) and **+1.50** (`[0.09, 3.15]`, high), winning **5/5 folds** (F1-optimal `0.20` loses `-2.85 GHS/bag`) | [reports/warning.md](reports/warning.md) · [reports/benchmarks.md](reports/benchmarks.md) |
+| **Sealed holdout (`D-20`)** | Under Ghana's 2022–2023 inflation shock & D-7 cassava anomalies: AUC `0.523`, net gain `+0.16` (low) / `-1.06` (high); 80% conformal coverage held on maize (`84.3%`) and yam (`83.6%`) | [reports/holdout.md](reports/holdout.md) |
+| **Fairness & diagnostics** | North retains `13.6%` (3/22) vs South `40.9%` (9/22) markets; random 5-fold CV understates MAE by `55.5%`; CPU latency `13.9 ms/row` | [reports/fairness.md](reports/fairness.md) · [reports/diagnostics.md](reports/diagnostics.md) |
+| **v2 & production hardening** | Spatial producing-hub stack lifts ROC-AUC `0.643 -> 0.683` and high-cost net gain `+1.50 -> +2.07 GHS/bag`; includes D-7 holdout quarantine audit, USD-deflation test, drift monitor & FX circuit breaker | [reports/v2_experiments.md](reports/v2_experiments.md) · [reports/monitoring.md](reports/monitoring.md) |
+| **Defence figures & model** | 9 publication-grade 300-DPI PNGs + saved frozen D-20 bundle (`artifacts/pricewise_d20_bundle.joblib`, 123.5 KB) | [reports/FIGURES.md](reports/FIGURES.md) |
 
 ---
 

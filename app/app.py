@@ -9,7 +9,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pricewise import costs, predict
+from pricewise import costs, monitoring, predict
 
 st.set_page_config(page_title="PriceWise Ghana", layout="wide")
 
@@ -46,6 +46,12 @@ st.sidebar.caption(
     f"{fitted.thresholds['high']:.0%} (high cost)"
 )
 
+with st.sidebar.expander("Custom local cooperative costs"):
+    use_custom = st.checkbox("Override default D-15 cost assumptions")
+    s_pct = st.slider("Monthly storage (%)", 0.0, 5.0, 1.0, 0.5) / 100.0
+    sp_pct = st.slider("Monthly spoilage (%)", 0.0, 15.0, 3.0, 0.5) / 100.0
+    c_pct = st.slider("Monthly cash / interest (%)", 0.0, 6.0, 1.5, 0.5) / 100.0
+
 now, nxt = row["month_now"], row["month_next"]
 a, b, c, d = st.columns(4)
 a.metric(f"Latest price ({now:%b %Y})", f"{row['price_now']:.2f} GHS/kg")
@@ -81,6 +87,15 @@ else:
         f"costs an assumed **{row['hold_cost_low']:,.0f} to {row['hold_cost_high']:,.0f} GHS** "
         "(storage, spoilage, delayed cash), whether or not prices rise."
     )
+    if use_custom:
+        custom = monitoring.custom_cost_advice(
+            float(row["price_now"]), float(row["p_rise"]), s_pct, sp_pct, c_pct
+        )
+        st.info(
+            f"**Custom local estimate:** Holding costs **{custom['hold_cost_ghs']:,.0f} GHS/bag** "
+            f"({custom['total_monthly_rate']:.1%}/mo) -> breakeven rise chance "
+            f"**{custom['breakeven_p']:.0%}** -> **{custom['advice'].upper()}**."
+        )
 
 st.subheader("Top 3 reasons behind this signal")
 for reason in str(row["reasons"]).split(" | "):

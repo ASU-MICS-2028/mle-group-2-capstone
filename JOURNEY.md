@@ -417,3 +417,19 @@ macro-FX circuit breaker.
 - Regression v2: spatial stack cuts RMSE `0.765 -> 0.743` while keeping MAE near `0.357`.
 - ACI (`gamma=0.05`): closer to target 80% coverage (`81.2%` vs `82.8%`) with narrower width (`1.132` vs `1.172`).
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` 73 passed.
+
+### 2026-12-10 - Production hardening, D-7 holdout audit & USD-deflation (Bernard, branch feat/production-hardening)
+**What we did:** Added `src/pricewise/monitoring.py` (`make monitor` -> `reports/monitoring.md`)
+and `tests/test_monitoring.py`, wired custom local cooperative cost overrides into `app/app.py`,
+and sharpened point-forecast framing in `README.md` and `docs/model_card.md` (explicitly stating
+point MAE `0.357` vs `last value 0.358`, DM `p=0.539`, is indistinguishable from a random walk).
+**Results (`reports/monitoring.md`, frozen D-20 untouched):**
+- D-7 causal quarantine audit: excluding `>5x` past-median aggregate rows lowers holdout MAE from
+  `1.422 -> 1.088 GHS/kg` (-23.5%), RMSE `3.720 -> 3.372`, and raises 80% coverage `65.0% -> 66.7%`.
+- Real USD-deflated vs nominal: real USD/kg seasonality reaches `MAE 0.067` / `RMSE 0.140 USD/kg`
+  (vs last value `0.068 / 0.145`); reconstructing nominal GHS via origin FX trims RMSE `0.765 -> 0.758`.
+- Honest negative finding on macro-FX circuit breaker: pausing Hold when 3m cedi depreciation > 14.7%
+  (34% of holdout months) reduced holdout net gain (`+0.25 -> -0.68` low; `-0.93 -> -1.70` high)
+  because rapid depreciation drives nominal price rises, so pausing Hold forfeited inflation gains.
+- Rolling 3-month conformal drift monitor tracked 48 CV months (min `57.0%`, 1 alert).
+**Evidence:** `ruff check src scripts tests` clean; `pytest -q` passes all tests.
