@@ -471,3 +471,19 @@ the splits, metrics, model choice (D-20) and sell/hold warning.
 **Evidence (file, test output, report):** Numbers copied from `reports/models.md`,
 `reports/warning.md` and `docs/decision_log.md` (D-20).
 **Next:** Final report and slides (#20).
+
+### 2026-12-10 - README redesign (Henry, with Claude Code, branch docs/readme-redesign)
+**What we did:** Rewrote README.md as a full guide: at-a-glance results (folds and holdout), problem
+and cost definitions, data, pipeline diagram and method by stage, glossary, full result tables,
+honest reading of the holdout, app, every make command, repository layout, document index,
+decision index (D-1 to D-23), limitations, team and process.
+**Challenges / what went wrong:** The old README attributed causes to the holdout drop ("inflation
+shock", "D-7 anomalies") that no report in the repo establishes, and Henry's team cell listed
+code he did not write.
+**How we resolved it (or why still open):** Holdout causes now worded as "may be affected by"
+(D-7 still open); Henry's cell lists his own work. The three auto-generated status blocks were
+kept verbatim and `scripts.update_readme --check` passes.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** Every number traced to `reports/*.md` or
+`docs/decision_log.md` before writing.
+**Next:** Team review of the README.
