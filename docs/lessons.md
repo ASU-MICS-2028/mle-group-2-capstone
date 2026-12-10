@@ -249,3 +249,17 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
   inside the training window and then checked that it really caught the price about 80% of the time."
 - Likely question: "Why are the ranges so wide?" Because next month's price is genuinely hard to
   predict: our best models barely beat repeating this month's price. A narrow range would be a lie.
+
+## Lesson 12 - One small cached request (2026-12-10)
+
+- **The idea:** a farmer's phone on a weak network should download the app's data once and then
+  only ask "has anything changed?". The server builds all advice once when it starts and keeps it
+  in memory, so every request is instant.
+- **ETag:** a fingerprint of the data. The phone sends it back; if it still matches, the server
+  answers "304 Not Modified" with no body, so nothing is downloaded again.
+- **Gzip:** the data is squeezed before sending; on our local test it went from about 31 KB to
+  about 5 KB.
+- **One service:** the same server hosts the web app and the data, so the browser never needs
+  cross-site (CORS) permission.
+- Say it: "The app makes one request. After the first time, checking for new advice costs almost
+  nothing, which matters on rural mobile data."
