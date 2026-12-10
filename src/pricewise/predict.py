@@ -42,8 +42,11 @@ def build_reason_codes(row: pd.Series, seasonal_rate: float) -> list[str]:
     p1 = row["lag_1"]
     if pd.notna(row["lag_2"]) and row["lag_2"] > 0:
         mom = p1 / row["lag_2"] - 1.0
-        direction = "rose" if mom >= 0 else "fell"
-        drivers.append((abs(mom), f"Price {direction} {abs(mom):.0%} last month"))
+        if abs(mom) < 0.005:  # rounds to 0%: "rose 0%" reads as a contradiction
+            drivers.append((0.0, "Price was unchanged last month"))
+        else:
+            direction = "rose" if mom > 0 else "fell"
+            drivers.append((abs(mom), f"Price {direction} {abs(mom):.0%} last month"))
     if pd.notna(row["roll_mean"]) and row["roll_mean"] > 0:
         gap = p1 / row["roll_mean"] - 1.0
         pos = "above" if gap >= 0 else "below"
