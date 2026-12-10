@@ -30,12 +30,12 @@ month rows: 7,298 with a price and 995 flagged gaps.
    silently (D-5).
 2. **Mixed units** (per bag, per kg, per 100 tubers): harmonised to GHS/kg, every factor logged in
    `data/processed/unit_conversions.csv`. Yam "100 Tubers" uses an estimated 2.39 kg per tuber
-   (D-6); 1,295 rows depend on it.
+   (D-6, D-24); 1,295 rows depend on it.
 3. **Missing months** (min 0.9%, median 11.4%, max 37.0% per series): flagged `is_gap`, never
    filled (D-9).
-4. **Suspect 2023 aggregate prices** for cassava and local rice: reported, not edited (D-7).
+4. **Suspect 2023 aggregate prices** for cassava and local rice: reported, not edited (D-7, D-25).
 5. **Nominal cedis:** not adjusted for inflation.
-Items 1, 2 and 4 are draft decisions with team votes pending.
+Items 1, 2 and 4 are decisions with the owner's agreement (D-6, D-7) or still draft (D-5); team votes are pending.
 
 ## Layout
 - `raw/`: untouched download (gitignored).

@@ -58,7 +58,10 @@ Written 2026-12-06. Owner: Perfect (data lead); second owner Bernard.
   unit label (50 KG, 91 KG, 100 KG, 250 KG). **Yam sold in "100 Tubers" has no stated weight**; we
   estimate 2.39 kg per tuber from 41 market-months priced in both units (interquartile range
   1.93-4.54, range 0.73-7.40, so the estimate is weak). 1,295 rows depend on it and carry
-  `kg_factor_assumed = True`. **(D-6, draft, vote pending)**
+  `kg_factor_assumed = True`. **(D-6, owner agreed 2026-12-10, team vote pending; see D-24)** Trying
+  1.93, 2.39 and 4.54 kg per tuber, or dropping yam, moves the LightGBM forecast error by at most
+  0.004 GHS/kg relative to last value (`reports/v2_experiments.md`), but yam's cedi price level and
+  its per-bag costs scale with the factor.
 - **Gaps:** flagged, never filled, never extended past a series' first or last observed month.
   A gap breaks any month-to-month comparison. (D-9)
 - **Inflation:** prices are nominal cedis and are not adjusted. The median maize price rises from
@@ -69,20 +72,24 @@ Written 2026-12-06. Owner: Perfect (data lead); second owner Bernard.
 - **Features and targets:** built in `features.py` from months up to t to predict t+1 (D-11).
 
 ## Known problems
-1. **Suspect 2023 values (D-7, draft, vote pending).** Some WFP-aggregate cassava and local rice
+1. **Suspect 2023 values (D-7, resolved by D-25: owner agreed 2026-12-10, team vote pending).** Some WFP-aggregate cassava and local rice
    prices in 2023 look implausible, e.g. Tema cassava, February 2023: 4,718.95 GHS for a "91 KG"
    unit. Median cassava is 1.69 GHS/kg in 2022 and 11.61 in 2023, and 265 panel points are over
-   five times their series median. The data are **not** altered. One Sekondi/Takoradi cassava
+   five times their series median. The data are **not** altered (D-25). One Sekondi/Takoradi cassava
    series runs 1.4 (Dec 2022), 3.0, 13.5, 2.9, 30.5, 29.9, 32.3, 1.6 (Jul 2023) GHS/kg. Because the final 12
-   months (Aug 2022 - Jul 2023) are our sealed holdout, this also affects the final test.
+   months (Aug 2022 - Jul 2023) are our sealed holdout, this also affects the final test. A
+   post-holdout audit (`reports/monitoring.md`) shows that leaving out rows over five times their
+   past median lowers the final-year MAE from 1.422 to 1.088 GHS/kg, on 141 of the 260 rows. That
+   is evidence about the data, not a reason to change the frozen models.
 2. **Rise share:** 22.3% of consecutive month pairs (n = 6,935) against the proposal's "about
    23%". By crop: yam 29.8%, maize 22.4%, cassava 20.3%, local rice 16.3%.
 3. **The proposal's July/January maize ratio was not supplied.** Our figure from the data is a
    mean of 1.326 (median 1.226, n = 188); it has nothing to compare against yet.
 4. **Wholesale, not farm-gate:** these are market prices traders see, not what a farmer is paid.
 5. **Uneven coverage:** the share of missing months runs from 0.9% to 37.0% per series, and
-   each retained region has only one or two markets. Whether the north is worse served than the south
-   is for the fairness plan to test; we have not measured it.
+   each retained region has only one or two markets. The fairness audit (`reports/fairness.md`) measures it: 3 of 22
+   northern markets in the raw file were retained against 9 of 22 in the south and middle, and the
+   retained northern series miss more months (17.8% against 11.5%).
 
 ## Uses and limits
 - **Intended:** a sell-or-hold decision aid for farmer groups and aggregators, and course work.

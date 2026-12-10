@@ -461,3 +461,20 @@ the #30 joblib bundle, whose separately calibrated classifier may differ; revisi
 **Evidence:** ruff clean on `app` and `src`; app checked in the browser for maize/Accra (SELL) and
 cassava (no hold advice).
 **Next:** Deploy on Streamlit Community Cloud; fix the hardcoded reason-code weights (0.22/0.15/0.5).
+
+### 2026-12-10 - Data decisions closed and report sections 1-3 (Perfect, branch feat/data-decisions)
+**What we did:** Resolved issue #11. D-24 keeps the 2.39 kg-per-tuber yam estimate and keeps
+flagging the rows; D-25 keeps the suspect 2023 values in the data, flagged and reported, instead of
+excluding them. Updated the datasheet, data note and the data sections of `reports/report.md`
+(sections 1-3 written; section 9 pre-filled from `reports/holdout.md` for Henry to check). Lesson 12.
+**Challenges:** D-7 had been proposed as "exclude", but the sealed final year was scored on 9 Dec
+with the data unchanged, and a later audit (`reports/monitoring.md`) shows exclusion would lower
+the final-year MAE from 1.422 to 1.088 on a smaller set of 141 rows.
+**How we resolved it:** Kept the data and decided on cleaning grounds, not on that gain; the audit
+is cited as evidence only. The report shows the final-year result as scored.
+**Decisions made:** D-24, D-25 (owner agreed 2026-12-10; team vote pending).
+**Evidence:** `reports/v2_experiments.md` section 1 (yam sweep within 0.004 GHS/kg of last value),
+`reports/monitoring.md` section 1, `docs/decision_log.md`. Documentation only; no code changed.
+**Next:** team votes on D-24 and D-25; Perfect's contribution statement; teammates write report
+sections 4 to 8 and 10; slides.
+
