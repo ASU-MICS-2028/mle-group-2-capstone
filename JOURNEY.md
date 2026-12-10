@@ -418,6 +418,17 @@ macro-FX circuit breaker.
 - ACI (`gamma=0.05`): closer to target 80% coverage (`81.2%` vs `82.8%`) with narrower width (`1.132` vs `1.172`).
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` 73 passed.
 
+### 2026-12-10 - Colab runner notebook; reviewed and merged #28-#30 (Eugene, branch chore/colab-runner)
+**What we did:** Reviewed and merged PRs #28, #29, #30. Resolved append-only conflicts in `Makefile`,
+`JOURNEY.md` and `AI_USE_LOG.md` by keeping both sides. Added `notebooks/eugene/colab_runner.ipynb`,
+which clones the repo on Colab and runs lint, tests, the pipeline, fairness, benchmarks, figures,
+v2 and the model artifact, then zips `reports/` and `artifacts/`.
+**Challenges:** LightGBM needs `libomp` on macOS and Homebrew could not install it, so tests could not run locally.
+**Resolution:** Heavy runs and tests move to Colab Pro; merges were gated on GitHub CI (green on all three).
+The notebook never runs `make holdout` (sealed holdout already scored once).
+**Evidence:** CI green on #29 and #30 after the conflict merges.
+**Next:** Run the notebook on Colab and check fairness/benchmark reports; build and test the app locally.
+
 ### 2026-12-10 - Production hardening, D-7 holdout audit & USD-deflation (Bernard, branch feat/production-hardening)
 **What we did:** Added `src/pricewise/monitoring.py` (`make monitor` -> `reports/monitoring.md`)
 and `tests/test_monitoring.py`, wired custom local cooperative cost overrides into `app/app.py`,
