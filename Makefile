@@ -3,7 +3,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: data check features baseline train warn intervals holdout diagnostics ablation benchmarks fairness v2 readme test app lint all
+.PHONY: data check features baseline train warn intervals holdout diagnostics ablation benchmarks fairness figures v2 readme test app lint all
 
 data:        ## download + clean -> data/processed/panel.csv
 	$(PY) -m pricewise.download
@@ -41,6 +41,9 @@ benchmarks:  ## full LO4 metrics, CIs, confusion matrices, leakage & latency -> 
 
 fairness:    ## North vs South, crop, season & regime fairness audit -> reports/fairness.md
 	$(PY) -m pricewise.fairness
+
+figures:     ## 8 publication-grade 300-DPI defence figures -> reports/figures/
+	$(PY) -m pricewise.figures
 
 v2:          ## post-holdout v2 research ablations -> reports/v2_experiments.md
 	$(PY) -m pricewise.v2_experiments

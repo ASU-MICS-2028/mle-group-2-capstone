@@ -391,6 +391,16 @@ changed afterwards (D-20). Not re-run.
 **Evidence (file, test output, report):** `reports/holdout.md`; `pytest -q` passes; ruff clean.
 **Next:** Results section of the report and slides; model card (#19) should use these numbers.
 
+### 2026-12-10 - Defence figures pack, app upgrade to D-20 LightGBM, and Model Card (Bernard, branch feat/figures-app-modelcard)
+**What we did:** Upgraded `predict.py` and `app/app.py` to the frozen D-20 LightGBM models with
+80% conformal ranges and top-3 plain-language reason codes. Built `src/pricewise/figures.py`
+(`make figures`) generating 8 publication-grade 300-DPI PNGs in `reports/figures/` and
+`reports/FIGURES.md`. Completed `docs/model_card.md` (Mitchell et al., proxy analysis, Act 843
+regulatory mapping, mitigations) and `docs/model_selection.md` (LO1 feature audit, LO3 derivation
+outlines, LO7 literature grounding).
+**Evidence:** 8 PNGs visually inspected and polished; `ruff check src scripts tests` clean; `pytest -q` passes.
+**Next:** Finalise D-6/D-7 sign-off (#11), write final report, contribution statements, and slides (#20).
+
 ### 2026-12-10 - Post-holdout v2 research ablations (Bernard, branch feat/v2-upgrades)
 **What we did:** Added `src/pricewise/v2_experiments.py` (`make v2`) and leak tests in
 `tests/test_v2_experiments.py`, keeping frozen D-20 models and `reports/holdout.md` untouched.

@@ -72,12 +72,12 @@ Generated from GitHub on **10 Dec 2026** by `scripts/update_readme.py`.
 
 | Workstream | Closed | Still open |
 | --- | :---: | --- |
-| **Data & Quality (D-6, D-7)** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#11](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/11) |
+| **Data & Quality (D-6, D-7)** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#11](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/11) ⏳ |
 | **Features, Splits & Diagnostics** | ![2/2](https://img.shields.io/badge/2%2F2-closed-2e7d32?style=flat-square) | — |
 | **Models, Calibration & Uncertainty** | ![3/3](https://img.shields.io/badge/3%2F3-closed-2e7d32?style=flat-square) | — |
 | **Fairness & Subgroup Audit** | ![1/1](https://img.shields.io/badge/1%2F1-closed-2e7d32?style=flat-square) | — |
 | **App & Figures** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#18](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/18) ⏳ |
-| **Model Card, Holdout & Report** | ![0/2](https://img.shields.io/badge/0%2F2-closed-9aa0a6?style=flat-square) | [#19](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/19) ⏳ [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) |
+| **Model Card, Holdout & Report** | ![0/2](https://img.shields.io/badge/0%2F2-closed-9aa0a6?style=flat-square) | [#19](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/19) ⏳ [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) ⏳ |
 <!-- /status:progress -->
 
 ---
@@ -96,7 +96,7 @@ Generated from GitHub on **10 Dec 2026** by `scripts/update_readme.py`.
 <h3 id="peaelorm">Perfect Elorm Avugla</h3>
 
 <details>
-<summary><img alt="priority blocker" src="https://img.shields.io/badge/-start_now-b03a2e?style=flat-square"> <b>#11 · Resolve D-6 (yam kg/tuber factor) and D-7 (2023 aggregate anomalies)</b></summary>
+<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#11 · Resolve D-6 (yam kg/tuber factor) and D-7 (2023 aggregate anomalies)</b></summary>
 
 | | |
 | --- | --- |
@@ -149,7 +149,7 @@ All assigned issues closed.
 <h3 id="everyone">Everyone</h3>
 
 <details>
-<summary><img alt="not started" src="https://img.shields.io/badge/-to_do-9aa0a6?style=flat-square"> <b>#20 · Final sealed holdout evaluation, report, contribution statements, and slides</b></summary>
+<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#20 · Final sealed holdout evaluation, report, contribution statements, and slides</b></summary>
 
 | | |
 | --- | --- |
