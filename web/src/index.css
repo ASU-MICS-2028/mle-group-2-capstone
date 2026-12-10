@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f7f2;
+  --color-brand-950: #0f3d22;
+  --color-brand-900: #14532d;
+  --color-brand-800: #166534;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-stone-900);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid #16a34a;
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-brand-800);
+}
