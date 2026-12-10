@@ -3,7 +3,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: data check features baseline train warn intervals holdout diagnostics ablation benchmarks fairness figures v2 artifacts monitor readme test app lint all
+.PHONY: data check features baseline train warn intervals holdout diagnostics ablation benchmarks fairness figures v2 artifacts monitor diagram readme test app lint all
 
 data:        ## download + clean -> data/processed/panel.csv
 	$(PY) -m pricewise.download
@@ -53,6 +53,9 @@ artifacts:   ## export frozen D-20 LightGBM bundle -> artifacts/pricewise_d20_bu
 
 monitor:     ## D-7 holdout audit, USD deflation, drift & FX breaker -> reports/monitoring.md
 	$(PY) -m pricewise.monitoring
+
+diagram:     ## animated walk-forward diagram for the README -> docs/img/walk_forward.svg
+	$(PY) -m scripts.walk_forward_svg
 
 readme:      ## rebuild README status tables from GitHub issues (needs gh)
 	$(PY) -m scripts.update_readme

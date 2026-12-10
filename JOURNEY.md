@@ -513,3 +513,18 @@ merged without an approving review.
 **Decisions made (link D-n in docs/decision_log.md):** D-13, D-14, D-16, D-17, D-19 agreed.
 **Evidence (file, test output, report):** `docs/decision_log.md`.
 **Next:** Remaining draft decisions belong to other members.
+
+### 2026-12-10 - Animated walk-forward diagram in the README (Henry, with Claude Code, branch docs/walk-forward-animation)
+**What we did:** Added `scripts/walk_forward_svg.py` (`make diagram`), which reads the split dates
+from `configs/config.yaml` and writes `docs/img/walk_forward.svg`: the five folds grow one by one,
+each test year lights up, then the holdout appears with "scored once". Shown at the top of
+"How it works" in the README.
+**Challenges / what went wrong:** Headless Chrome does not advance CSS animations, so frames could
+not be captured by waiting.
+**How we resolved it (or why still open):** Checked frames by pausing the animation at 4.2 s and
+9.5 s, plus the reduced-motion (static) frame; fold dates in the SVG match `splits.walk_forward`.
+Pure SVG + CSS, no outside service; viewers who ask for reduced motion see the finished diagram.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** `docs/img/walk_forward.svg`; ruff clean;
+`scripts.update_readme --check` passes.
+**Next:** Optional: a short screen recording of the app for the README.
