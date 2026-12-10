@@ -390,3 +390,13 @@ changed afterwards (D-20). Not re-run.
 **Decisions made (link D-n in docs/decision_log.md):** D-15 and D-20 marked agreed.
 **Evidence (file, test output, report):** `reports/holdout.md`; `pytest -q` passes; ruff clean.
 **Next:** Results section of the report and slides; model card (#19) should use these numbers.
+
+### 2026-12-10 - Defence figures pack, app upgrade to D-20 LightGBM, and Model Card (Bernard, branch feat/figures-app-modelcard)
+**What we did:** Upgraded `predict.py` and `app/app.py` to the frozen D-20 LightGBM models with
+80% conformal ranges and top-3 plain-language reason codes. Built `src/pricewise/figures.py`
+(`make figures`) generating 8 publication-grade 300-DPI PNGs in `reports/figures/` and
+`reports/FIGURES.md`. Completed `docs/model_card.md` (Mitchell et al., proxy analysis, Act 843
+regulatory mapping, mitigations) and `docs/model_selection.md` (LO1 feature audit, LO3 derivation
+outlines, LO7 literature grounding).
+**Evidence:** 8 PNGs visually inspected and polished; `ruff check src scripts tests` clean; `pytest -q` passes.
+**Next:** Finalise D-6/D-7 sign-off (#11), write final report, contribution statements, and slides (#20).
