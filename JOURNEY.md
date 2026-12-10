@@ -487,3 +487,18 @@ kept verbatim and `scripts.update_readme --check` passes.
 **Evidence (file, test output, report):** Every number traced to `reports/*.md` or
 `docs/decision_log.md` before writing.
 **Next:** Team review of the README.
+
+### 2026-12-10 - CONTRIBUTING.md updated (Henry, with Claude Code, branch docs/contributing)
+**What we did:** Kept every existing rule and added the ones the project already follows but had
+not written down: holdout scored once (D-20, D-23), every number from code, Python 3.11 (D-10),
+decision status `draft` -> `agreed`, README status markers, notebooks and git history rules, PR
+template and review rotation.
+**Challenges / what went wrong:** The rule "at least one other member reviews before merge" was
+not kept: 22 of the first 26 merged pull requests had no approving GitHub review (approved: #24,
+#28, #29, #30). Unreviewed: #1-#10, #21-#23, #25-#27, #31-#36, including our own #26, #27 and #36.
+**How we resolved it (or why still open):** Kept the rule and reported the gap in CONTRIBUTING.md
+and here, rather than weakening the rule after the fact.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** `gh pr list --state merged --json number,reviews`
+(2026-12-10).
+**Next:** Team read-through.
