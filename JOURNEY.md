@@ -390,3 +390,30 @@ changed afterwards (D-20). Not re-run.
 **Decisions made (link D-n in docs/decision_log.md):** D-15 and D-20 marked agreed.
 **Evidence (file, test output, report):** `reports/holdout.md`; `pytest -q` passes; ruff clean.
 **Next:** Results section of the report and slides; model card (#19) should use these numbers.
+
+### 2026-12-10 - Defence figures pack, app upgrade to D-20 LightGBM, and Model Card (Bernard, branch feat/figures-app-modelcard)
+**What we did:** Upgraded `predict.py` and `app/app.py` to the frozen D-20 LightGBM models with
+80% conformal ranges and top-3 plain-language reason codes. Built `src/pricewise/figures.py`
+(`make figures`) generating 8 publication-grade 300-DPI PNGs in `reports/figures/` and
+`reports/FIGURES.md`. Completed `docs/model_card.md` (Mitchell et al., proxy analysis, Act 843
+regulatory mapping, mitigations) and `docs/model_selection.md` (LO1 feature audit, LO3 derivation
+outlines, LO7 literature grounding).
+**Evidence:** 8 PNGs visually inspected and polished; `ruff check src scripts tests` clean; `pytest -q` passes.
+**Next:** Finalise D-6/D-7 sign-off (#11), write final report, contribution statements, and slides (#20).
+
+### 2026-12-10 - Post-holdout v2 research ablations (Bernard, branch feat/v2-upgrades)
+**What we did:** Added `src/pricewise/v2_experiments.py` (`make v2`) and leak tests in
+`tests/test_v2_experiments.py`, keeping frozen D-20 models and `reports/holdout.md` untouched.
+Tested: (1) causal D-7 anomaly quarantine (314 rows) + D-6 yam sensitivity sweep (q25/median/q75/drop-yam);
+(2) spatial producing-hub lead-lag features (Techiman, Tamale, Ejura -> consumer markets);
+(3) Linear-GBDT stacking + per-crop cost thresholds; (4) Adaptive Conformal Inference (ACI) +
+macro-FX circuit breaker.
+**Results (`reports/v2_experiments.md`, `reports/figures/fig09_v2_upgrades_ablation.png`):**
+- D-6 yam sensitivity: LightGBM MAE stays within +/-0.004 GHS/kg of `last value` across q25 (1.93),
+  median (2.39), q75 (4.54), and drop-yam.
+- Warning v2 (`v2 stack lgb+lr+spatial`): ROC-AUC jumps `0.643 -> 0.683`, PR-AUC `0.337 -> 0.367`,
+  net gain `+1.818 -> +2.181` (low) and `+1.497 -> +2.070` (high) GHS/bag (`+2.398` low with
+  per-crop thresholds).
+- Regression v2: spatial stack cuts RMSE `0.765 -> 0.743` while keeping MAE near `0.357`.
+- ACI (`gamma=0.05`): closer to target 80% coverage (`81.2%` vs `82.8%`) with narrower width (`1.132` vs `1.172`).
+**Evidence:** `ruff check src scripts tests` clean; `pytest -q` 73 passed.

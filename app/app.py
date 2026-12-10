@@ -1,4 +1,4 @@
-"""PriceWise Ghana: next month's price and a sell-or-hold signal. Run with `make app`."""
+"""PriceWise Ghana: next month's price, 80% conformal range, and sell-or-hold signal."""
 
 import sys
 from pathlib import Path
@@ -14,7 +14,7 @@ from pricewise import costs, predict
 st.set_page_config(page_title="PriceWise Ghana", layout="wide")
 
 
-@st.cache_resource(show_spinner="Fitting models (once)...")
+@st.cache_resource(show_spinner="Fitting frozen D-20 LightGBM models (once)...")
 def load():
     data = ROOT / "data" / "processed"
     panel = pd.read_csv(data / "panel.csv", parse_dates=["month"])
@@ -25,8 +25,10 @@ def load():
 
 
 st.title("PriceWise Ghana")
-st.caption("Next month's wholesale price and a sell-or-hold signal for maize, local rice, yam and "
-           "cassava. A student project: a decision aid, not financial advice.")
+st.caption(
+    "Next month's wholesale price, 80% conformal range, and cost-calibrated sell-or-hold "
+    "signal (frozen D-20 LightGBM models). Decision aid only, not financial advice."
+)
 
 if not (ROOT / "data" / "processed" / "features.csv").exists():
     st.error("Data not found. Run `make data` and `make features` first (see README).")
@@ -39,48 +41,73 @@ markets = sorted(table.loc[table["crop"] == crop, "market"])
 market = st.sidebar.selectbox("Market", markets)
 row = table[(table["crop"] == crop) & (table["market"] == market)].iloc[0]
 st.sidebar.caption(f"Region: {row['region'].title()}")
+st.sidebar.caption(
+    f"Hold threshold: {fitted.thresholds['low']:.0%} (low cost) / "
+    f"{fitted.thresholds['high']:.0%} (high cost)"
+)
 
 now, nxt = row["month_now"], row["month_next"]
-a, b, c = st.columns(3)
+a, b, c, d = st.columns(4)
 a.metric(f"Latest price ({now:%b %Y})", f"{row['price_now']:.2f} GHS/kg")
-b.metric(f"Forecast for {nxt:%b %Y}", f"{row['forecast']:.2f} GHS/kg",
-         f"{row['forecast_change']:+.1%}")
-c.metric("Chance of a rise of more than 10%", f"{row['p_rise']:.0%}")
+b.metric(
+    f"Forecast for {nxt:%b %Y}",
+    f"{row['forecast']:.2f} GHS/kg",
+    f"{row['forecast_change']:+.1%}",
+)
+c.metric(
+    "80% likely range",
+    f"{row['forecast_low']:.2f} – {row['forecast_high']:.2f}",
+    "GHS/kg",
+)
+d.metric("Chance of >10% rise", f"{row['p_rise']:.0%}")
 
 st.subheader(f"Should you hold one 100-kg bag of {crop} for a month?")
 if row["advice_low"] == "no hold advice":
-    st.info("No hold advice for fresh cassava: it usually spoils within days of harvest, so "
-            "holding it for a month is not realistic. The price forecast above is still shown, but "
-            "cassava prices in 2023 include suspect values (D-7), so treat it with extra care.")
+    st.info(
+        "No hold advice for fresh cassava: fresh roots spoil within 2–3 days of harvest unless "
+        "cured (FAO, D-16). Cassava prices in 2023 also contain suspect aggregate spikes (D-7)."
+    )
 else:
     low, high = row["advice_low"], row["advice_high"]
     if low == high:
         (st.success if low == "hold" else st.warning)(f"**{low.upper()}** under both cost cases.")
     else:
-        st.warning(f"**It depends on your costs:** {low.upper()} if holding is cheap, "
-                   f"{high.upper()} if it is dear.")
-    st.write(f"The bag is worth about **{row['bag_value']:,.0f} GHS** now. Holding it for a month "
-             f"is assumed to cost **{row['hold_cost_low']:,.0f} to {row['hold_cost_high']:,.0f} "
-             "GHS** (storage, spoilage, interest), whether or not the price rises.")
+        st.warning(
+            f"**Depends on local holding costs:** {low.upper()} under low costs, "
+            f"{high.upper()} under high costs."
+        )
+    st.write(
+        f"A 100-kg bag is worth about **{row['bag_value']:,.0f} GHS** now. Holding for a month "
+        f"costs an assumed **{row['hold_cost_low']:,.0f} to {row['hold_cost_high']:,.0f} GHS** "
+        "(storage, spoilage, delayed cash), whether or not prices rise."
+    )
+
+st.subheader("Top 3 reasons behind this signal")
+for reason in str(row["reasons"]).split(" | "):
+    st.markdown(f"- {reason}")
 
 history = panel[(panel["crop"] == crop) & (panel["market"] == market)].set_index("month")
 st.subheader("Price history (GHS/kg)")
 st.line_chart(history["price_ghs_kg"].tail(48))
 
-with st.expander("How much to trust this"):
+with st.expander("Model reliability, limits & fairness notes"):
     st.markdown(
-        "- **The forecast is no better than repeating this month's price** in our tests "
-        "(`reports/models.md`). Use it as a rough guide.\n"
-        "- **The warning gains little**: in testing, the best model cost somewhat less than "
-        "always selling, with a small average gain per bag (`reports/warning.md`).\n"
-        "- **The cost figures are assumptions** from published studies, not quotes "
-        "(`configs/costs.yaml`, D-15). Local storage, spoilage and loan costs may differ a lot.\n"
-        "- **The models were fitted on months before August 2022.** The final year was kept "
-        "sealed for a last check and has not been used here.\n"
-        "- **Prices are wholesale market prices**, not what a farmer is paid at the farm gate. "
-        "Yam prices rely on an estimated weight per tuber (D-6).\n"
-        "- **Missing months** are left blank in the data, not filled in.")
+        "- **Walk-forward performance (`reports/benchmarks.md`):** Calibrated LightGBM earned "
+        "+1.82 GHS/bag (95% CI [0.40, 3.51]) under low costs and +1.50 [0.09, 3.15] under high "
+        "costs, beating `always sell` in 5/5 folds.\n"
+        "- **Sealed holdout (`reports/holdout.md`, Aug 2022–Jul 2023):** Under Ghana's 2022–2023 "
+        "inflation shock and suspect 2023 aggregate prices (D-7), warning AUC fell to 0.523 "
+        "(+0.16 low / -1.06 high GHS/bag). Treat signals cautiously during macro shocks.\n"
+        "- **80% conformal range (`reports/intervals.md`):** Achieved 80.2% coverage on CV and "
+        "84% on maize/yam in the holdout (lower on cassava/rice due to D-7 anomalies).\n"
+        "- **Geographic fairness (`reports/fairness.md`):** Only 3 of 22 Northern markets "
+        "(Tamale, Bolga, Wa) met the 10-year filter; Northern markets had lower recall (12% vs 21%).\n"
+        "- **Wholesale vs farm-gate:** Prices are wholesale market prices; yam relies on an "
+        "estimated kg-per-tuber factor (D-6)."
+    )
 with st.expander("All markets"):
-    show = table[["crop", "market", "price_now", "forecast", "p_rise",
-                  "advice_low", "advice_high"]]
+    show = table[[
+        "crop", "market", "price_now", "forecast", "forecast_low",
+        "forecast_high", "p_rise", "advice_low", "advice_high",
+    ]]
     st.dataframe(show.round(2), hide_index=True)
