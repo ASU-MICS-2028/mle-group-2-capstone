@@ -502,3 +502,27 @@ and here, rather than weakening the rule after the fact.
 **Evidence (file, test output, report):** `gh pr list --state merged --json number,reviews`
 (2026-12-10).
 **Next:** Team read-through.
+
+### 2026-12-10 - Fairness audit: bootstrap CIs for subgroup gaps (Eugene, with Claude Code, branch feat/fairness-ci, issue #17)
+**What we did:** Extended Bernard's fairness audit (his sections 1-6 unchanged) with a series
+block bootstrap: 95% CIs for the North minus South/Middle gap in recall, false-hold rate, hold
+rate and net gain (low and high cost) of the Sell/Hold warning, the MAE gap of the price forecast,
+and recall per crop. New report section 7, plus an "Interpretation & mitigations" section at the
+top whose numbers are all formatted from the computed tables and whose wording depends on whether
+the recall CI excludes 0. Mitigations: more Northern data, an in-app reliability note for
+Northern markets, per-zone recall monitoring, and no zone-specific thresholds yet.
+**Challenges / what went wrong:** Months within a series are autocorrelated, so resampling rows
+would make the intervals too narrow. The input files (`oof_*.csv`) come from `make benchmarks`,
+which retrains models, so they are not available locally. The Colab notebook ran fairness before
+benchmarks, which fails on a fresh clone.
+**How we resolved it (or why still open):** Resample whole (crop, market) series within each zone,
+2,000 times, seed from `configs/config.yaml`. Tested on synthetic data only. Reordered the Colab
+cell to `make benchmarks fairness ...`. **Real numbers are pending the Colab run**;
+`reports/fairness.md` in this branch is still the old version.
+**Decisions made (link D-n in docs/decision_log.md):** None shared; the bootstrap design is
+explained in the `series_bootstrap` docstring and `docs/worklogs/2026-12-10-fairness-ci.md`.
+**Evidence (file, test output, report):** `tests/test_fairness_bootstrap.py` (CI contains a known
+gap, same seed gives the same result, series stay whole, point estimates match Bernard's table);
+`ruff check src scripts tests` passes.
+**Next:** Run the Colab notebook on this branch, commit the regenerated `reports/fairness.md`,
+read the interpretation section against the tables, then open the PR.
