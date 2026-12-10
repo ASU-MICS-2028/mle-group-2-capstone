@@ -68,7 +68,7 @@ Review rotation: **Perfect → Bernard → Eugene → Henry → Perfect**. Noteb
 ## Progress
 
 <!-- status:progress -->
-Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
+Generated from GitHub on **10 Dec 2026** by `scripts/update_readme.py`.
 
 | Workstream | Closed | Still open |
 | --- | :---: | --- |
@@ -76,8 +76,8 @@ Generated from GitHub on **09 Dec 2026** by `scripts/update_readme.py`.
 | **Features, Splits & Diagnostics** | ![2/2](https://img.shields.io/badge/2%2F2-closed-2e7d32?style=flat-square) | — |
 | **Models, Calibration & Uncertainty** | ![3/3](https://img.shields.io/badge/3%2F3-closed-2e7d32?style=flat-square) | — |
 | **Fairness & Subgroup Audit** | ![1/1](https://img.shields.io/badge/1%2F1-closed-2e7d32?style=flat-square) | — |
-| **App & Figures** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#18](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/18) |
-| **Model Card, Holdout & Report** | ![0/2](https://img.shields.io/badge/0%2F2-closed-9aa0a6?style=flat-square) | [#19](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/19) [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) |
+| **App & Figures** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#18](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/18) ⏳ |
+| **Model Card, Holdout & Report** | ![0/2](https://img.shields.io/badge/0%2F2-closed-9aa0a6?style=flat-square) | [#19](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/19) ⏳ [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) |
 <!-- /status:progress -->
 
 ---
@@ -120,7 +120,7 @@ All assigned issues closed.
 <h3 id="eugene-sew">Eugene Emmanuel Sewor</h3>
 
 <details>
-<summary><img alt="evidence exists, owner must finish" src="https://img.shields.io/badge/-partly_done-d4a72c?style=flat-square"> <b>#18 · Polish Streamlit app with conformal range, cost sensitivity, and figures pack</b></summary>
+<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#18 · Polish Streamlit app with conformal range, cost sensitivity, and figures pack</b></summary>
 
 | | |
 | --- | --- |
@@ -133,7 +133,7 @@ All assigned issues closed.
 
 </details>
 <details>
-<summary><img alt="not started" src="https://img.shields.io/badge/-to_do-9aa0a6?style=flat-square"> <b>#19 · Complete Model Card (docs/model_card.md)</b></summary>
+<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#19 · Complete Model Card (docs/model_card.md)</b></summary>
 
 | | |
 | --- | --- |
