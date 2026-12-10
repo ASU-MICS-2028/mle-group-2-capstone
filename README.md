@@ -11,7 +11,7 @@
   <img alt="CI" src="https://img.shields.io/badge/pipeline-script--driven-2e7d32?style=flat-square">
   <img alt="Data" src="https://img.shields.io/badge/data-WFP_HDX_(CC_BY--IGO)-1f4e79?style=flat-square">
   <!-- status:badge -->
-<img alt="Issues" src="https://img.shields.io/badge/issues-6_of_10_closed-d4a72c?style=flat-square">
+<img alt="Issues" src="https://img.shields.io/badge/issues-8_of_10_closed-d4a72c?style=flat-square">
 <!-- /status:badge -->
 </p>
 
@@ -76,8 +76,8 @@ Generated from GitHub on **10 Dec 2026** by `scripts/update_readme.py`.
 | **Features, Splits & Diagnostics** | ![2/2](https://img.shields.io/badge/2%2F2-closed-2e7d32?style=flat-square) | — |
 | **Models, Calibration & Uncertainty** | ![3/3](https://img.shields.io/badge/3%2F3-closed-2e7d32?style=flat-square) | — |
 | **Fairness & Subgroup Audit** | ![1/1](https://img.shields.io/badge/1%2F1-closed-2e7d32?style=flat-square) | — |
-| **App & Figures** | ![0/1](https://img.shields.io/badge/0%2F1-closed-9aa0a6?style=flat-square) | [#18](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/18) ⏳ |
-| **Model Card, Holdout & Report** | ![0/2](https://img.shields.io/badge/0%2F2-closed-9aa0a6?style=flat-square) | [#19](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/19) ⏳ [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) ⏳ |
+| **App & Figures** | ![1/1](https://img.shields.io/badge/1%2F1-closed-2e7d32?style=flat-square) | — |
+| **Model Card, Holdout & Report** | ![1/2](https://img.shields.io/badge/1%2F2-closed-d4a72c?style=flat-square) | [#20](https://github.com/ASU-MICS-2028/mle-group-2-capstone/issues/20) ⏳ |
 <!-- /status:progress -->
 
 ---
@@ -90,7 +90,7 @@ Generated from GitHub on **10 Dec 2026** by `scripts/update_readme.py`.
 | **Perfect Elorm Avugla** · Data lead | 1 | 1 | [Perfect](#peaelorm) |
 | **Bernard Marfo Adjei** · Features, validation & project manager | 0 | 0 | [Bernard](#adjeibernardmarfo) |
 | **Henry Kofi Brandoh** · Modelling & evaluation | 0 | 0 | [Henry](#henryhkb) |
-| **Eugene Emmanuel Sewor** · App, tooling & fairness | 2 | 0 | [Eugene](#eugene-sew) |
+| **Eugene Emmanuel Sewor** · App, tooling & fairness | 0 | 0 | [Eugene](#eugene-sew) |
 | **Everyone** · Shared capstone deliverables | 1 | 0 | [Everyone](#everyone) |
 
 <h3 id="peaelorm">Perfect Elorm Avugla</h3>
@@ -119,32 +119,7 @@ All assigned issues closed.
 
 <h3 id="eugene-sew">Eugene Emmanuel Sewor</h3>
 
-<details>
-<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#18 · Polish Streamlit app with conformal range, cost sensitivity, and figures pack</b></summary>
-
-| | |
-| --- | --- |
-| **What** | Display calibrated rise probability, conformal forecast band, plain-language sell/hold explanation, and generate defence figures in reports/figures/. |
-| **Why** | Delivers the user-facing app and publication-grade visual evidence for the report and presentation. |
-| **Already done** | Working v1 Streamlit app is merged in app/app.py and src/pricewise/predict.py. |
-| **Where** | `app/app.py, src/pricewise/predict.py, reports/figures/` |
-| **Run** | `make app` |
-| **Done when** | App runs cleanly end to end and all report figures are saved in reports/figures/. |
-
-</details>
-<details>
-<summary><img alt="a pull request for it is open" src="https://img.shields.io/badge/-in_review-1f4e79?style=flat-square"> <b>#19 · Complete Model Card (docs/model_card.md)</b></summary>
-
-| | |
-| --- | --- |
-| **What** | Fill in intended use, out-of-scope uses, metrics across subgroups, caveats (yam conversion, 2023 anomalies, cassava exclusion), and ethical risks. |
-| **Why** | Required capstone deliverable. |
-| **Already done** | Template exists at docs/model_card.md; docs/datasheet.md is already filled. |
-| **Where** | `docs/model_card.md` |
-| **Run** | `make test` |
-| **Done when** | docs/model_card.md has zero TODO placeholders and cites verified report numbers. |
-
-</details>
+All assigned issues closed.
 
 <h3 id="everyone">Everyone</h3>
 
