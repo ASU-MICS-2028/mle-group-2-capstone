@@ -477,3 +477,21 @@ python slim with `libgomp1`), `.dockerignore`, `render.yaml` (one free Docker we
 local smoke test: `/v1/bootstrap` 31535 B plain, 5049 B gzipped, 0 B on 304.
 **Next:** `web/package.json` does not exist yet, so the Docker build fails until the React app is
 committed; then deploy to Render.
+
+### 2026-12-10 - React PWA + FastAPI app to replace Streamlit (Eugene, branch feat/react-app)
+**What we did:** Built the production app from the new design (D-24). `api/payload.py` builds one
+JSON payload (advice for 37 series, 24-month history, crops, costs) from `predict.fit`/`predict.advise`;
+`api/main.py` (FastAPI) serves it from memory with gzip + ETag and also serves the built web app.
+`web/` is a Vite/React/Tailwind PWA: phone "farmer" view and desktop "aggregator dashboard",
+Markets and Settings pages, inline-SVG illustrations, offline cache, custom-cost break-even
+(lesson 12). Built with two Claude Code agents in parallel (API, web) against a shared fixture.
+**Challenges:** Streamlit could not do the two-layout design; the free Streamlit tier throttled
+startup; the API image pulled in Streamlit/statsmodels it does not need.
+**Resolution:** Crops, markets and hold rules come from the model output and `configs/costs.yaml`,
+never hard-coded. Slim `requirements-api.txt` for the Docker image. `OMP_NUM_THREADS=1` in the API.
+**Evidence:** payload 31 KB / 5 KB gzipped; web JS 80.3 KB + 2.2 KB gzipped (budget 90), CSS 5.1 KB;
+vitest 7 passed; `tests/test_api.py` 4 passed; ruff clean; Docker image 573 MB, cold start 10 s
+(downloads data, fits, serves `/healthz`, `/v1/bootstrap`, `/`). Checked both layouts in Chrome.
+**Open issue:** 2023 local rice and cassava prices are the suspect D-7 aggregates (e.g. Accra rice
+~500 -> ~1,600 GHS/bag), and the app gives advice on them. Needs a team decision (#11).
+**Next:** Deploy (Render), offline test on a real phone, D-7 handling, retire Streamlit after the defence.
