@@ -444,3 +444,20 @@ point MAE `0.357` vs `last value 0.358`, DM `p=0.539`, is indistinguishable from
   because rapid depreciation drives nominal price rises, so pausing Hold forfeited inflation gains.
 - Rolling 3-month conformal drift monitor tracked 48 CV months (min `57.0%`, 1 alert).
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` passes all tests.
+
+### 2026-12-10 - Farmer-facing app redesign (Eugene, branch feat/farmer-ui)
+**What we did:** Rebuilt `app/app.py` mobile-first for farmers/traders: crop buttons + market picker
+(no sidebar), one colour-coded verdict card (SELL now / HOLD / depends / no advice), money shown in
+GHS per 100-kg bag, plain-language range and rise chance, 2-year bag-price chart. Model reliability
+notes and the all-markets table kept in expanders. Light theme in `.streamlit/config.toml`. If
+`data/processed/features.csv` is missing (fresh cloud deploy), the app rebuilds it from the public
+WFP file via `download`/`clean`/`features`.
+**Challenges:** #28's view showed an empty "GHS/kg" delta, a red "-0.0%" on flat forecasts, and the
+reason "Price rose 0% last month".
+**Resolution:** Removed the empty delta, hide the delta when the change rounds to 0%, and
+`predict.build_reason_codes` now says "Price was unchanged last month" for moves under 0.5%.
+**Decisions:** App keeps fitting via `predict.fit` (matches the reported numbers) instead of loading
+the #30 joblib bundle, whose separately calibrated classifier may differ; revisit after the defence.
+**Evidence:** ruff clean on `app` and `src`; app checked in the browser for maize/Accra (SELL) and
+cassava (no hold advice).
+**Next:** Deploy on Streamlit Community Cloud; fix the hardcoded reason-code weights (0.22/0.15/0.5).
