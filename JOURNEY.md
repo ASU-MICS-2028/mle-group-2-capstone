@@ -418,6 +418,33 @@ macro-FX circuit breaker.
 - ACI (`gamma=0.05`): closer to target 80% coverage (`81.2%` vs `82.8%`) with narrower width (`1.132` vs `1.172`).
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` 73 passed.
 
+### 2026-12-10 - Colab runner notebook; reviewed and merged #28-#30 (Eugene, branch chore/colab-runner)
+**What we did:** Reviewed and merged PRs #28, #29, #30. Resolved append-only conflicts in `Makefile`,
+`JOURNEY.md` and `AI_USE_LOG.md` by keeping both sides. Added `notebooks/eugene/colab_runner.ipynb`,
+which clones the repo on Colab and runs lint, tests, the pipeline, fairness, benchmarks, figures,
+v2 and the model artifact, then zips `reports/` and `artifacts/`.
+**Challenges:** LightGBM needs `libomp` on macOS and Homebrew could not install it, so tests could not run locally.
+**Resolution:** Heavy runs and tests move to Colab Pro; merges were gated on GitHub CI (green on all three).
+The notebook never runs `make holdout` (sealed holdout already scored once).
+**Evidence:** CI green on #29 and #30 after the conflict merges.
+**Next:** Run the notebook on Colab and check fairness/benchmark reports; build and test the app locally.
+
+### 2026-12-10 - Production hardening, D-7 holdout audit & USD-deflation (Bernard, branch feat/production-hardening)
+**What we did:** Added `src/pricewise/monitoring.py` (`make monitor` -> `reports/monitoring.md`)
+and `tests/test_monitoring.py`, wired custom local cooperative cost overrides into `app/app.py`,
+and sharpened point-forecast framing in `README.md` and `docs/model_card.md` (explicitly stating
+point MAE `0.357` vs `last value 0.358`, DM `p=0.539`, is indistinguishable from a random walk).
+**Results (`reports/monitoring.md`, frozen D-20 untouched):**
+- D-7 causal quarantine audit: excluding `>5x` past-median aggregate rows lowers holdout MAE from
+  `1.422 -> 1.088 GHS/kg` (-23.5%), RMSE `3.720 -> 3.372`, and raises 80% coverage `65.0% -> 66.7%`.
+- Real USD-deflated vs nominal: real USD/kg seasonality reaches `MAE 0.067` / `RMSE 0.140 USD/kg`
+  (vs last value `0.068 / 0.145`); reconstructing nominal GHS via origin FX trims RMSE `0.765 -> 0.758`.
+- Honest negative finding on macro-FX circuit breaker: pausing Hold when 3m cedi depreciation > 14.7%
+  (34% of holdout months) reduced holdout net gain (`+0.25 -> -0.68` low; `-0.93 -> -1.70` high)
+  because rapid depreciation drives nominal price rises, so pausing Hold forfeited inflation gains.
+- Rolling 3-month conformal drift monitor tracked 48 CV months (min `57.0%`, 1 alert).
+**Evidence:** `ruff check src scripts tests` clean; `pytest -q` passes all tests.
+
 ### 2026-12-10 - Farmer-facing app redesign (Eugene, branch feat/farmer-ui)
 **What we did:** Rebuilt `app/app.py` mobile-first for farmers/traders: crop buttons + market picker
 (no sidebar), one colour-coded verdict card (SELL now / HOLD / depends / no advice), money shown in

@@ -47,3 +47,12 @@ Decision point: end of origin month $t$, predicting wholesale price and $>10\%$ 
 1. **Ridge Regression closed-form solution:** $\hat{\beta}_{\text{ridge}} = (X^\top X + \lambda I)^{-1} X^\top y$ derived by setting $\nabla_\beta \left(\|y - X\beta\|_2^2 + \lambda \|\beta\|_2^2\right) = 0$.
 2. **Gradient-Boosted / Decision Tree split gain (LightGBM L1 / L2):** Greedy impurity/gain reduction $\mathcal{G} = \frac{1}{2}\left[\frac{G_L^2}{H_L+\lambda} + \frac{G_R^2}{H_R+\lambda} - \frac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma$ and conditional-median leaf value for L1 loss.
 3. **Bayes-optimal cost threshold:** Holding is preferred iff $\mathbb{E}[\text{Cost}(\text{Hold})] < \mathbb{E}[\text{Cost}(\text{Sell})] \iff (1-p)\,C_{\text{FP}} < p\,C_{\text{FN}} \iff p > \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}}$.
+
+## 5. Irreducible Noise Floor, Augmentation & Framework Choice (Defence Q&A)
+- **Why MAE is `0.357 GHS/kg` (and cannot reach `0.01 GHS/kg` without leakage):**
+  By the bias–variance–noise decomposition $\mathbb{E}[(Y - \hat{f}(X))^2] = \text{Bias}^2 + \text{Variance} + \sigma^2_{\text{irreducible}}$, regularisation, stacking, and spatial hub features reduce variance and bias (lifting v2 ROC-AUC `0.643 -> 0.683` and high-cost net gain `+1.50 -> +2.07 GHS/bag`), but nothing can predict unobservable month-$t+1$ shocks (sudden fuel hikes, cedi swings, transport strikes, or weather damage). On 3–12 GHS/kg staples whose monthly prices swing by $\pm 15\%$–$25\%$ (`Log-MAE = 0.154`, real USD `MAE = 0.067 USD/kg`), `0.01 GHS/kg` (1 pesewa) 30 days ahead is below the economic noise floor.
+- **Why synthetic data augmentation is rejected:**
+  SMOTE or noise-jittered tabular series invent price dynamics that never occurred in Ghana and harm out-of-sample generalisation. Lowering the error floor further requires new real-world leading data (weekly Esoko/MoFA prices, NPA diesel prices, MoFA harvest forecasts).
+- **Why lightweight `scikit-learn` MLP instead of PyTorch Lightning:**
+  The course rule requires classical ML primary with a small neural network as comparator only. On 6,922 tabular rows (~1 MB), a regularised `(32, 16)` `sklearn` MLP reproduces the Grinsztajn et al. (2022) finding (`MAE 0.418`, `AUC 0.607` vs LightGBM `0.357` / `0.643`) in `< 1 s` on CPU without adding ~2.5 GB of deep-learning dependencies to CI.
+

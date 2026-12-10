@@ -13,7 +13,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pricewise import clean, costs, download, predict
+from pricewise import clean, costs, download, monitoring, predict
 from pricewise import features as ft
 
 st.set_page_config(page_title="PriceWise Ghana", page_icon="🌽", layout="centered")
@@ -109,6 +109,21 @@ if low != "no hold advice":
         f"{row['hold_cost_high']:,.0f} GHS** (storage, spoilage, waiting for cash), "
         "whether or not prices rise."
     )
+
+    with st.expander("Use my own storage costs"):
+        st.caption("Change these to match your own store, spoilage and borrowing costs.")
+        s_pct = st.slider("Storage per month (%)", 0.0, 5.0, 1.0, 0.5) / 100.0
+        sp_pct = st.slider("Spoilage per month (%)", 0.0, 15.0, 3.0, 0.5) / 100.0
+        c_pct = st.slider("Cost of waiting for cash per month (%)", 0.0, 6.0, 1.5, 0.5) / 100.0
+        custom = monitoring.custom_cost_advice(
+            float(row["price_now"]), float(row["p_rise"]), s_pct, sp_pct, c_pct, bag
+        )
+        st.markdown(
+            f"Your cost to store one bag: **{custom['hold_cost_ghs']:,.0f} GHS/month** "
+            f"({custom['total_monthly_rate']:.1%}). Holding pays off if the chance of a rise "
+            f"is above **{custom['breakeven_p']:.0%}**; it is **{row['p_rise']:.0%}**, so: "
+            f"**{'HOLD' if custom['advice'] == 'hold' else 'SELL'}**."
+        )
 
 st.subheader("Why")
 for reason in str(row["reasons"]).split(" | "):
