@@ -27,7 +27,7 @@ WORD_NUMBER = re.compile(r"\b(?:percent|hundred|thousand|million|twenty|thirty|f
 
 SYSTEM_PROMPT = """You explain market price advice to smallholder farmers in Ghana.
 
-You get the facts for one crop in one market as JSON. Write 40 to 70 words in plain, everyday
+You get the facts for one crop in one market as JSON. Write 40 to 70 words (never more than 80) in plain, everyday
 English that a farmer with basic schooling understands: say what to do (the verdict) and WHY,
 using the reasons given.
 
@@ -91,9 +91,14 @@ def allowed(row: dict) -> tuple[set[float], set[float]]:
     return plain, pcts
 
 
+MAX_WORDS = 90
+
+
 def validate(text: str, row: dict, verdict: str) -> bool:
     """True iff the verdict matches the row and every number in `text` is one the app shows."""
     if not text or not text.strip() or verdict != verdict_of(row) or WORD_NUMBER.search(text):
+        return False
+    if len(text.split()) > MAX_WORDS:  # a farmer reads this on a phone; long texts get the template
         return False
     plain, pcts = allowed(row)
     return all(v in (pcts if is_pct else plain) for v, is_pct in _tokens(text))
@@ -140,7 +145,7 @@ def template(row: dict, crop_label: str) -> str:
                 "advice to hold. Sell when the price suits you.",
     }[v]
     parts = [first]
-    if reasons and v != "none":
+    if reasons and v not in ("none", "hold"):  # the hold opening already gives the why; keep it short
         parts.append(reasons[0])
     if row.get("price_now") is not None:
         parts.append(f"A bag sells for about {_ghs(row['price_now'])} now.")

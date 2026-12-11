@@ -39,10 +39,10 @@ export function Dashboard({ s }: { s: Sel }) {
           </dl>
           <div className="mt-4">
             <PriceChart history={s.history} forecastMonth={data.advice_for} forecast={row?.forecast ?? null}
-              low={row?.range_low ?? null} high={row?.range_high ?? null} height={260}
+              low={row?.range_low ?? null} high={row?.range_high ?? null} suspectFrom={row?.suspect_from} height={260}
               label={`${crop.label} price per ${data.bag_kg}kg bag in ${market}, with next month's forecast range`} />
           </div>
-          <p className="text-xs text-stone-500">GHS per {data.bag_kg}-kg bag, last 24 months. Dashed: forecast; shaded: 80% range.</p>
+          <p className="text-xs text-stone-500">GHS per {data.bag_kg}-kg bag, last 24 months. Dashed: forecast; shaded: 80% range; dotted: months with no recorded price. Amber: prices flagged as unreliable (D-7), not used to set the scale.</p>
         </Card>
 
         <Card className="flex flex-col gap-3 lg:col-span-2">

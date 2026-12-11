@@ -46,3 +46,8 @@ def test_payload_falls_back_when_saved_text_fails_validation():
     accra, tema = out["advice"]
     assert accra["explanation_source"] == "template" and "700" not in accra["explanation"]
     assert tema["explanation_source"] == "llm" and tema["explanation"] == good
+
+
+def test_validate_rejects_overlong_text():
+    row = {"verdict_low": "sell", "verdict_high": "sell", "reasons": []}
+    assert not explain.validate("Sell now. " * 60, row, "sell")

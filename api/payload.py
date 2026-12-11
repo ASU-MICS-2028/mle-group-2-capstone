@@ -59,6 +59,14 @@ def suspect(crop: str, month_now: pd.Timestamp) -> str | None:
     return None
 
 
+def suspect_from(crop: str, month_now: pd.Timestamp) -> str | None:
+    """First suspect month ("YYYY-MM") for the chart's amber band, or None if not flagged."""
+    if suspect(crop, month_now) is None:
+        return None
+    rule = yaml.safe_load((ROOT / "configs" / "config.yaml").read_text())["data"]["suspect_prices"]
+    return str(rule["from_month"])[:7]
+
+
 def build(panel: pd.DataFrame, features: pd.DataFrame) -> dict:
     cfg = costs.load()
     fitted = predict.fit(features, cfg)
@@ -79,6 +87,7 @@ def build(panel: pd.DataFrame, features: pd.DataFrame) -> dict:
             "net_gain_low": _r(gains["low"]), "net_gain_high": _r(gains["high"]),
             "reasons": str(r["reasons"]).split(" | "),
             "data_warning": suspect(r["crop"], r["month_now"]),
+            "suspect_from": suspect_from(r["crop"], r["month_now"]),
         })
 
     keys = table[["crop", "market"]].itertuples(index=False)

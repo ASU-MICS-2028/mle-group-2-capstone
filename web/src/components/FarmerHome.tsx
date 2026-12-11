@@ -84,9 +84,9 @@ export function FarmerHome({ s }: { s: Sel }) {
       <Card>
         <h2 className="mb-2 font-bold text-stone-900">{crop.label} price, last 2 years</h2>
         <PriceChart history={s.history} forecastMonth={data.advice_for} forecast={row?.forecast ?? null}
-          low={row?.range_low ?? null} high={row?.range_high ?? null} width={360} height={210}
+          low={row?.range_low ?? null} high={row?.range_high ?? null} suspectFrom={row?.suspect_from} width={360} height={210}
           label={`${crop.label} price per ${data.bag_kg}kg bag in ${market}, with next month's forecast range`} />
-        <p className="mt-1 text-xs text-stone-500">GHS per {data.bag_kg}-kg bag. Dashed: forecast; shaded: likely range.</p>
+        <p className="mt-1 text-xs text-stone-500">GHS per {data.bag_kg}-kg bag. Dashed: forecast; shaded: likely range; dotted: months with no recorded price.</p>
       </Card>
     </div>
   );
