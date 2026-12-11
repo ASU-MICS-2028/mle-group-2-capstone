@@ -53,7 +53,7 @@ All steps are in `src/pricewise/clean.py` with tests in `tests/test_clean.py`.
 1. **Wholesale only (D-1).** Retail rows are dropped; the proposal targets wholesale prices.
 2. **Units to GHS/kg.** Most unit labels state the weight (50 KG, 91 KG, 100 KG, 250 KG). Every
    factor is logged in `data/processed/unit_conversions.csv`.
-3. **Yam sold by the tuber (D-6, D-24; owner agreed 2026-12-10, *team vote pending*).** "100 Tubers" has no stated weight. We
+3. **Yam sold by the tuber (D-6, D-26; owner agreed 2026-12-10, *team vote pending*).** "100 Tubers" has no stated weight. We
    estimate 2.39 kg per tuber, the median over 41 market-months priced in both units
    (interquartile range 1.93-4.54, range 0.73-7.40, so the estimate is weak). 1,295 rows depend on
    it and carry `kg_factor_assumed`. Alternatives are a published factor or dropping yam.
@@ -68,10 +68,10 @@ All steps are in `src/pricewise/clean.py` with tests in `tests/test_clean.py`.
    rise; a floating-point guard stops 110/100 - 1 from counting (a bug found by a test).
 
 ### 3.1 Problems we did not fix
-- **Suspect 2023 values (D-7, resolved by D-25; owner agreed 2026-12-10, *team vote pending*).** Some WFP-aggregate cassava and local rice
+- **Suspect 2023 values (D-7, resolved by D-27; owner agreed 2026-12-10, *team vote pending*).** Some WFP-aggregate cassava and local rice
   prices in 2023 look implausible: Tema cassava in February 2023 is 4,718.95 GHS for a "91 KG"
   unit; median cassava is 1.69 GHS/kg in 2022 and 11.61 in 2023; 265 panel points are over five
-  times their series median. The data are not altered (D-25). These months fall inside the sealed final
+  times their series median. The data are not altered (D-27). These months fall inside the sealed final
   year, so they also affect the last test. Why we keep them: the frozen models and the one-off
   final-year score were produced on the unchanged data, so excluding the rows now would make that
   score describe different data and invite a second look at the sealed year. The values are
@@ -95,7 +95,7 @@ All steps are in `src/pricewise/clean.py` with tests in `tests/test_clean.py`.
 |---|---|
 | D-2: 120 observed months | 52 series in 13 markets instead of 42 in 12 |
 | D-6: 2.39 kg per tuber | yam's cedi level and per-bag costs scale with the factor; forecast error vs last value moves by at most 0.004 GHS/kg across 1.93, 2.39, 4.54 kg and dropping yam (`reports/v2_experiments.md`) |
-| D-7: keep suspect 2023 values (D-25) | excluding them would change every later number; final-year MAE 1.422 vs 1.088 on the smaller quarantined set; cassava and local rice forecasts are the most exposed |
+| D-7: keep suspect 2023 values (D-27) | excluding them would change every later number; final-year MAE 1.422 vs 1.088 on the smaller quarantined set; cassava and local rice forecasts are the most exposed |
 | D-9: never fill gaps | filling would raise the number of usable rows and risk leakage |
 
 ## 4. Features and validation
