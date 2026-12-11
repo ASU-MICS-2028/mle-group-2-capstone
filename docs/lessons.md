@@ -249,3 +249,25 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
   inside the training window and then checked that it really caught the price about 80% of the time."
 - Likely question: "Why are the ranges so wide?" Because next month's price is genuinely hard to
   predict: our best models barely beat repeating this month's price. A narrow range would be a lie.
+
+## Lesson 12 - Is the gap real? Bootstrap confidence intervals (2026-12-10)
+- **The question:** the fairness audit shows the Sell/Hold warning catches fewer price rises in
+  the North than in the South/Middle. But the North has only 3 retained markets. With that little
+  data, a gap can appear by luck. How sure are we that it is real?
+- **What a bootstrap does:** pretend our data is the whole world, draw a new "fake sample" from it
+  many times (2,000 here), recompute the gap each time, and look at how much it moves. The middle
+  95% of those gaps is the 95% confidence interval (CI).
+- **Why whole series, not single months:** one market's maize price this month and next month are
+  close, so its months are not independent facts. If we drew single months we would act as if we
+  had hundreds of independent Northern data points, and the interval would look falsely narrow. So
+  we draw whole crop-market series (all their months together), separately in each zone.
+- **How to read it:** if the interval does not contain 0, the gap is unlikely to be luck alone. If
+  it contains 0, we cannot tell; that is *not* proof the model is fair, only that we lack data.
+- **Where:** `src/pricewise/fairness.py` (`series_bootstrap`, `gap_table`), section 7 and the
+  "Interpretation & mitigations" section of `reports/fairness.md`, tests in
+  `tests/test_fairness_bootstrap.py`.
+- Say it: "We re-drew whole markets 2,000 times to see how much the North-South gap wobbles. If
+  the wobble never crosses zero, the gap is real in our data."
+- Likely question: "Why not just set a lower threshold for the North?" Because a threshold tuned
+  on a handful of Northern series would fit noise, and catching more rises also means more false
+  holds, where a farmer stores a bag and loses money. We need more Northern data first.
