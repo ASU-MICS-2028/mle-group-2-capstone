@@ -646,3 +646,22 @@ slide uses the bootstrap CIs from PR #42.
 **Evidence:** deck passes `validate.py`; rendered through PowerPoint and checked slide by slide;
 `pytest tests/test_explain.py tests/test_api.py` 10 passed; vitest 14 passed; ruff clean.
 **Next:** Team reads their speaker notes; merge #42 and #37 after the defence.
+### 2026-12-10 - Data decisions closed and report sections 1-3 (Perfect, branch feat/data-decisions)
+**What we did:** Resolved issue #11. D-26 keeps the 2.39 kg-per-tuber yam estimate and keeps
+flagging the rows; D-27 keeps the suspect 2023 values in the data, flagged and reported, instead of
+excluding them. Updated the datasheet, data note and the data sections of `reports/report.md`
+(sections 1-3 written; section 9 pre-filled from `reports/holdout.md` for Henry to check). Lesson 12.
+**Challenges:** D-7 had been proposed as "exclude", but the sealed final year was scored on 9 Dec
+with the data unchanged, and a later audit (`reports/monitoring.md`) shows exclusion would lower
+the final-year MAE from 1.422 to 1.088 on a smaller set of 141 rows.
+**How we resolved it:** Kept the data and decided on cleaning grounds, not on that gain; the audit
+is cited as evidence only. The report shows the final-year result as scored.
+**Decisions made:** D-26, D-27 (owner agreed 2026-12-10; team vote pending).
+**Merge note (2026-12-11):** `main` moved while the PR was open and Eugene had already used D-24, D-25
+and lesson 12, so these decisions are numbered D-26 and D-27 and the lesson is 16. Both sides of
+every conflict were kept.
+**Evidence:** `reports/v2_experiments.md` section 1 (yam sweep within 0.004 GHS/kg of last value),
+`reports/monitoring.md` section 1, `docs/decision_log.md`. Documentation only; no code changed.
+**Next:** team votes on D-26 and D-27; Perfect's contribution statement; teammates write report
+sections 4 to 8 and 10; slides.
+

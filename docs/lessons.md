@@ -17,6 +17,8 @@ bottom. The history of what we did is in `../JOURNEY.md`; decisions are in `deci
 | 8 | 2026-12-06 | The sell-or-hold warning and its cost | `costs.py`, `warning.py` | yes |
 | 9 | 2026-12-06 | The app | `predict.py`, `app/app.py` | yes |
 | 10 | 2026-12-06 | The datasheet | `docs/datasheet.md`, `data/README.md` | yes |
+| 11 | 2026-12-09 | Price ranges and honest chances | `intervals.py` | yes |
+| 16 | 2026-12-10 | Closing the data decisions | `docs/decision_log.md` D-26, D-27 | yes |
 
 ---
 
@@ -317,3 +319,23 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
 - Say it: "The AI is a translator, not a forecaster. A program checks every number it writes
   against our model's output, and if anything is off we use a fixed sentence instead."
 
+## Lesson 16 - Closing the data decisions (2026-12-10)
+- **The two open questions.** D-6: yam is sold by the tuber and nobody told us what a tuber
+  weighs, so we estimated 2.39 kg. D-7: some 2023 cassava and rice prices look wrong.
+- **D-6 answer: keep the estimate, say it is one.** We tried 1.93, 2.39 and 4.54 kg, and dropping
+  yam. The forecast error compared with repeating last month's price moves by at most 0.004 GHS/kg
+  (`reports/v2_experiments.md`). So the forecasts do not hinge on the factor. But yam's price in
+  cedis, and the cedi cost of a bag, do scale with it, so they stay an estimate.
+- **D-7 answer: keep the rows, flag them, report their effect.** Two reasons. The models and the
+  final-year score were made on the unchanged data, so editing it now would make that score
+  describe different data. And the prices are implausible on their own (4,718.95 GHS for a
+  "91 KG" bag of cassava), which is a cleaning argument, not a scoring one.
+- **Why not drop them if it helps?** Leaving out the suspect rows lowers the final-year error from
+  1.422 to 1.088 GHS/kg, but that is the final year telling us what to do. A choice made after
+  seeing the sealed year is no longer a fair test, and the smaller set (141 rows, not 260) is not
+  like for like. We report it as evidence only.
+- **Owner agreed, team pending.** The decision log records who agreed and when; we do not write
+  "agreed" for the team until they have.
+- Say it: "We kept the questionable data, named it, and showed what it does to the result, rather
+  than quietly cleaning it after seeing the final score."
+- Likely question: "Does the yam weight matter?" For forecasts, hardly; for cedi amounts, yes.
