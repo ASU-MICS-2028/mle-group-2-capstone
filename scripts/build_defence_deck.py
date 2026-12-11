@@ -1,4 +1,4 @@
-"""Build the PriceWise Ghana defence deck on the Ashesi template (python-pptx, template layouts)."""
+"""Build reports/PriceWise_Ghana_Defence.pptx on the Ashesi template: `pip install python-pptx Pillow` then `python scripts/build_defence_deck.py`."""
 from pathlib import Path
 
 from PIL import Image
@@ -10,11 +10,11 @@ from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
-REPO = Path("/Users/eugenedev/Documents/SchoolOps/MLE/Projects/mle-group-2-capstone")
+REPO = Path(__file__).resolve().parents[1]
 FIG = REPO / "reports/figures"
-ASSETS = Path(__file__).parent / "assets"
-TEMPLATE = Path.home() / "Downloads/ashesi-presentation-formal.pptx"
-OUT = Path.home() / "Documents/pw-deck-qa/PriceWise_Ghana_Defence.pptx"
+ASSETS = REPO / "reports/figures/app"  # app screenshots (Playwright, local build)
+TEMPLATE = REPO / "reports/templates/ashesi-presentation-formal.pptx"
+OUT = REPO / "reports/PriceWise_Ghana_Defence.pptx"
 
 MAROON, DARK, GRAY, GOLD = RGBColor(0x9D, 0x44, 0x44), RGBColor(0x1F, 0x1F, 0x1F), RGBColor(0x5F, 0x5F, 0x5F), RGBColor(0xEF, 0xB0, 0x5C)
 TINT, WHITE, LINE = RGBColor(0xF6, 0xEE, 0xEE), RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0xC8, 0xC8, 0xC8)
@@ -422,9 +422,9 @@ text(s, 0.7, 1.65, 11.9, 4.4, [
     "Photos: Wikimedia Commons (CC BY-SA 4.0).",
 ], size=14, space=6)
 text(s, 0.7, 5.75, 11.9, 1.0, [[("AI use  ", {"bold": True, "color": MAROON}),
-    ("We used Claude Code and Antigravity for scaffolding, debugging, tests and figure/slide drafting, and Claude Opus 5.5 "
-     "to word the app's plain-English explanations (numbers checked automatically). All design decisions and analysis were "
-     "reviewed and owned by Group 2; no personal data was shared. Full log: AI_USE_LOG.md.", {})]], size=13)
+    (("We used Claude Code and Antigravity for scaffolding, debugging, tests and figure/slide drafting, and Claude Opus 5.5 "
+      "to word the app's plain-English explanations (numbers checked automatically). All design decisions and analysis were "
+      "reviewed and owned by Group 2; no personal data was shared. Full log: AI_USE_LOG.md."), {})]], size=13)
 notes(s, "")
 footer(s, "Group 2 · Appendix")
 
