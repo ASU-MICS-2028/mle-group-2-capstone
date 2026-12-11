@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: pricewise-ghana
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz

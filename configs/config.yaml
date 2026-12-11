@@ -17,6 +17,12 @@ data:
   source_switch:
     market_prices: [2006, 2020]
     wfp_aggregates: [2019, 2023]
+  # D-7 (draft): 2023 WFP-aggregate prices for these crops look implausible. Data is NOT edited;
+  # the app shows a warning on these series instead.
+  suspect_prices:
+    crops: [cassava, local rice]
+    from_month: 2023-01
+    decision: D-7
 
 gaps:
   fill_with_future_values: false   # hard rule

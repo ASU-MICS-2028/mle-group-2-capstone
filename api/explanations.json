@@ -1,0 +1,187 @@
+{
+ "cassava|Accra": {
+  "source": "llm",
+  "text": "Cassava does not keep long enough to store, so holding it to wait for a better price is not a good plan. Now in Accra a 100 kg bag sells for 334 GHS. Next month's price is only a guess, likely about 338 GHS, but it could turn out different. The price fell 53% last month, and prices jump around a lot. Also, recent cassava prices may be unreliable.",
+  "verdict": "none"
+ },
+ "cassava|Koforidua": {
+  "source": "llm",
+  "text": "Sell your cassava now, at about 347 GHS a bag in Koforidua. Cassava does not keep long enough to store and wait for a better price. Prices have jumped around a lot: the price fell 76% last month and is 71% below its 6-month average. Next month's price is likely about 351 GHS, but this is only a guess and can turn out different. Recent prices for cassava here may also be unreliable.",
+  "verdict": "none"
+ },
+ "cassava|Kumasi": {
+  "source": "llm",
+  "text": "Cassava does not keep long enough to store, so holding it to wait for a better price is not a good plan. In Kumasi, a 100 kg bag sells for about 296 GHS now. Next month it may be around 301 GHS, but that is only a guess and can turn out different. Prices have jumped around a lot lately, and recent cassava prices here may be unreliable.",
+  "verdict": "none"
+ },
+ "cassava|Sekondi/Takoradi": {
+  "source": "llm",
+  "text": "Cassava does not keep long enough to store, so holding it for a better price is not an option. Sell when you are ready. In Sekondi/Takoradi a 100 kg bag sells for about 161 GHS now, and next month it may be around 164 GHS, but that is only a guess and can turn out different. Recent prices for cassava here may be unreliable: the price fell 95% last month and prices jump around a lot.",
+  "verdict": "none"
+ },
+ "cassava|Tamale": {
+  "source": "llm",
+  "text": "Cassava in Tamale is 367 GHS per bag now, and next month it is likely to stay about 367, maybe between 338 and 398. This is only a guess and can turn out different. But cassava does not keep long enough to store, so holding it is not a choice here. Also, recent cassava prices in this market may be unreliable, so check prices before you sell.",
+  "verdict": "none"
+ },
+ "cassava|Techiman": {
+  "source": "llm",
+  "text": "Sell your cassava at Techiman now. Cassava does not keep long enough to store until next month. The price now is 153 GHS per bag. Next month it will likely be about 156 GHS, but that is only a guess and could turn out different. Prices have jumped around a lot lately, falling 91% last month. Also, recent cassava prices may be unreliable.",
+  "verdict": "none"
+ },
+ "local rice|Accra": {
+  "source": "llm",
+  "text": "Sell your Local Rice in Accra now. The price is 1493 GHS per bag, and next month it will likely be about 1485 GHS, maybe between 1419 and 1554. Holding one bag would likely lose you 107 to 132 GHS. There is only a 21% chance of a rise above 10%. This is a guess and can turn out different. Also, recent rice prices here may be unreliable.",
+  "verdict": "sell"
+ },
+ "local rice|Bolga": {
+  "source": "llm",
+  "text": "Sell your Local Rice in Bolga now. A 100 kg bag sells for 870 GHS, and next month's price will likely stay about 870 GHS, between 832 and 911 GHS. This is only a guess and can turn out different. The chance of a rise above 10% is just 16%. Keeping one bag would lose you 57 to 72 GHS. Also, recent rice prices here may be unreliable.",
+  "verdict": "sell"
+ },
+ "local rice|Cape Coast": {
+  "source": "llm",
+  "text": "Sell your Local Rice now in Cape Coast. A bag of 100 kg sells for 1452 GHS today, and next month's price will likely stay about 1452 GHS, maybe between 1387 and 1519 GHS. This is only a guess and can turn out different. There is just an 18% chance of a rise above 10%. Holding one bag likely loses you 96 to 121 GHS. Recent rice prices here may be unreliable.",
+  "verdict": "sell"
+ },
+ "local rice|Ejura": {
+  "source": "llm",
+  "text": "Sell your Local Rice in Ejura now. The price is 1225 GHS per bag, and next month it will likely stay about 1225 GHS, maybe between 1171 and 1282 GHS. This is only a guess and can turn out different. Holding one bag would lose you 80 to 101 GHS after storage costs. The chance of a rise above 10% is only 22%. Note: recent rice prices here may be unreliable.",
+  "verdict": "sell"
+ },
+ "local rice|Kumasi": {
+  "source": "llm",
+  "text": "Sell your Local Rice in Kumasi now. A 100 kg bag sells for 1293 GHS today, and next month it will likely be about 1292 GHS, though this is only a guess and could turn out different. There is just a 19% chance of a big rise. Holding one bag would likely lose you 86 to 108 GHS compared with selling now. Note: recent rice prices here may be unreliable.",
+  "verdict": "sell"
+ },
+ "local rice|Sekondi/Takoradi": {
+  "source": "llm",
+  "text": "Sell your Local Rice now. A 100 kg bag sells for 1004 GHS in Sekondi/Takoradi, and next month it will likely be about 1007 GHS, maybe between 962 and 1053. This is only a guess and can turn out different. Keeping one bag would likely lose you 64 to 81 GHS after storage costs. The price fell 16% last month, and prices jump around a lot. Recent prices for this crop may be unreliable.",
+  "verdict": "sell"
+ },
+ "local rice|Sunyani": {
+  "source": "template",
+  "text": "Holding may pay. There is a real chance of a big price jump next month (32% chance of a rise above 10%). In past seasons, holding when this chance was high paid off on average, but most months the price stays about the same, so hold only if storing is cheap and safe for you. A bag sells for about GHS 742 now. Next month it is likely to be about GHS 744, but prices can turn out different.",
+  "verdict": "hold"
+ },
+ "local rice|Tamale": {
+  "source": "llm",
+  "text": "Sell your Local Rice in Tamale now. A 100 kg bag sells for 690 GHS today, and next month it will likely be about 689 GHS, maybe between 658 and 721 GHS. This is only a guess and can turn out different. There is just an 18% chance of a rise above 10%. Keeping one bag likely loses 47 to 58 GHS. Recent rice prices here may be unreliable.",
+  "verdict": "sell"
+ },
+ "local rice|Techiman": {
+  "source": "llm",
+  "text": "Sell your Local Rice in Techiman now. A 100 kg bag sells for 832 GHS, and next month's price is likely about the same, between 795 and 871 GHS. This is only a guess and can turn out different. Holding one bag is likely to lose you 54 to 68 GHS compared with selling now. The chance of a rise above 10% is only 28%. Recent prices for this crop may be unreliable.",
+  "verdict": "sell"
+ },
+ "local rice|Wa": {
+  "source": "llm",
+  "text": "Sell your Local Rice in Wa now. The price is 833 GHS per bag, and next month's likely price is also about 833 GHS, maybe between 796 and 872. This is only a guess and can turn out different. There is just a 17% chance of a big rise. Holding one bag would likely lose you 55 to 69 GHS after storage costs. Note: recent rice prices here may be unreliable.",
+  "verdict": "sell"
+ },
+ "maize|Accra": {
+  "source": "llm",
+  "text": "Sell your maize now. In Accra a 100 kg bag sells for 556 GHS today, and next month it will likely be about 555 GHS. This is only a guess, and it could turn out anywhere from 460 to 670 GHS. There is just an 18% chance of a rise above 10%. The price did not change last month, and in past years it rose that much in only 15% of Augusts. Holding a bag would likely lose you 24 to 45 GHS.",
+  "verdict": "sell"
+ },
+ "maize|Bolga": {
+  "source": "llm",
+  "text": "Sell your maize now in Bolga. The price is 491 GHS per bag, and next month it will likely be about 491 GHS again. There is only a 16% chance it rises by more than 10%. In past years, maize rose that much in just 15% of Augusts. Keeping one bag would likely lose you 21 to 40 GHS. Next month's price is only a guess and could turn out between 407 and 592 GHS.",
+  "verdict": "sell"
+ },
+ "maize|Cape Coast": {
+  "source": "llm",
+  "text": "Sell your maize now in Cape Coast. The price today is 858 GHS per bag, and next month it will likely stay about 858 GHS, though this is only a guess and could fall to 711 or rise to 1035. There is only a 17% chance of a big rise. The price is already 6% above its 6-month average. Holding one bag would likely lose you 37 to 69 GHS compared with selling now.",
+  "verdict": "sell"
+ },
+ "maize|Ejura": {
+  "source": "llm",
+  "text": "Sell your maize now. In Ejura a 100 kg bag sells for 510 GHS, which is 7% above its average for the last 6 months. Next month's price is likely about 510 GHS too, but this is only a guess and could fall to 423 or rise to 615. There is only a 14% chance of a big jump. Holding one bag would likely lose you 22 to 41 GHS compared with selling now.",
+  "verdict": "sell"
+ },
+ "maize|Koforidua": {
+  "source": "llm",
+  "text": "Sell your maize in Koforidua now. A bag of 100 kg sells for 562 GHS today, and next month's likely price is also about 562 GHS. This is only a guess and could be as low as 466 or as high as 678 GHS. There is just a 16% chance of a rise above 10%. The price fell 4% last month and is already 5% above its 6-month average. Holding one bag would likely lose you 24 to 45 GHS.",
+  "verdict": "sell"
+ },
+ "maize|Kumasi": {
+  "source": "llm",
+  "text": "Sell your maize in Kumasi now. The price today is 887 GHS per bag, which is 8% above its 6-month average. Next month's price will likely stay about 887 GHS, but this is only a guess and could land anywhere from 735 to 1070 GHS. In past years, maize rose more than 10% in only 15% of Augusts. Holding one bag would likely lose you 38 to 71 GHS.",
+  "verdict": "sell"
+ },
+ "maize|Sekondi/Takoradi": {
+  "source": "llm",
+  "text": "Sell your maize now. A 100 kg bag sells for about 969 GHS in Sekondi/Takoradi, and next month's likely price is about 968 GHS. In past years, maize rose more than 10% in only 15% of Augusts. The price now is already 5% above its 6-month average. Keeping one bag would likely lose you 43 to 78 GHS. Next month's price is only a guess, and it could be anywhere from 803 to 1168 GHS.",
+  "verdict": "sell"
+ },
+ "maize|Sunyani": {
+  "source": "template",
+  "text": "Holding may pay. There is a real chance of a big price jump next month (31% chance of a rise above 10%). In past seasons, holding when this chance was high paid off on average, but most months the price stays about the same, so hold only if storing is cheap and safe for you. A bag sells for about GHS 452 now. Next month it is likely to be about GHS 453, but prices can turn out different.",
+  "verdict": "hold"
+ },
+ "maize|Tamale": {
+  "source": "llm",
+  "text": "Sell your maize in Tamale now. A 100 kg bag sells for 615 GHS today, which is 14% above the average of the last 6 months. Next month's price is likely about 614 GHS, but this is only a guess and could fall anywhere from 509 to 741 GHS. In past Augusts, maize rose more than 10% only 15% of the time. Holding one bag would likely lose you 28 to 50 GHS.",
+  "verdict": "sell"
+ },
+ "maize|Techiman": {
+  "source": "llm",
+  "text": "Sell your maize now in Techiman. The price now is 515 GHS per bag, and next month's likely price is also about 515 GHS, though this is only a guess and could fall between 427 and 621 GHS. There is only a 16% chance of a rise above 10%. In past years, maize rose that much in just 15% of Augusts. Keeping one bag would likely lose you 22 to 41 GHS compared with selling now.",
+  "verdict": "sell"
+ },
+ "maize|Tema": {
+  "source": "llm",
+  "text": "Sell your maize in Tema now. The price is 800 GHS per bag, and next month it will likely stay about 800 GHS. There is only a 17% chance of a rise above 10%. In past years, maize rose that much in just 15% of Augusts. Holding one bag would lose you 35 to 64 GHS in costs. Next month's price is only a guess and could turn out different.",
+  "verdict": "sell"
+ },
+ "maize|Wa": {
+  "source": "llm",
+  "text": "Sell your maize in Wa now. The price is 559 GHS per bag, and next month it is likely to stay about 559 GHS, though it could be anywhere from 463 to 674 GHS. This is only a guess and can turn out different. There is just a 16% chance of a rise above 10%. In past years, maize rose that much in only 15% of Augusts. Holding one bag would likely lose you 24 to 45 GHS compared with selling now.",
+  "verdict": "sell"
+ },
+ "yam|Accra": {
+  "source": "llm",
+  "text": "Sell your yam now. In Accra, a 100 kg bag sells for 314 GHS, and next month's likely price is also about 314 GHS. Storing one bag would likely lose you 38 to 43 GHS compared with selling now. There is only a 22% chance of a rise above 10%, and in past years yam rose that much in just 9% of Augusts. Prices jump around a lot, and next month's price is only a guess.",
+  "verdict": "sell"
+ },
+ "yam|Ejura": {
+  "source": "llm",
+  "text": "Sell your yam now at Ejura. The price is 532 GHS per bag, after rising 66% last month, and it is 15% above its 6-month average. Next month's likely price is about 525 GHS, but this is only a guess and could be between 393 and 700 GHS, because prices jump around a lot. There is only a 14% chance of a big rise. Holding one bag would likely lose you 72 to 81 GHS.",
+  "verdict": "sell"
+ },
+ "yam|Koforidua": {
+  "source": "llm",
+  "text": "Sell your yam now in Koforidua. The price is 373 GHS per bag, after rising 30% last month, and it is 16% above its 6-month average. Next month the price will likely be about 365 GHS, though this is only a guess and could land between 274 and 488. There is only a 14% chance of a rise above 10%. Holding one bag would likely lose you 52 to 59 GHS compared with selling now.",
+  "verdict": "sell"
+ },
+ "yam|Kumasi": {
+  "source": "llm",
+  "text": "Sell your yam in Kumasi now. The price is 377 GHS per bag, and next month it will likely be about 370 GHS. There is only a 13% chance of a rise above 10%. In past years, yam rose that much in only 9% of Augusts. Prices jump around a lot, so next month could be anywhere from 277 to 494 GHS. Holding one bag would likely lose you 53 to 59 GHS.",
+  "verdict": "sell"
+ },
+ "yam|Sekondi/Takoradi": {
+  "source": "llm",
+  "text": "Sell your yam now in Sekondi/Takoradi. The price is 488 GHS per bag, after rising 40% last month, and it is 24% above its usual level of the past 6 months. Next month it will likely be around 478 GHS, but this is only a guess and prices jump around. There is just a 19% chance of a big rise. Holding one bag would likely lose you 69 to 77 GHS compared with selling now.",
+  "verdict": "sell"
+ },
+ "yam|Sunyani": {
+  "source": "llm",
+  "text": "Sell your yam now in Sunyani. The price is 843 GHS per bag, and it rose 92% last month. It is now 73% above its 6-month average, and prices have been jumping around a lot. Next month's price will likely be about 808 GHS, but that is only a guess and could be different. There is only a 16% chance of a big rise. Holding one bag would likely lose you 137 to 151 GHS.",
+  "verdict": "sell"
+ },
+ "yam|Tamale": {
+  "source": "llm",
+  "text": "Sell your yam now in Tamale. The price today is 386 GHS per bag, which is 36% above its 6-month average. Next month it will likely be about 373 GHS, though this is only a guess and could be anywhere from 279 to 497. There is only a 12% chance of a rise above 10%. Holding one bag would likely lose you 60 to 67 GHS compared with selling now.",
+  "verdict": "sell"
+ },
+ "yam|Techiman": {
+  "source": "llm",
+  "text": "Sell your yam now at Techiman. A bag of 100 kg sells for about 509 GHS today. Next month it will likely be about 485 GHS, but this is only a guess and could turn out different. The price rose 50% last month and is now 39% above its 6-month average. There is only a 15% chance of a big rise. Holding one bag could lose you 86 to 94 GHS compared with selling now.",
+  "verdict": "sell"
+ },
+ "yam|Wa": {
+  "source": "llm",
+  "text": "Sell your yam now. In Wa a 100 kg bag sells for 414 GHS today. Next month it will likely be about 406 GHS, but that is only a guess and could be anywhere from 304 to 542 GHS. The price rose 82% last month and is now 35% above its 6-month average. Prices jump around a lot. There is only a 14% chance of a rise above 10%. Holding one bag could lose you 57 to 64 GHS.",
+  "verdict": "sell"
+ }
+}

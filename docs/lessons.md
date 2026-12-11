@@ -271,3 +271,49 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
 - Likely question: "Why not just set a lower threshold for the North?" Because a threshold tuned
   on a handful of Northern series would fit noise, and catching more rises also means more false
   holds, where a farmer stores a bag and loses money. We need more Northern data first.
+
+## Lesson 13 - Your own break-even: when is holding worth it? (2026-12-10, D-24)
+
+- **Idea:** holding a bag for a month costs a fixed share of its value (storage + spoilage +
+  waiting for cash), say 8%. It only pays if prices rise enough often enough.
+- **The rule in the app:** hold if (chance of a >10% rise) x (how big rises usually are) is
+  bigger than your monthly cost. "How big rises usually are" is measured from past months that
+  did rise more than 10%, development years only (maize: about 22%).
+- **Example:** chance 16%, typical rise 22% -> expected gain 0.16 x 0.22 = 3.5% of the bag.
+  Cost 8% -> sell. You would need about a 36% chance (0.08 / 0.22) before holding pays.
+- **Why it is only "your estimate":** the model's official advice uses a threshold chosen to
+  minimise real past losses (D-17). This simpler rule lets a farmer plug in their own costs
+  on the phone, offline, but it ignores small moves under 10%.
+- Say it: "Enter your own costs and the app tells you how likely a rise must be before storing pays."
+
+## Lesson 14 - One small cached request (2026-12-10)
+
+- **The idea:** a farmer's phone on a weak network should download the app's data once and then
+  only ask "has anything changed?". The server builds all advice once when it starts and keeps it
+  in memory, so every request is instant.
+- **ETag:** a fingerprint of the data. The phone sends it back; if it still matches, the server
+  answers "304 Not Modified" with no body, so nothing is downloaded again.
+- **Gzip:** the data is squeezed before sending; on our local test it went from about 31 KB to
+  about 5 KB.
+- **One service:** the same server hosts the web app and the data, so the browser never needs
+  cross-site (CORS) permission.
+- Say it: "The app makes one request. After the first time, checking for new advice costs almost
+  nothing, which matters on rural mobile data."
+
+## Lesson 15 - Letting an LLM explain without letting it invent numbers (2026-12-11, D-25)
+
+- **The problem:** "21% chance of >10% rise, 80% range GHS 1,419-1,554" is exact but hard to read
+  for many farmers. A language model writes friendlier sentences, but it can also make up a
+  number that sounds right.
+- **The rule:** the model (LightGBM) still makes every prediction. The LLM only re-words the
+  numbers we give it, once, offline, before the app is built. The phone never talks to an LLM.
+- **The check:** a small program reads every number in the text and accepts it only if the app
+  already shows that number for that crop and market (price now, likely price, percentages,
+  numbers in the reasons, the dates). The "hold / sell" in the answer must match the model's.
+  Spelled-out amounts like "twenty" are rejected too. One failure and the text is thrown away.
+- **The safety net:** a plain template ("Sell now. ... A bag sells for about GHS 556 now.")
+  built from the same numbers. It passes the same check, so the app always has a safe text.
+- **Honesty:** texts written with AI say so in the app ("Written with AI, checked against the numbers").
+- Say it: "The AI is a translator, not a forecaster. A program checks every number it writes
+  against our model's output, and if anything is off we use a fixed sentence instead."
+

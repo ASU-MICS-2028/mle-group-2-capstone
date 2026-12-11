@@ -560,3 +560,89 @@ gap, same seed gives the same result, series stay whole, point estimates match B
 `ruff check src scripts tests` passes.
 **Next:** Run the Colab notebook on this branch, commit the regenerated `reports/fairness.md`,
 read the interpretation section against the tables, then open the PR.
+
+### 2026-12-10 - API backend for the React app (Eugene, with Claude Code, branch off feat/react-app)
+**What we did:** Added `api/main.py` (FastAPI). It builds the `api/payload.py` JSON once at startup,
+keeps the bytes and a sha256 ETag in memory, and serves `GET /v1/bootstrap` (304 on a matching
+`If-None-Match`, 1-hour cache + 1-day stale-while-revalidate, gzip) and `GET /healthz`. If
+`web/dist` exists the same service serves the built app with SPA fallback; unknown `/v1/*` paths stay
+404. CORS only for origins listed in `ALLOWED_ORIGINS`. Added `Dockerfile` (node build stage +
+python slim with `libgomp1`), `.dockerignore`, `render.yaml` (one free Docker web service),
+`make api`, and `tests/test_api.py` (fake payload, no data needed).
+**Challenges:** Starlette's TestClient warns that `httpx` is deprecated for it.
+**How we resolved it:** Pinned `httpx2` instead; the tests pass with only `httpx2` installed.
+**Decisions:** One service for app + API so no CORS is needed in production.
+**Evidence:** `ruff check src scripts tests api` clean; `pytest -q tests/test_api.py` 4 passed;
+local smoke test: `/v1/bootstrap` 31535 B plain, 5049 B gzipped, 0 B on 304.
+**Next:** `web/package.json` does not exist yet, so the Docker build fails until the React app is
+committed; then deploy to Render.
+
+### 2026-12-10 - React PWA + FastAPI app to replace Streamlit (Eugene, branch feat/react-app)
+**What we did:** Built the production app from the new design (D-24). `api/payload.py` builds one
+JSON payload (advice for 37 series, 24-month history, crops, costs) from `predict.fit`/`predict.advise`;
+`api/main.py` (FastAPI) serves it from memory with gzip + ETag and also serves the built web app.
+`web/` is a Vite/React/Tailwind PWA: phone "farmer" view and desktop "aggregator dashboard",
+Markets and Settings pages, inline-SVG illustrations, offline cache, custom-cost break-even
+(lesson 13). Built with two Claude Code agents in parallel (API, web) against a shared fixture.
+**Challenges:** Streamlit could not do the two-layout design; the free Streamlit tier throttled
+startup; the API image pulled in Streamlit/statsmodels it does not need.
+**Resolution:** Crops, markets and hold rules come from the model output and `configs/costs.yaml`,
+never hard-coded. Slim `requirements-api.txt` for the Docker image. `OMP_NUM_THREADS=1` in the API.
+**Evidence:** payload 31 KB / 5 KB gzipped; web JS 80.3 KB + 2.2 KB gzipped (budget 90), CSS 5.1 KB;
+vitest 7 passed; `tests/test_api.py` 4 passed; ruff clean; Docker image 573 MB, cold start 10 s
+(downloads data, fits, serves `/healthz`, `/v1/bootstrap`, `/`). Checked both layouts in Chrome.
+**Open issue:** 2023 local rice and cassava prices are the suspect D-7 aggregates (e.g. Accra rice
+~500 -> ~1,600 GHS/bag), and the app gives advice on them. Needs a team decision (#11).
+**Next:** Deploy (Render), offline test on a real phone, D-7 handling, retire Streamlit after the defence.
+
+### 2026-12-10 - Farmer/dashboard view switch (Eugene, with Claude Code, branch feat/view-switch)
+**What we did:** The web app no longer picks its layout from screen width alone. New `web/src/lib/view.ts`
+resolves the layout from a mode (auto / farmer / dashboard) and the URL. `#/farmer` and `#/dashboard`
+force a view and are remembered on the device; Settings has a Layout choice to go back to Auto. The
+dashboard sidebar has a "Farmer view" link and the farmer view has a "Dashboard view" link. On a wide
+screen the farmer view is shown at phone width (430 px), centred.
+**Challenges:** If the dashboard were forced on a phone, its 240 px sidebar, five-column grid and table would overflow.
+**How we resolved it:** Below 1024 px the sidebar becomes a scrolling top bar, the grid stacks, and the table
+scrolls inside its card. All changes use `lg:` classes, so the desktop dashboard looks the same as before.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** `npx tsc --noEmit` clean; vitest 12 passed (5 new in
+`web/src/lib/view.test.ts`); build JS 80.94 + 2.20 KB gzipped (budget 90). Checked in Chrome on the fixture,
+and at 390 px width there is no horizontal scroll on any route. Work log: `docs/worklogs/2026-12-10-view-switch.md`.
+**Next:** Eugene to review and commit; demo URLs `#/farmer` and `#/dashboard`.
+
+### 2026-12-11 - Simple / Technical explanations (Eugene, with Claude Code, branch feat/explanations)
+**What we did:** Added an "Explanations: Simple / Technical" setting to the web app (default Simple, saved on
+the device). Technical is the app exactly as before. Simple shows the verdict, a short plain-English "why",
+the bag price now and the likely price next month, and a "Show the numbers" link to Technical; the D-7 data
+warning and the "prices as of" line stay in both modes. Applies to the farmer verdict card and the dashboard's
+Recommendation card and "Why this advice?" sheet. Backend: `api/explain.py` checks every explanation
+(`validate`: each number must be one the app shows for that row, verdict must match) and has a deterministic
+`template`; `python -m api.explain` can pre-write texts with Claude Opus 5.5 into `api/explanations.json`;
+`api/payload.py` adds `explanation` and `explanation_source` to each advice row, re-checking saved texts
+against the current numbers. No LLM call at request time.
+**Challenges:** An LLM could write a number the model never produced. Both current HOLD rows (Sunyani rice
+and maize) have a negative net gain, so a friendly text must not promise profit.
+**How we resolved it:** Number-by-number validation with a template fallback; the template for HOLD says the
+jump "may not come". No Anthropic credentials were available on the build machine, so no LLM text was
+generated: all 37 rows use the template.
+**Decisions made (link D-n in docs/decision_log.md):** D-25 (draft; needs instructor confirmation re "classical ML only").
+**Evidence (file, test output, report):** `pytest tests/test_explain.py tests/test_api.py` 8 passed; ruff clean;
+all 37 template texts pass `validate` (47-59 words); fixture regenerated and otherwise identical; `npx tsc --noEmit`
+clean; vitest 14 passed; build JS 81.51 + 2.20 KB gzipped (budget 90). Checked Simple and Technical in Chrome on the
+fixture. Work log: `docs/worklogs/2026-12-11-explanations.md`. Lesson 15.
+**Next:** Eugene to review; optionally run `python -m api.explain` with credentials and spot-read the texts;
+ask the instructor about D-25; commit after approval.
+
+### 2026-12-11 - Defence deck on the Ashesi template, Northern reliability note, HOLD wording (Eugene, branch feat/react-app)
+**What we did:** Built `reports/PriceWise_Ghana_Defence.pptx` (15 slides, Ashesi template) from Bernard's deck
+(#41) with `scripts/build_defence_deck.py`: one story from data to deployment, presenters in consecutive blocks
+(Perfect, Bernard, Henry, Eugene) marked by a small "Presented by" tab, plain-language speaker notes. Added an
+in-app reliability note for Northern markets (Bolga, Tamale, Wa), driven by `fairness.NORTHERN_REGIONS`, as a
+shipped fairness mitigation. Changed the HOLD subtitle from "Better price expected next month" (contradicted the
+flat forecast and the holding-loss line) to "Real chance of a big price jump, if storing is cheap".
+**Challenges:** Bernard's deck had one number with no source in the repo (+2.9 AUC points from seasonality).
+**Resolution:** Every slide number re-checked against `reports/*.md`; the unsourced one was dropped. Fairness
+slide uses the bootstrap CIs from PR #42.
+**Evidence:** deck passes `validate.py`; rendered through PowerPoint and checked slide by slide;
+`pytest tests/test_explain.py tests/test_api.py` 10 passed; vitest 14 passed; ruff clean.
+**Next:** Team reads their speaker notes; merge #42 and #37 after the defence.
