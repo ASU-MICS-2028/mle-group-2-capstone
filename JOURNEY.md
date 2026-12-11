@@ -536,3 +536,26 @@ scrolls inside its card. All changes use `lg:` classes, so the desktop dashboard
 `web/src/lib/view.test.ts`); build JS 80.94 + 2.20 KB gzipped (budget 90). Checked in Chrome on the fixture,
 and at 390 px width there is no horizontal scroll on any route. Work log: `docs/worklogs/2026-12-10-view-switch.md`.
 **Next:** Eugene to review and commit; demo URLs `#/farmer` and `#/dashboard`.
+
+### 2026-12-11 - Simple / Technical explanations (Eugene, with Claude Code, branch feat/explanations)
+**What we did:** Added an "Explanations: Simple / Technical" setting to the web app (default Simple, saved on
+the device). Technical is the app exactly as before. Simple shows the verdict, a short plain-English "why",
+the bag price now and the likely price next month, and a "Show the numbers" link to Technical; the D-7 data
+warning and the "prices as of" line stay in both modes. Applies to the farmer verdict card and the dashboard's
+Recommendation card and "Why this advice?" sheet. Backend: `api/explain.py` checks every explanation
+(`validate`: each number must be one the app shows for that row, verdict must match) and has a deterministic
+`template`; `python -m api.explain` can pre-write texts with Claude Opus 5.5 into `api/explanations.json`;
+`api/payload.py` adds `explanation` and `explanation_source` to each advice row, re-checking saved texts
+against the current numbers. No LLM call at request time.
+**Challenges:** An LLM could write a number the model never produced. Both current HOLD rows (Sunyani rice
+and maize) have a negative net gain, so a friendly text must not promise profit.
+**How we resolved it:** Number-by-number validation with a template fallback; the template for HOLD says the
+jump "may not come". No Anthropic credentials were available on the build machine, so no LLM text was
+generated: all 37 rows use the template.
+**Decisions made (link D-n in docs/decision_log.md):** D-25 (draft; needs instructor confirmation re "classical ML only").
+**Evidence (file, test output, report):** `pytest tests/test_explain.py tests/test_api.py` 8 passed; ruff clean;
+all 37 template texts pass `validate` (47-59 words); fixture regenerated and otherwise identical; `npx tsc --noEmit`
+clean; vitest 14 passed; build JS 81.51 + 2.20 KB gzipped (budget 90). Checked Simple and Technical in Chrome on the
+fixture. Work log: `docs/worklogs/2026-12-11-explanations.md`. Lesson 14.
+**Next:** Eugene to review; optionally run `python -m api.explain` with credentials and spot-read the texts;
+ask the instructor about D-25; commit after approval.

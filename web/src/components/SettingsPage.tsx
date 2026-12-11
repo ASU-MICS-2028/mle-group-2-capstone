@@ -1,10 +1,11 @@
 import type { Sel } from "../App";
 import { monthLabel } from "../lib/advice";
-import { MODE_HASH, type Mode } from "../lib/view";
+import { MODE_HASH, type Explain, type Mode } from "../lib/view";
 import { CostSliders, noHoldText, YourEstimate } from "./Advice";
 import { AsOf, Card, CropPicker, marketOptions, Select } from "./ui";
 
 const LAYOUTS: [Mode, string][] = [["auto", "Auto"], ["farmer", "Farmer view"], ["dashboard", "Dashboard"]];
+const EXPLAINS: [Explain, string][] = [["simple", "Simple"], ["technical", "Technical"]];
 
 export function SettingsPage({ s }: { s: Sel }) {
   const { data, crop } = s;
@@ -33,6 +34,21 @@ export function SettingsPage({ s }: { s: Sel }) {
             <YourEstimate s={s} />
           </>
         ) : <p className="rounded-xl bg-stone-100 p-3 text-sm text-stone-700">{noHoldText(crop)}</p>}
+      </Card>
+
+      <Card>
+        <fieldset className="space-y-2">
+          <legend className="font-bold">Explanations</legend>
+          <p className="text-sm text-stone-600">Simple explains the advice in plain words. Technical shows all the numbers: price ranges, chance of a rise, costs and reasons.</p>
+          <div className="flex flex-wrap gap-2">
+            {EXPLAINS.map(([e, label]) => (
+              <label key={e} className={`inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-800 ${s.explain === e ? "border-brand-900 bg-brand-900 text-white" : "border-stone-300 bg-white text-stone-700"}`}>
+                <input type="radio" name="explain" value={e} checked={s.explain === e} onChange={() => s.setExplain(e)} className="sr-only" />
+                {label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
       </Card>
 
       <Card className="space-y-2">

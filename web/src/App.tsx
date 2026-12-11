@@ -8,7 +8,7 @@ import { OfflineBanner } from "./components/ui";
 import { defaultCosts, type Costs } from "./lib/advice";
 import { useBootstrap, useStored } from "./lib/data";
 import type { Advice, Bootstrap, Crop } from "./lib/types";
-import { asMode, hashMode, MODE_HASH, resolveView, type Mode } from "./lib/view";
+import { asExplain, asMode, EXPLAIN_KEY, hashMode, MODE_HASH, resolveView, type Explain, type Mode } from "./lib/view";
 
 /** Everything a page needs about the current selection. */
 export interface Sel {
@@ -20,6 +20,8 @@ export interface Sel {
   history: [string, number | null][];
   costs: Costs | null;
   mode: Mode; // layout choice: auto (by width), farmer or dashboard
+  explain: Explain; // simple (plain words, default) or technical (all the numbers)
+  setExplain: (e: Explain) => void;
   setCrop: (id: string) => void;
   setMarket: (m: string) => void;
   setCosts: (c: Costs | null) => void; // null = back to defaults
@@ -82,6 +84,7 @@ function Shell({ data, offline, refresh }: { data: Bootstrap; offline: boolean; 
   const [cropId, setCrop] = useStored("pw:crop", fallbackCrop);
   const [savedMarket, setMarket] = useStored<string | null>("pw:market", null);
   const [allCosts, setAllCosts] = useStored<Record<string, Costs>>("pw:costs", {});
+  const [explain, setExplain] = useStored<Explain>(EXPLAIN_KEY, "simple");
 
   const crop = data.crops.find((c) => c.id === cropId) ?? data.crops.find((c) => c.id === fallbackCrop);
   if (!crop) return <p className="p-8 text-center">No crops in this data.</p>;
@@ -93,6 +96,7 @@ function Shell({ data, offline, refresh }: { data: Bootstrap; offline: boolean; 
     history: data.history[`${crop.id}|${market}`] ?? [],
     costs: allCosts[crop.id] ?? defaultCosts(crop),
     mode,
+    explain: asExplain(explain), setExplain,
     setCrop, setMarket,
     setCosts: (c) => setAllCosts((all) => {
       const next = { ...all };

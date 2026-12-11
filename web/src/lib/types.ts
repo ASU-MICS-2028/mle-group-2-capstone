@@ -29,6 +29,8 @@ export interface Advice {
   net_gain_high: number | null;
   reasons: string[];
   data_warning: string | null; // suspect-data note from configs/config.yaml (D-7)
+  explanation: string; // plain-English "why", checked against these numbers (api/explain.py)
+  explanation_source: "llm" | "template";
 }
 
 export interface Bootstrap {

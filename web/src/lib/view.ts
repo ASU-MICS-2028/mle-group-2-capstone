@@ -19,3 +19,12 @@ export function resolveView(mode: Mode, wide: boolean, hash: string): View {
   const m = hashMode(hash) ?? mode;
   return m === "auto" ? (wide ? "dashboard" : "farmer") : m;
 }
+
+/** How advice is explained: plain words (default) or the full numbers. */
+export type Explain = "simple" | "technical";
+export const EXPLAIN_KEY = "pw:explain";
+
+/** Stored values come from localStorage, so anything unexpected falls back to simple. */
+export function asExplain(v: unknown): Explain {
+  return v === "technical" ? "technical" : "simple";
+}

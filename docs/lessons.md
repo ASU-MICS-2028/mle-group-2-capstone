@@ -277,3 +277,21 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
   cross-site (CORS) permission.
 - Say it: "The app makes one request. After the first time, checking for new advice costs almost
   nothing, which matters on rural mobile data."
+
+## Lesson 14 - Letting an LLM explain without letting it invent numbers (2026-12-11, D-25)
+
+- **The problem:** "21% chance of >10% rise, 80% range GHS 1,419-1,554" is exact but hard to read
+  for many farmers. A language model writes friendlier sentences, but it can also make up a
+  number that sounds right.
+- **The rule:** the model (LightGBM) still makes every prediction. The LLM only re-words the
+  numbers we give it, once, offline, before the app is built. The phone never talks to an LLM.
+- **The check:** a small program reads every number in the text and accepts it only if the app
+  already shows that number for that crop and market (price now, likely price, percentages,
+  numbers in the reasons, the dates). The "hold / sell" in the answer must match the model's.
+  Spelled-out amounts like "twenty" are rejected too. One failure and the text is thrown away.
+- **The safety net:** a plain template ("Sell now. ... A bag sells for about GHS 556 now.")
+  built from the same numbers. It passes the same check, so the app always has a safe text.
+- **Honesty:** texts written with AI say so in the app ("Written with AI, checked against the numbers").
+- Say it: "The AI is a translator, not a forecaster. A program checks every number it writes
+  against our model's output, and if anything is off we use a fixed sentence instead."
+

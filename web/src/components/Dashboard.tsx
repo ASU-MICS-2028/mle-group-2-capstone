@@ -1,7 +1,7 @@
 import { Storehouse } from "../assets/illustrations";
 import type { Sel } from "../App";
 import { money, range, netGainText, pct, VERDICT_TEXT } from "../lib/advice";
-import { CostExpander, noHoldText, TONE, verdictFor, WhyButton } from "./Advice";
+import { CostExpander, noHoldText, SimpleExplain, TONE, verdictFor, WhyButton } from "./Advice";
 import { PriceChart } from "./PriceChart";
 import { AsOf, Card, CropPicker, DataWarning, marketOptions, Select, StatusPill } from "./ui";
 
@@ -10,6 +10,7 @@ export function Dashboard({ s }: { s: Sel }) {
   const { data, crop, market, row } = s;
   const v = verdictFor(crop, row);
   const tone = TONE[v];
+  const simple = s.explain === "simple" && row;
   const rows = data.advice.filter((a) => a.crop === crop.id).sort((a, b) => a.market.localeCompare(b.market));
 
   return (
@@ -50,12 +51,16 @@ export function Dashboard({ s }: { s: Sel }) {
           <p className={`flex items-center gap-2 font-extrabold ${v === "hold" || v === "sell" ? "text-4xl" : "text-xl"} ${tone.text}`}>
             <tone.Icon className="h-8 w-8 shrink-0" /> {VERDICT_TEXT[v].title}
           </p>
-          <p className="text-sm text-stone-700">{v === "none" ? noHoldText(crop) : VERDICT_TEXT[v].reason}</p>
-          {row && v !== "none" && <p className="text-sm font-semibold text-stone-800">{netGainText(row)}</p>}
-          {row && <p className={`self-start rounded-full px-3 py-1 text-sm font-semibold ${tone.tint}`}>{pct(row.p_rise)} chance of &gt;10% rise</p>}
+          {simple ? <SimpleExplain s={s} /> : (
+            <>
+              <p className="text-sm text-stone-700">{v === "none" ? noHoldText(crop) : VERDICT_TEXT[v].reason}</p>
+              {row && v !== "none" && <p className="text-sm font-semibold text-stone-800">{netGainText(row)}</p>}
+              {row && <p className={`self-start rounded-full px-3 py-1 text-sm font-semibold ${tone.tint}`}>{pct(row.p_rise)} chance of &gt;10% rise</p>}
+            </>
+          )}
           <DataWarning text={row?.data_warning} />
-          <CostExpander s={s} />
-          <WhyButton row={row} />
+          {!simple && <CostExpander s={s} />}
+          <WhyButton s={s} />
         </Card>
       </div>
 

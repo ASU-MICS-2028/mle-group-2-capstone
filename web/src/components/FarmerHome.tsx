@@ -2,7 +2,7 @@ import { CropIcon, Logo, TrendUp } from "../assets/icons";
 import { FarmerAvatar } from "../assets/illustrations";
 import type { Sel } from "../App";
 import { money, range, monthLabel, netGainText, pct, VERDICT_TEXT } from "../lib/advice";
-import { CostExpander, noHoldText, TONE, verdictFor, WhyButton } from "./Advice";
+import { CostExpander, noHoldText, SimpleExplain, TONE, verdictFor, WhyButton } from "./Advice";
 import { PriceChart } from "./PriceChart";
 import { AsOf, Card, CropPicker, DataWarning, marketOptions, Select } from "./ui";
 
@@ -17,6 +17,7 @@ export function FarmerHome({ s }: { s: Sel }) {
   const v = verdictFor(crop, row);
   const tone = TONE[v];
   const net = row && v !== "none" ? netGainText(row) : null;
+  const simple = s.explain === "simple" && row; // no row: nothing to explain, keep the standard card
 
   return (
     <div className="space-y-4">
@@ -43,11 +44,16 @@ export function FarmerHome({ s }: { s: Sel }) {
             <h2 className={`font-extrabold leading-tight ${v === "hold" || v === "sell" ? "text-3xl" : "text-xl"} ${tone.text}`}>
               {VERDICT_TEXT[v].title}
             </h2>
-            <p className="text-sm text-stone-700">{v === "none" ? noHoldText(crop) : VERDICT_TEXT[v].reason}</p>
+            {!simple && <p className="text-sm text-stone-700">{v === "none" ? noHoldText(crop) : VERDICT_TEXT[v].reason}</p>}
           </div>
           <tone.Icon className={`h-7 w-7 shrink-0 ${tone.text}`} />
         </div>
-        {row && (
+        {simple ? (
+          <>
+            <SimpleExplain s={s} />
+            <DataWarning text={simple.data_warning} />
+          </>
+        ) : row && (
           <>
             <hr className="border-stone-200" />
             <dl className="grid grid-cols-2 gap-3">
@@ -70,10 +76,10 @@ export function FarmerHome({ s }: { s: Sel }) {
             <DataWarning text={row.data_warning} />
           </>
         )}
-        <CostExpander s={s} />
+        {!simple && <CostExpander s={s} />}
       </Card>
 
-      <WhyButton row={row} />
+      <WhyButton s={s} />
 
       <Card>
         <h2 className="mb-2 font-bold text-stone-900">{crop.label} price, last 2 years</h2>

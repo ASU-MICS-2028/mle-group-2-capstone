@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { CheckIcon, ChevronRight, CloseIcon, InfoIcon } from "../assets/icons";
 import type { Sel } from "../App";
-import { customHold, pct, totalRate, verdictOf, type Costs, type Verdict } from "../lib/advice";
+import { customHold, money, monthLabel, pct, totalRate, verdictOf, type Costs, type Verdict } from "../lib/advice";
 import type { Advice, Crop } from "../lib/types";
 
 export const verdictFor = (crop: Crop, row: Advice | undefined): Verdict =>
@@ -29,8 +29,41 @@ export function Reliability() {
   );
 }
 
+const ShowNumbers = ({ s }: { s: Sel }) => (
+  <button type="button" onClick={() => s.setExplain("technical")}
+    className="min-h-11 text-sm font-semibold text-brand-800 underline">Show the numbers</button>
+);
+
+const AiNote = ({ row }: { row: Advice }) =>
+  row.explanation_source === "llm" ? <p className="text-xs text-stone-500">Written with AI, checked against the numbers.</p> : null;
+
+/** Simple mode: the plain-English "why", the two prices that matter, and a way to the numbers. */
+export function SimpleExplain({ s }: { s: Sel }) {
+  const { data, row } = s;
+  if (!row) return null;
+  return (
+    <div className="space-y-3">
+      <p className="text-stone-800">{row.explanation}</p>
+      <dl className="grid grid-cols-2 gap-3">
+        <div>
+          <dt className="text-xs text-stone-500">A {data.bag_kg}kg bag now ({monthLabel(data.data_as_of, true)})</dt>
+          <dd className="font-bold text-stone-900">{money(row.price_now)}</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-stone-500">Likely next month ({monthLabel(data.advice_for, true)})</dt>
+          <dd className="font-bold text-stone-900">about {money(row.forecast)}</dd>
+        </div>
+      </dl>
+      <AiNote row={row} />
+      <ShowNumbers s={s} />
+    </div>
+  );
+}
+
 /** "Why this advice?" row that opens a bottom sheet (native dialog: focus trap and Esc for free). */
-export function WhyButton({ row }: { row: Advice | undefined }) {
+export function WhyButton({ s }: { s: Sel }) {
+  const { row } = s;
+  const simple = s.explain === "simple" && row;
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -46,10 +79,21 @@ export function WhyButton({ row }: { row: Advice | undefined }) {
             <button type="button" aria-label="Close" onClick={() => ref.current?.close()}
               className="grid h-11 w-11 place-items-center rounded-full hover:bg-stone-100"><CloseIcon className="h-5 w-5" /></button>
           </div>
-          {row?.reasons.length ? (
-            <ul className="list-disc space-y-1 pl-5 text-stone-800">{row.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
-          ) : <p className="text-stone-600">No reasons available for this market.</p>}
-          <Reliability />
+          {simple ? (
+            <>
+              <p className="text-stone-800">{simple.explanation}</p>
+              <p className="text-sm text-stone-700">This advice is a careful guess from past market prices. Prices can still surprise everyone.</p>
+              <AiNote row={simple} />
+              <ShowNumbers s={s} />
+            </>
+          ) : (
+            <>
+              {row?.reasons.length ? (
+                <ul className="list-disc space-y-1 pl-5 text-stone-800">{row.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
+              ) : <p className="text-stone-600">No reasons available for this market.</p>}
+              <Reliability />
+            </>
+          )}
         </div>
       </dialog>
     </>

@@ -20,6 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from api import explain
 from pricewise import clean, costs, download, predict
 from pricewise import features as ft
 
@@ -101,7 +102,7 @@ def build(panel: pd.DataFrame, features: pd.DataFrame) -> dict:
             "rise_given_rise": rise.get(crop),
         })
 
-    return {
+    out = {
         "version": 1,
         "data_as_of": table["month_now"].max().strftime("%Y-%m"),
         "advice_for": table["month_next"].max().strftime("%Y-%m"),
@@ -109,6 +110,20 @@ def build(panel: pd.DataFrame, features: pd.DataFrame) -> dict:
         "thresholds": {s: round(float(v), 3) for s, v in fitted.thresholds.items()},
         "crops": crops, "advice": advice, "history": history,
     }
+    add_explanations(out, explain.load())
+    return out
+
+
+def add_explanations(out: dict, saved: dict[str, dict]) -> None:
+    """Plain-English text per row: the saved (LLM) text only if it still checks out against the
+    CURRENT numbers, else the deterministic template. Never calls an API."""
+    labels = {c["id"]: c["label"] for c in out["crops"]}
+    for row in out["advice"]:
+        f = explain.facts(out, row)
+        e = saved.get(f"{row['crop']}|{row['market']}")
+        ok = e and e.get("source") == "llm" and explain.validate(e.get("text", ""), f, e.get("verdict"))
+        row["explanation"] = e["text"] if ok else explain.template(f, labels[row["crop"]])
+        row["explanation_source"] = "llm" if ok else "template"
 
 
 if __name__ == "__main__":
