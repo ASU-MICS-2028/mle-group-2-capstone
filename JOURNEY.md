@@ -537,6 +537,30 @@ Pure SVG + CSS, no outside service; viewers who ask for reduced motion see the f
 `scripts.update_readme --check` passes.
 **Next:** Optional: a short screen recording of the app for the README.
 
+### 2026-12-10 - Fairness audit: bootstrap CIs for subgroup gaps (Eugene, with Claude Code, branch feat/fairness-ci, issue #17)
+**What we did:** Extended Bernard's fairness audit (his sections 1-6 unchanged) with a series
+block bootstrap: 95% CIs for the North minus South/Middle gap in recall, false-hold rate, hold
+rate and net gain (low and high cost) of the Sell/Hold warning, the MAE gap of the price forecast,
+and recall per crop. New report section 7, plus an "Interpretation & mitigations" section at the
+top whose numbers are all formatted from the computed tables and whose wording depends on whether
+the recall CI excludes 0. Mitigations: more Northern data, an in-app reliability note for
+Northern markets, per-zone recall monitoring, and no zone-specific thresholds yet.
+**Challenges / what went wrong:** Months within a series are autocorrelated, so resampling rows
+would make the intervals too narrow. The input files (`oof_*.csv`) come from `make benchmarks`,
+which retrains models, so they are not available locally. The Colab notebook ran fairness before
+benchmarks, which fails on a fresh clone.
+**How we resolved it (or why still open):** Resample whole (crop, market) series within each zone,
+2,000 times, seed from `configs/config.yaml`. Tested on synthetic data only. Reordered the Colab
+cell to `make benchmarks fairness ...`. **Real numbers are pending the Colab run**;
+`reports/fairness.md` in this branch is still the old version.
+**Decisions made (link D-n in docs/decision_log.md):** None shared; the bootstrap design is
+explained in the `series_bootstrap` docstring and `docs/worklogs/2026-12-10-fairness-ci.md`.
+**Evidence (file, test output, report):** `tests/test_fairness_bootstrap.py` (CI contains a known
+gap, same seed gives the same result, series stay whole, point estimates match Bernard's table);
+`ruff check src scripts tests` passes.
+**Next:** Run the Colab notebook on this branch, commit the regenerated `reports/fairness.md`,
+read the interpretation section against the tables, then open the PR.
+
 ### 2026-12-10 - API backend for the React app (Eugene, with Claude Code, branch off feat/react-app)
 **What we did:** Added `api/main.py` (FastAPI). It builds the `api/payload.py` JSON once at startup,
 keeps the bytes and a sha256 ETag in memory, and serves `GET /v1/bootstrap` (304 on a matching
@@ -559,7 +583,7 @@ JSON payload (advice for 37 series, 24-month history, crops, costs) from `predic
 `api/main.py` (FastAPI) serves it from memory with gzip + ETag and also serves the built web app.
 `web/` is a Vite/React/Tailwind PWA: phone "farmer" view and desktop "aggregator dashboard",
 Markets and Settings pages, inline-SVG illustrations, offline cache, custom-cost break-even
-(lesson 12). Built with two Claude Code agents in parallel (API, web) against a shared fixture.
+(lesson 13). Built with two Claude Code agents in parallel (API, web) against a shared fixture.
 **Challenges:** Streamlit could not do the two-layout design; the free Streamlit tier throttled
 startup; the API image pulled in Streamlit/statsmodels it does not need.
 **Resolution:** Crops, markets and hold rules come from the model output and `configs/costs.yaml`,
@@ -605,7 +629,7 @@ generated: all 37 rows use the template.
 **Evidence (file, test output, report):** `pytest tests/test_explain.py tests/test_api.py` 8 passed; ruff clean;
 all 37 template texts pass `validate` (47-59 words); fixture regenerated and otherwise identical; `npx tsc --noEmit`
 clean; vitest 14 passed; build JS 81.51 + 2.20 KB gzipped (budget 90). Checked Simple and Technical in Chrome on the
-fixture. Work log: `docs/worklogs/2026-12-11-explanations.md`. Lesson 14.
+fixture. Work log: `docs/worklogs/2026-12-11-explanations.md`. Lesson 15.
 **Next:** Eugene to review; optionally run `python -m api.explain` with credentials and spot-read the texts;
 ask the instructor about D-25; commit after approval.
 

@@ -250,7 +250,29 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
 - Likely question: "Why are the ranges so wide?" Because next month's price is genuinely hard to
   predict: our best models barely beat repeating this month's price. A narrow range would be a lie.
 
-## Lesson 12 - Your own break-even: when is holding worth it? (2026-12-10, D-24)
+## Lesson 12 - Is the gap real? Bootstrap confidence intervals (2026-12-10)
+- **The question:** the fairness audit shows the Sell/Hold warning catches fewer price rises in
+  the North than in the South/Middle. But the North has only 3 retained markets. With that little
+  data, a gap can appear by luck. How sure are we that it is real?
+- **What a bootstrap does:** pretend our data is the whole world, draw a new "fake sample" from it
+  many times (2,000 here), recompute the gap each time, and look at how much it moves. The middle
+  95% of those gaps is the 95% confidence interval (CI).
+- **Why whole series, not single months:** one market's maize price this month and next month are
+  close, so its months are not independent facts. If we drew single months we would act as if we
+  had hundreds of independent Northern data points, and the interval would look falsely narrow. So
+  we draw whole crop-market series (all their months together), separately in each zone.
+- **How to read it:** if the interval does not contain 0, the gap is unlikely to be luck alone. If
+  it contains 0, we cannot tell; that is *not* proof the model is fair, only that we lack data.
+- **Where:** `src/pricewise/fairness.py` (`series_bootstrap`, `gap_table`), section 7 and the
+  "Interpretation & mitigations" section of `reports/fairness.md`, tests in
+  `tests/test_fairness_bootstrap.py`.
+- Say it: "We re-drew whole markets 2,000 times to see how much the North-South gap wobbles. If
+  the wobble never crosses zero, the gap is real in our data."
+- Likely question: "Why not just set a lower threshold for the North?" Because a threshold tuned
+  on a handful of Northern series would fit noise, and catching more rises also means more false
+  holds, where a farmer stores a bag and loses money. We need more Northern data first.
+
+## Lesson 13 - Your own break-even: when is holding worth it? (2026-12-10, D-24)
 
 - **Idea:** holding a bag for a month costs a fixed share of its value (storage + spoilage +
   waiting for cash), say 8%. It only pays if prices rise enough often enough.
@@ -264,7 +286,7 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
   on the phone, offline, but it ignores small moves under 10%.
 - Say it: "Enter your own costs and the app tells you how likely a rise must be before storing pays."
 
-## Lesson 13 - One small cached request (2026-12-10)
+## Lesson 14 - One small cached request (2026-12-10)
 
 - **The idea:** a farmer's phone on a weak network should download the app's data once and then
   only ask "has anything changed?". The server builds all advice once when it starts and keeps it
@@ -278,7 +300,7 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
 - Say it: "The app makes one request. After the first time, checking for new advice costs almost
   nothing, which matters on rural mobile data."
 
-## Lesson 14 - Letting an LLM explain without letting it invent numbers (2026-12-11, D-25)
+## Lesson 15 - Letting an LLM explain without letting it invent numbers (2026-12-11, D-25)
 
 - **The problem:** "21% chance of >10% rise, 80% range GHS 1,419-1,554" is exact but hard to read
   for many farmers. A language model writes friendlier sentences, but it can also make up a
