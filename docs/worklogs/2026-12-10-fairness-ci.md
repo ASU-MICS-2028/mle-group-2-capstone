@@ -55,3 +55,12 @@ Branch `feat/fairness-ci` from `origin/main`. Extends Bernard's audit in
 - Committed locally on `feat/fairness-ci`, not pushed.
 - Next (Eugene): push, run the Colab notebook with `BRANCH = "feat/fairness-ci"`, commit the new
   `reports/fairness.md`, check the interpretation wording against the tables, open the PR.
+
+## 00:58 (2026-12-11) - Real numbers from Colab
+- Ran `make benchmarks fairness` on Colab (branch feat/fairness-ci @ 8455853, 29m30s, exit 0).
+- Downloaded `reports/fairness.md` (md5 41889c33... matches Colab). Sections 1-6 identical to the
+  committed version; section 7 and the interpretation are new.
+- Result: North vs South/Middle recall gap -0.093, 95% CI [-0.203, 0.019] includes 0; no zone gap
+  excludes 0. Per crop, yam recall 0.341 [0.259, 0.421] does not overlap maize [0.076, 0.185] or
+  local rice [0.048, 0.198]: the crop difference is clear, the zone difference is not.
+- Interpretation text checked against the tables: it matches.
