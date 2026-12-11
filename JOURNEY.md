@@ -445,6 +445,14 @@ point MAE `0.357` vs `last value 0.358`, DM `p=0.539`, is indistinguishable from
 - Rolling 3-month conformal drift monitor tracked 48 CV months (min `57.0%`, 1 alert).
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` passes all tests.
 
+### 2026-12-11 - 12-slide capstone defence presentation (Bernard, branch feat/capstone-slides)
+**What we did:** Wrote `scripts/build_slides.py` to generate
+`reports/PriceWise_Ghana_Capstone_Presentation.pptx` (12 widescreen slides with speaker notes,
+all 9 300-DPI figures, and 3 attributed CC BY-SA 4.0 Wikimedia Commons photos of Ghanaian maize
+and yam farming in `reports/figures/photos/`).
+**Evidence:** `python -m scripts.build_slides` built 12 slides (4.3 MB); `ruff check scripts/build_slides.py` clean.
+**Next:** Final report PDF and 4 individual contribution statements (#20).
+
 ### 2026-12-10 - Farmer-facing app redesign (Eugene, branch feat/farmer-ui)
 **What we did:** Rebuilt `app/app.py` mobile-first for farmers/traders: crop buttons + market picker
 (no sidebar), one colour-coded verdict card (SELL now / HOLD / depends / no advice), money shown in
@@ -487,6 +495,47 @@ kept verbatim and `scripts.update_readme --check` passes.
 **Evidence (file, test output, report):** Every number traced to `reports/*.md` or
 `docs/decision_log.md` before writing.
 **Next:** Team review of the README.
+
+### 2026-12-10 - CONTRIBUTING.md updated (Henry, with Claude Code, branch docs/contributing)
+**What we did:** Kept every existing rule and added the ones the project already follows but had
+not written down: holdout scored once (D-20, D-23), every number from code, Python 3.11 (D-10),
+decision status `draft` -> `agreed`, README status markers, notebooks and git history rules, PR
+template and review rotation.
+**Challenges / what went wrong:** The rule "at least one other member reviews before merge" was
+not kept: 22 of the first 26 merged pull requests had no approving GitHub review (approved: #24,
+#28, #29, #30). Unreviewed: #1-#10, #21-#23, #25-#27, #31-#36, including our own #26, #27 and #36.
+**How we resolved it (or why still open):** Kept the rule and reported the gap in CONTRIBUTING.md
+and here, rather than weakening the rule after the fact.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** `gh pr list --state merged --json number,reviews`
+(2026-12-10).
+**Next:** Team read-through.
+
+### 2026-12-10 - Henry's decisions agreed by the team (Henry, with Claude Code, branch docs/henry-decisions-agreed)
+**What we did:** The team agreed D-13, D-14, D-16, D-17 and D-19 (reported by Henry); status set
+to `agreed 2026-12-10` in `docs/decision_log.md` and in the README decision table. D-15 and D-20
+were already agreed on 2026-12-09.
+**Challenges / what went wrong:** Correction to the CONTRIBUTING.md entry above: #38 was also
+merged without an approving review.
+**How we resolved it (or why still open):** Recorded here.
+**Decisions made (link D-n in docs/decision_log.md):** D-13, D-14, D-16, D-17, D-19 agreed.
+**Evidence (file, test output, report):** `docs/decision_log.md`.
+**Next:** Remaining draft decisions belong to other members.
+
+### 2026-12-10 - Animated walk-forward diagram in the README (Henry, with Claude Code, branch docs/walk-forward-animation)
+**What we did:** Added `scripts/walk_forward_svg.py` (`make diagram`), which reads the split dates
+from `configs/config.yaml` and writes `docs/img/walk_forward.svg`: the five folds grow one by one,
+each test year lights up, then the holdout appears with "scored once". Shown at the top of
+"How it works" in the README.
+**Challenges / what went wrong:** Headless Chrome does not advance CSS animations, so frames could
+not be captured by waiting.
+**How we resolved it (or why still open):** Checked frames by pausing the animation at 4.2 s and
+9.5 s, plus the reduced-motion (static) frame; fold dates in the SVG match `splits.walk_forward`.
+Pure SVG + CSS, no outside service; viewers who ask for reduced motion see the finished diagram.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** `docs/img/walk_forward.svg`; ruff clean;
+`scripts.update_readme --check` passes.
+**Next:** Optional: a short screen recording of the app for the README.
 
 ### 2026-12-10 - API backend for the React app (Eugene, with Claude Code, branch off feat/react-app)
 **What we did:** Added `api/main.py` (FastAPI). It builds the `api/payload.py` JSON once at startup,
