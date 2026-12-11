@@ -100,6 +100,10 @@ never adjusted) · [reports/diagnostics.md](reports/diagnostics.md).
 
 ## How it works
 
+<p align="center">
+  <img src="docs/img/walk_forward.svg" width="900" alt="Animated diagram: five walk-forward folds, each training on all earlier months and testing on the next 12, then a sealed holdout (Aug 2022 - Jul 2023) scored once">
+</p>
+
 ```mermaid
 flowchart LR
     A[HDX download<br/>download.py] --> B[Clean to monthly panel<br/>GHS/kg, gaps flagged<br/>clean.py]
@@ -338,6 +342,7 @@ make all        # data -> check -> features -> baseline -> train -> warn -> inte
 | `make test` | All tests | – |
 | `make lint` | Ruff checks | – |
 | `make app` | Launch the app | – |
+| `make diagram` | Redraw the animated walk-forward diagram from `configs/config.yaml` | `docs/img/walk_forward.svg` |
 | `make readme` | Refresh the status sections of this README from GitHub (needs `gh`) | `README.md` |
 
 ---
@@ -410,13 +415,13 @@ Full text, evidence and status in [docs/decision_log.md](docs/decision_log.md). 
 | D-10 | Python 3.11 | Eugene | draft |
 | D-11 | Feature rows and clues | Bernard | draft |
 | D-12 | Split details | Bernard | draft |
-| D-13 | Last value is the bar to beat | Henry | owner agreed |
-| D-14 | First model comparison (Ridge, forest) | Henry | owner agreed |
+| D-13 | Last value is the bar to beat | Henry | **agreed** |
+| D-14 | First model comparison (Ridge, forest) | Henry | **agreed** |
 | D-15 | Cost assumptions per bag | Henry | **agreed** |
-| D-16 | No hold advice for cassava | Henry | owner agreed |
-| D-17 | Cost-based warning threshold | Henry | owner agreed |
+| D-16 | No hold advice for cassava | Henry | **agreed** |
+| D-17 | Cost-based warning threshold | Henry | **agreed** |
 | D-18 | App fits on development rows only | Eugene | draft |
-| D-19 | Split-conformal price ranges | Henry | draft |
+| D-19 | Split-conformal price ranges | Henry | **agreed** |
 | D-20 | Final models frozen before the holdout: LightGBM | Henry | **agreed** |
 | D-21 | Price-only features for the main pipeline; FX and rainfall as ablation | Bernard | agreed |
 | D-22 | scikit-learn MLP comparator; no synthetic data augmentation | Bernard | agreed |
@@ -486,7 +491,7 @@ Open mismatches with the proposal (reported, not adjusted) are listed at the end
 ## Progress
 
 <!-- status:progress -->
-Generated from GitHub on **10 Dec 2026** by `scripts/update_readme.py`.
+Generated from GitHub on **11 Dec 2026** by `scripts/update_readme.py`.
 
 | Workstream | Closed | Still open |
 | --- | :---: | --- |
