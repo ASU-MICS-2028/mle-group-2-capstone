@@ -608,3 +608,17 @@ clean; vitest 14 passed; build JS 81.51 + 2.20 KB gzipped (budget 90). Checked S
 fixture. Work log: `docs/worklogs/2026-12-11-explanations.md`. Lesson 14.
 **Next:** Eugene to review; optionally run `python -m api.explain` with credentials and spot-read the texts;
 ask the instructor about D-25; commit after approval.
+
+### 2026-12-11 - Defence deck on the Ashesi template, Northern reliability note, HOLD wording (Eugene, branch feat/react-app)
+**What we did:** Built `reports/PriceWise_Ghana_Defence.pptx` (15 slides, Ashesi template) from Bernard's deck
+(#41) with `scripts/build_defence_deck.py`: one story from data to deployment, presenters in consecutive blocks
+(Perfect, Bernard, Henry, Eugene) marked by a small "Presented by" tab, plain-language speaker notes. Added an
+in-app reliability note for Northern markets (Bolga, Tamale, Wa), driven by `fairness.NORTHERN_REGIONS`, as a
+shipped fairness mitigation. Changed the HOLD subtitle from "Better price expected next month" (contradicted the
+flat forecast and the holding-loss line) to "Real chance of a big price jump, if storing is cheap".
+**Challenges:** Bernard's deck had one number with no source in the repo (+2.9 AUC points from seasonality).
+**Resolution:** Every slide number re-checked against `reports/*.md`; the unsourced one was dropped. Fairness
+slide uses the bootstrap CIs from PR #42.
+**Evidence:** deck passes `validate.py`; rendered through PowerPoint and checked slide by slide;
+`pytest tests/test_explain.py tests/test_api.py` 10 passed; vitest 14 passed; ruff clean.
+**Next:** Team reads their speaker notes; merge #42 and #37 after the defence.

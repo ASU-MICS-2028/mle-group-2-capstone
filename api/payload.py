@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from api import explain
-from pricewise import clean, costs, download, predict
+from pricewise import clean, costs, download, fairness, predict
 from pricewise import features as ft
 
 DATA = ROOT / "data" / "processed"
@@ -59,6 +59,14 @@ def suspect(crop: str, month_now: pd.Timestamp) -> str | None:
     return None
 
 
+def reliability_note(region: str) -> str | None:
+    """Thin-data note for Northern markets (fairness audit: 3 of 22 Northern markets had enough history)."""
+    if region.upper() in fairness.NORTHERN_REGIONS:
+        return ("Few Northern markets have enough price history, so advice here is less certain "
+                "(fairness audit).")
+    return None
+
+
 def suspect_from(crop: str, month_now: pd.Timestamp) -> str | None:
     """First suspect month ("YYYY-MM") for the chart's amber band, or None if not flagged."""
     if suspect(crop, month_now) is None:
@@ -88,6 +96,7 @@ def build(panel: pd.DataFrame, features: pd.DataFrame) -> dict:
             "reasons": str(r["reasons"]).split(" | "),
             "data_warning": suspect(r["crop"], r["month_now"]),
             "suspect_from": suspect_from(r["crop"], r["month_now"]),
+            "reliability_note": reliability_note(r["region"]),
         })
 
     keys = table[["crop", "market"]].itertuples(index=False)

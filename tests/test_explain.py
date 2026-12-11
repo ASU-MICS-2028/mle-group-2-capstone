@@ -51,3 +51,8 @@ def test_payload_falls_back_when_saved_text_fails_validation():
 def test_validate_rejects_overlong_text():
     row = {"verdict_low": "sell", "verdict_high": "sell", "reasons": []}
     assert not explain.validate("Sell now. " * 60, row, "sell")
+
+
+def test_reliability_note_only_for_northern_regions():
+    assert payload.reliability_note("Northern") and payload.reliability_note("UPPER EAST")
+    assert payload.reliability_note("Ashanti") is None

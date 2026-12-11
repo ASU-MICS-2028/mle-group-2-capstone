@@ -59,6 +59,7 @@ export function Dashboard({ s }: { s: Sel }) {
             </>
           )}
           <DataWarning text={row?.data_warning} />
+          <DataWarning text={row?.reliability_note} />
           {!simple && <CostExpander s={s} />}
           <WhyButton s={s} />
         </Card>

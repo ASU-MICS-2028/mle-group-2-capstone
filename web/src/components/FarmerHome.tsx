@@ -52,6 +52,7 @@ export function FarmerHome({ s }: { s: Sel }) {
           <>
             <SimpleExplain s={s} />
             <DataWarning text={simple.data_warning} />
+            <DataWarning text={simple.reliability_note} />
           </>
         ) : row && (
           <>
@@ -74,6 +75,7 @@ export function FarmerHome({ s }: { s: Sel }) {
             </p>
             {net && <p className="text-sm text-stone-700">{net}</p>}
             <DataWarning text={row.data_warning} />
+            <DataWarning text={row.reliability_note} />
           </>
         )}
         {!simple && <CostExpander s={s} />}

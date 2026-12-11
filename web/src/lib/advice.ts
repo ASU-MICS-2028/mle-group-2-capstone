@@ -9,7 +9,7 @@ export function verdictOf(low: ModelVerdict, high: ModelVerdict): Verdict {
 }
 
 export const VERDICT_TEXT: Record<Verdict, { title: string; reason: string; pill: string }> = {
-  hold: { title: "HOLD", reason: "Better price expected next month", pill: "Hold" },
+  hold: { title: "HOLD", reason: "Real chance of a big price jump, if storing is cheap", pill: "Hold" },
   sell: { title: "SELL", reason: "A rise is not likely enough to pay for storage", pill: "Sell" },
   depends: { title: "Depends on your storage costs", reason: "Hold only if your storage is cheap", pill: "Depends" },
   none: { title: "No hold advice", reason: "This crop spoils too fast to store for a month", pill: "None" },

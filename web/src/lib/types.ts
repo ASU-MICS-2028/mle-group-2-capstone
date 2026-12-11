@@ -30,6 +30,7 @@ export interface Advice {
   reasons: string[];
   data_warning: string | null; // suspect-data note from configs/config.yaml (D-7)
   suspect_from: string | null; // "YYYY-MM": chart shades from here (D-7)
+  reliability_note: string | null; // thin-data note for Northern markets (fairness audit)
   explanation: string; // plain-English "why", checked against these numbers (api/explain.py)
   explanation_source: "llm" | "template";
 }
