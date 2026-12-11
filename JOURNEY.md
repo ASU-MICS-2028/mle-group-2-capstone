@@ -445,6 +445,14 @@ point MAE `0.357` vs `last value 0.358`, DM `p=0.539`, is indistinguishable from
 - Rolling 3-month conformal drift monitor tracked 48 CV months (min `57.0%`, 1 alert).
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` passes all tests.
 
+### 2026-12-11 - 12-slide capstone defence presentation (Bernard, branch feat/capstone-slides)
+**What we did:** Wrote `scripts/build_slides.py` to generate
+`reports/PriceWise_Ghana_Capstone_Presentation.pptx` (12 widescreen slides with speaker notes,
+all 9 300-DPI figures, and 3 attributed CC BY-SA 4.0 Wikimedia Commons photos of Ghanaian maize
+and yam farming in `reports/figures/photos/`).
+**Evidence:** `python -m scripts.build_slides` built 12 slides (4.3 MB); `ruff check scripts/build_slides.py` clean.
+**Next:** Final report PDF and 4 individual contribution statements (#20).
+
 ### 2026-12-10 - Farmer-facing app redesign (Eugene, branch feat/farmer-ui)
 **What we did:** Rebuilt `app/app.py` mobile-first for farmers/traders: crop buttons + market picker
 (no sidebar), one colour-coded verdict card (SELL now / HOLD / depends / no advice), money shown in
@@ -462,9 +470,185 @@ the #30 joblib bundle, whose separately calibrated classifier may differ; revisi
 cassava (no hold advice).
 **Next:** Deploy on Streamlit Community Cloud; fix the hardcoded reason-code weights (0.22/0.15/0.5).
 
+### 2026-12-10 - Henry's contribution statement (Henry)
+**What we did:** Filled in `contributions/henry.md` (modelling and evaluation) after a walkthrough of
+the splits, metrics, model choice (D-20) and sell/hold warning.
+**Challenges / what went wrong:** None in the repo; the statement was drafted with AI help.
+**How we resolved it (or why still open):** Henry read and approved the draft before commit.
+**Decisions made (link D-n in docs/decision_log.md):** None new; refers to D-7, D-20.
+**Evidence (file, test output, report):** Numbers copied from `reports/models.md`,
+`reports/warning.md` and `docs/decision_log.md` (D-20).
+**Next:** Final report and slides (#20).
+
+### 2026-12-10 - README redesign (Henry, with Claude Code, branch docs/readme-redesign)
+**What we did:** Rewrote README.md as a full guide: at-a-glance results (folds and holdout), problem
+and cost definitions, data, pipeline diagram and method by stage, glossary, full result tables,
+honest reading of the holdout, app, every make command, repository layout, document index,
+decision index (D-1 to D-23), limitations, team and process.
+**Challenges / what went wrong:** The old README attributed causes to the holdout drop ("inflation
+shock", "D-7 anomalies") that no report in the repo establishes, and Henry's team cell listed
+code he did not write.
+**How we resolved it (or why still open):** Holdout causes now worded as "may be affected by"
+(D-7 still open); Henry's cell lists his own work. The three auto-generated status blocks were
+kept verbatim and `scripts.update_readme --check` passes.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** Every number traced to `reports/*.md` or
+`docs/decision_log.md` before writing.
+**Next:** Team review of the README.
+
+### 2026-12-10 - CONTRIBUTING.md updated (Henry, with Claude Code, branch docs/contributing)
+**What we did:** Kept every existing rule and added the ones the project already follows but had
+not written down: holdout scored once (D-20, D-23), every number from code, Python 3.11 (D-10),
+decision status `draft` -> `agreed`, README status markers, notebooks and git history rules, PR
+template and review rotation.
+**Challenges / what went wrong:** The rule "at least one other member reviews before merge" was
+not kept: 22 of the first 26 merged pull requests had no approving GitHub review (approved: #24,
+#28, #29, #30). Unreviewed: #1-#10, #21-#23, #25-#27, #31-#36, including our own #26, #27 and #36.
+**How we resolved it (or why still open):** Kept the rule and reported the gap in CONTRIBUTING.md
+and here, rather than weakening the rule after the fact.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** `gh pr list --state merged --json number,reviews`
+(2026-12-10).
+**Next:** Team read-through.
+
+### 2026-12-10 - Henry's decisions agreed by the team (Henry, with Claude Code, branch docs/henry-decisions-agreed)
+**What we did:** The team agreed D-13, D-14, D-16, D-17 and D-19 (reported by Henry); status set
+to `agreed 2026-12-10` in `docs/decision_log.md` and in the README decision table. D-15 and D-20
+were already agreed on 2026-12-09.
+**Challenges / what went wrong:** Correction to the CONTRIBUTING.md entry above: #38 was also
+merged without an approving review.
+**How we resolved it (or why still open):** Recorded here.
+**Decisions made (link D-n in docs/decision_log.md):** D-13, D-14, D-16, D-17, D-19 agreed.
+**Evidence (file, test output, report):** `docs/decision_log.md`.
+**Next:** Remaining draft decisions belong to other members.
+
+### 2026-12-10 - Animated walk-forward diagram in the README (Henry, with Claude Code, branch docs/walk-forward-animation)
+**What we did:** Added `scripts/walk_forward_svg.py` (`make diagram`), which reads the split dates
+from `configs/config.yaml` and writes `docs/img/walk_forward.svg`: the five folds grow one by one,
+each test year lights up, then the holdout appears with "scored once". Shown at the top of
+"How it works" in the README.
+**Challenges / what went wrong:** Headless Chrome does not advance CSS animations, so frames could
+not be captured by waiting.
+**How we resolved it (or why still open):** Checked frames by pausing the animation at 4.2 s and
+9.5 s, plus the reduced-motion (static) frame; fold dates in the SVG match `splits.walk_forward`.
+Pure SVG + CSS, no outside service; viewers who ask for reduced motion see the finished diagram.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** `docs/img/walk_forward.svg`; ruff clean;
+`scripts.update_readme --check` passes.
+**Next:** Optional: a short screen recording of the app for the README.
+
+### 2026-12-10 - Fairness audit: bootstrap CIs for subgroup gaps (Eugene, with Claude Code, branch feat/fairness-ci, issue #17)
+**What we did:** Extended Bernard's fairness audit (his sections 1-6 unchanged) with a series
+block bootstrap: 95% CIs for the North minus South/Middle gap in recall, false-hold rate, hold
+rate and net gain (low and high cost) of the Sell/Hold warning, the MAE gap of the price forecast,
+and recall per crop. New report section 7, plus an "Interpretation & mitigations" section at the
+top whose numbers are all formatted from the computed tables and whose wording depends on whether
+the recall CI excludes 0. Mitigations: more Northern data, an in-app reliability note for
+Northern markets, per-zone recall monitoring, and no zone-specific thresholds yet.
+**Challenges / what went wrong:** Months within a series are autocorrelated, so resampling rows
+would make the intervals too narrow. The input files (`oof_*.csv`) come from `make benchmarks`,
+which retrains models, so they are not available locally. The Colab notebook ran fairness before
+benchmarks, which fails on a fresh clone.
+**How we resolved it (or why still open):** Resample whole (crop, market) series within each zone,
+2,000 times, seed from `configs/config.yaml`. Tested on synthetic data only. Reordered the Colab
+cell to `make benchmarks fairness ...`. **Real numbers are pending the Colab run**;
+`reports/fairness.md` in this branch is still the old version.
+**Decisions made (link D-n in docs/decision_log.md):** None shared; the bootstrap design is
+explained in the `series_bootstrap` docstring and `docs/worklogs/2026-12-10-fairness-ci.md`.
+**Evidence (file, test output, report):** `tests/test_fairness_bootstrap.py` (CI contains a known
+gap, same seed gives the same result, series stay whole, point estimates match Bernard's table);
+`ruff check src scripts tests` passes.
+**Next:** Run the Colab notebook on this branch, commit the regenerated `reports/fairness.md`,
+read the interpretation section against the tables, then open the PR.
+
+### 2026-12-10 - API backend for the React app (Eugene, with Claude Code, branch off feat/react-app)
+**What we did:** Added `api/main.py` (FastAPI). It builds the `api/payload.py` JSON once at startup,
+keeps the bytes and a sha256 ETag in memory, and serves `GET /v1/bootstrap` (304 on a matching
+`If-None-Match`, 1-hour cache + 1-day stale-while-revalidate, gzip) and `GET /healthz`. If
+`web/dist` exists the same service serves the built app with SPA fallback; unknown `/v1/*` paths stay
+404. CORS only for origins listed in `ALLOWED_ORIGINS`. Added `Dockerfile` (node build stage +
+python slim with `libgomp1`), `.dockerignore`, `render.yaml` (one free Docker web service),
+`make api`, and `tests/test_api.py` (fake payload, no data needed).
+**Challenges:** Starlette's TestClient warns that `httpx` is deprecated for it.
+**How we resolved it:** Pinned `httpx2` instead; the tests pass with only `httpx2` installed.
+**Decisions:** One service for app + API so no CORS is needed in production.
+**Evidence:** `ruff check src scripts tests api` clean; `pytest -q tests/test_api.py` 4 passed;
+local smoke test: `/v1/bootstrap` 31535 B plain, 5049 B gzipped, 0 B on 304.
+**Next:** `web/package.json` does not exist yet, so the Docker build fails until the React app is
+committed; then deploy to Render.
+
+### 2026-12-10 - React PWA + FastAPI app to replace Streamlit (Eugene, branch feat/react-app)
+**What we did:** Built the production app from the new design (D-24). `api/payload.py` builds one
+JSON payload (advice for 37 series, 24-month history, crops, costs) from `predict.fit`/`predict.advise`;
+`api/main.py` (FastAPI) serves it from memory with gzip + ETag and also serves the built web app.
+`web/` is a Vite/React/Tailwind PWA: phone "farmer" view and desktop "aggregator dashboard",
+Markets and Settings pages, inline-SVG illustrations, offline cache, custom-cost break-even
+(lesson 13). Built with two Claude Code agents in parallel (API, web) against a shared fixture.
+**Challenges:** Streamlit could not do the two-layout design; the free Streamlit tier throttled
+startup; the API image pulled in Streamlit/statsmodels it does not need.
+**Resolution:** Crops, markets and hold rules come from the model output and `configs/costs.yaml`,
+never hard-coded. Slim `requirements-api.txt` for the Docker image. `OMP_NUM_THREADS=1` in the API.
+**Evidence:** payload 31 KB / 5 KB gzipped; web JS 80.3 KB + 2.2 KB gzipped (budget 90), CSS 5.1 KB;
+vitest 7 passed; `tests/test_api.py` 4 passed; ruff clean; Docker image 573 MB, cold start 10 s
+(downloads data, fits, serves `/healthz`, `/v1/bootstrap`, `/`). Checked both layouts in Chrome.
+**Open issue:** 2023 local rice and cassava prices are the suspect D-7 aggregates (e.g. Accra rice
+~500 -> ~1,600 GHS/bag), and the app gives advice on them. Needs a team decision (#11).
+**Next:** Deploy (Render), offline test on a real phone, D-7 handling, retire Streamlit after the defence.
+
+### 2026-12-10 - Farmer/dashboard view switch (Eugene, with Claude Code, branch feat/view-switch)
+**What we did:** The web app no longer picks its layout from screen width alone. New `web/src/lib/view.ts`
+resolves the layout from a mode (auto / farmer / dashboard) and the URL. `#/farmer` and `#/dashboard`
+force a view and are remembered on the device; Settings has a Layout choice to go back to Auto. The
+dashboard sidebar has a "Farmer view" link and the farmer view has a "Dashboard view" link. On a wide
+screen the farmer view is shown at phone width (430 px), centred.
+**Challenges:** If the dashboard were forced on a phone, its 240 px sidebar, five-column grid and table would overflow.
+**How we resolved it:** Below 1024 px the sidebar becomes a scrolling top bar, the grid stacks, and the table
+scrolls inside its card. All changes use `lg:` classes, so the desktop dashboard looks the same as before.
+**Decisions made (link D-n in docs/decision_log.md):** None.
+**Evidence (file, test output, report):** `npx tsc --noEmit` clean; vitest 12 passed (5 new in
+`web/src/lib/view.test.ts`); build JS 80.94 + 2.20 KB gzipped (budget 90). Checked in Chrome on the fixture,
+and at 390 px width there is no horizontal scroll on any route. Work log: `docs/worklogs/2026-12-10-view-switch.md`.
+**Next:** Eugene to review and commit; demo URLs `#/farmer` and `#/dashboard`.
+
+### 2026-12-11 - Simple / Technical explanations (Eugene, with Claude Code, branch feat/explanations)
+**What we did:** Added an "Explanations: Simple / Technical" setting to the web app (default Simple, saved on
+the device). Technical is the app exactly as before. Simple shows the verdict, a short plain-English "why",
+the bag price now and the likely price next month, and a "Show the numbers" link to Technical; the D-7 data
+warning and the "prices as of" line stay in both modes. Applies to the farmer verdict card and the dashboard's
+Recommendation card and "Why this advice?" sheet. Backend: `api/explain.py` checks every explanation
+(`validate`: each number must be one the app shows for that row, verdict must match) and has a deterministic
+`template`; `python -m api.explain` can pre-write texts with Claude Opus 5.5 into `api/explanations.json`;
+`api/payload.py` adds `explanation` and `explanation_source` to each advice row, re-checking saved texts
+against the current numbers. No LLM call at request time.
+**Challenges:** An LLM could write a number the model never produced. Both current HOLD rows (Sunyani rice
+and maize) have a negative net gain, so a friendly text must not promise profit.
+**How we resolved it:** Number-by-number validation with a template fallback; the template for HOLD says the
+jump "may not come". No Anthropic credentials were available on the build machine, so no LLM text was
+generated: all 37 rows use the template.
+**Decisions made (link D-n in docs/decision_log.md):** D-25 (draft; needs instructor confirmation re "classical ML only").
+**Evidence (file, test output, report):** `pytest tests/test_explain.py tests/test_api.py` 8 passed; ruff clean;
+all 37 template texts pass `validate` (47-59 words); fixture regenerated and otherwise identical; `npx tsc --noEmit`
+clean; vitest 14 passed; build JS 81.51 + 2.20 KB gzipped (budget 90). Checked Simple and Technical in Chrome on the
+fixture. Work log: `docs/worklogs/2026-12-11-explanations.md`. Lesson 15.
+**Next:** Eugene to review; optionally run `python -m api.explain` with credentials and spot-read the texts;
+ask the instructor about D-25; commit after approval.
+
+### 2026-12-11 - Defence deck on the Ashesi template, Northern reliability note, HOLD wording (Eugene, branch feat/react-app)
+**What we did:** Built `reports/PriceWise_Ghana_Defence.pptx` (15 slides, Ashesi template) from Bernard's deck
+(#41) with `scripts/build_defence_deck.py`: one story from data to deployment, presenters in consecutive blocks
+(Perfect, Bernard, Henry, Eugene) marked by a small "Presented by" tab, plain-language speaker notes. Added an
+in-app reliability note for Northern markets (Bolga, Tamale, Wa), driven by `fairness.NORTHERN_REGIONS`, as a
+shipped fairness mitigation. Changed the HOLD subtitle from "Better price expected next month" (contradicted the
+flat forecast and the holding-loss line) to "Real chance of a big price jump, if storing is cheap".
+**Challenges:** Bernard's deck had one number with no source in the repo (+2.9 AUC points from seasonality).
+**Resolution:** Every slide number re-checked against `reports/*.md`; the unsourced one was dropped. Fairness
+slide uses the bootstrap CIs from PR #42.
+**Evidence:** deck passes `validate.py`; rendered through PowerPoint and checked slide by slide;
+`pytest tests/test_explain.py tests/test_api.py` 10 passed; vitest 14 passed; ruff clean.
+**Next:** Team reads their speaker notes; merge #42 and #37 after the defence.
 ### 2026-12-10 - Data decisions closed and report sections 1-3 (Perfect, branch feat/data-decisions)
-**What we did:** Resolved issue #11. D-24 keeps the 2.39 kg-per-tuber yam estimate and keeps
-flagging the rows; D-25 keeps the suspect 2023 values in the data, flagged and reported, instead of
+**What we did:** Resolved issue #11. D-26 keeps the 2.39 kg-per-tuber yam estimate and keeps
+flagging the rows; D-27 keeps the suspect 2023 values in the data, flagged and reported, instead of
 excluding them. Updated the datasheet, data note and the data sections of `reports/report.md`
 (sections 1-3 written; section 9 pre-filled from `reports/holdout.md` for Henry to check). Lesson 12.
 **Challenges:** D-7 had been proposed as "exclude", but the sealed final year was scored on 9 Dec
@@ -472,9 +656,12 @@ with the data unchanged, and a later audit (`reports/monitoring.md`) shows exclu
 the final-year MAE from 1.422 to 1.088 on a smaller set of 141 rows.
 **How we resolved it:** Kept the data and decided on cleaning grounds, not on that gain; the audit
 is cited as evidence only. The report shows the final-year result as scored.
-**Decisions made:** D-24, D-25 (owner agreed 2026-12-10; team vote pending).
+**Decisions made:** D-26, D-27 (owner agreed 2026-12-10; team vote pending).
+**Merge note (2026-12-11):** `main` moved while the PR was open and Eugene had already used D-24, D-25
+and lesson 12, so these decisions are numbered D-26 and D-27 and the lesson is 16. Both sides of
+every conflict were kept.
 **Evidence:** `reports/v2_experiments.md` section 1 (yam sweep within 0.004 GHS/kg of last value),
 `reports/monitoring.md` section 1, `docs/decision_log.md`. Documentation only; no code changed.
-**Next:** team votes on D-24 and D-25; Perfect's contribution statement; teammates write report
+**Next:** team votes on D-26 and D-27; Perfect's contribution statement; teammates write report
 sections 4 to 8 and 10; slides.
 

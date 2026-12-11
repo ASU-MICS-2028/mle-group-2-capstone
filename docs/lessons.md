@@ -18,7 +18,7 @@ bottom. The history of what we did is in `../JOURNEY.md`; decisions are in `deci
 | 9 | 2026-12-06 | The app | `predict.py`, `app/app.py` | yes |
 | 10 | 2026-12-06 | The datasheet | `docs/datasheet.md`, `data/README.md` | yes |
 | 11 | 2026-12-09 | Price ranges and honest chances | `intervals.py` | yes |
-| 12 | 2026-12-10 | Closing the data decisions | `docs/decision_log.md` D-24, D-25 | yes |
+| 16 | 2026-12-10 | Closing the data decisions | `docs/decision_log.md` D-26, D-27 | yes |
 
 ---
 
@@ -252,7 +252,74 @@ Results, 1,346 walk-forward decisions (maize, local rice, yam), GHS per 100-kg b
 - Likely question: "Why are the ranges so wide?" Because next month's price is genuinely hard to
   predict: our best models barely beat repeating this month's price. A narrow range would be a lie.
 
-## Lesson 12 - Closing the data decisions (2026-12-10)
+## Lesson 12 - Is the gap real? Bootstrap confidence intervals (2026-12-10)
+- **The question:** the fairness audit shows the Sell/Hold warning catches fewer price rises in
+  the North than in the South/Middle. But the North has only 3 retained markets. With that little
+  data, a gap can appear by luck. How sure are we that it is real?
+- **What a bootstrap does:** pretend our data is the whole world, draw a new "fake sample" from it
+  many times (2,000 here), recompute the gap each time, and look at how much it moves. The middle
+  95% of those gaps is the 95% confidence interval (CI).
+- **Why whole series, not single months:** one market's maize price this month and next month are
+  close, so its months are not independent facts. If we drew single months we would act as if we
+  had hundreds of independent Northern data points, and the interval would look falsely narrow. So
+  we draw whole crop-market series (all their months together), separately in each zone.
+- **How to read it:** if the interval does not contain 0, the gap is unlikely to be luck alone. If
+  it contains 0, we cannot tell; that is *not* proof the model is fair, only that we lack data.
+- **Where:** `src/pricewise/fairness.py` (`series_bootstrap`, `gap_table`), section 7 and the
+  "Interpretation & mitigations" section of `reports/fairness.md`, tests in
+  `tests/test_fairness_bootstrap.py`.
+- Say it: "We re-drew whole markets 2,000 times to see how much the North-South gap wobbles. If
+  the wobble never crosses zero, the gap is real in our data."
+- Likely question: "Why not just set a lower threshold for the North?" Because a threshold tuned
+  on a handful of Northern series would fit noise, and catching more rises also means more false
+  holds, where a farmer stores a bag and loses money. We need more Northern data first.
+
+## Lesson 13 - Your own break-even: when is holding worth it? (2026-12-10, D-24)
+
+- **Idea:** holding a bag for a month costs a fixed share of its value (storage + spoilage +
+  waiting for cash), say 8%. It only pays if prices rise enough often enough.
+- **The rule in the app:** hold if (chance of a >10% rise) x (how big rises usually are) is
+  bigger than your monthly cost. "How big rises usually are" is measured from past months that
+  did rise more than 10%, development years only (maize: about 22%).
+- **Example:** chance 16%, typical rise 22% -> expected gain 0.16 x 0.22 = 3.5% of the bag.
+  Cost 8% -> sell. You would need about a 36% chance (0.08 / 0.22) before holding pays.
+- **Why it is only "your estimate":** the model's official advice uses a threshold chosen to
+  minimise real past losses (D-17). This simpler rule lets a farmer plug in their own costs
+  on the phone, offline, but it ignores small moves under 10%.
+- Say it: "Enter your own costs and the app tells you how likely a rise must be before storing pays."
+
+## Lesson 14 - One small cached request (2026-12-10)
+
+- **The idea:** a farmer's phone on a weak network should download the app's data once and then
+  only ask "has anything changed?". The server builds all advice once when it starts and keeps it
+  in memory, so every request is instant.
+- **ETag:** a fingerprint of the data. The phone sends it back; if it still matches, the server
+  answers "304 Not Modified" with no body, so nothing is downloaded again.
+- **Gzip:** the data is squeezed before sending; on our local test it went from about 31 KB to
+  about 5 KB.
+- **One service:** the same server hosts the web app and the data, so the browser never needs
+  cross-site (CORS) permission.
+- Say it: "The app makes one request. After the first time, checking for new advice costs almost
+  nothing, which matters on rural mobile data."
+
+## Lesson 15 - Letting an LLM explain without letting it invent numbers (2026-12-11, D-25)
+
+- **The problem:** "21% chance of >10% rise, 80% range GHS 1,419-1,554" is exact but hard to read
+  for many farmers. A language model writes friendlier sentences, but it can also make up a
+  number that sounds right.
+- **The rule:** the model (LightGBM) still makes every prediction. The LLM only re-words the
+  numbers we give it, once, offline, before the app is built. The phone never talks to an LLM.
+- **The check:** a small program reads every number in the text and accepts it only if the app
+  already shows that number for that crop and market (price now, likely price, percentages,
+  numbers in the reasons, the dates). The "hold / sell" in the answer must match the model's.
+  Spelled-out amounts like "twenty" are rejected too. One failure and the text is thrown away.
+- **The safety net:** a plain template ("Sell now. ... A bag sells for about GHS 556 now.")
+  built from the same numbers. It passes the same check, so the app always has a safe text.
+- **Honesty:** texts written with AI say so in the app ("Written with AI, checked against the numbers").
+- Say it: "The AI is a translator, not a forecaster. A program checks every number it writes
+  against our model's output, and if anything is off we use a fixed sentence instead."
+
+## Lesson 16 - Closing the data decisions (2026-12-10)
 - **The two open questions.** D-6: yam is sold by the tuber and nobody told us what a tuber
   weighs, so we estimated 2.39 kg. D-7: some 2023 cassava and rice prices look wrong.
 - **D-6 answer: keep the estimate, say it is one.** We tried 1.93, 2.39 and 4.54 kg, and dropping

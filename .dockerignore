@@ -1,0 +1,10 @@
+.git
+.venv
+**/node_modules
+**/__pycache__
+web/dist
+data/raw
+data/processed
+artifacts
+notebooks
+reports
