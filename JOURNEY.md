@@ -445,6 +445,14 @@ point MAE `0.357` vs `last value 0.358`, DM `p=0.539`, is indistinguishable from
 - Rolling 3-month conformal drift monitor tracked 48 CV months (min `57.0%`, 1 alert).
 **Evidence:** `ruff check src scripts tests` clean; `pytest -q` passes all tests.
 
+### 2026-12-11 - 12-slide capstone defence presentation (Bernard, branch feat/capstone-slides)
+**What we did:** Wrote `scripts/build_slides.py` to generate
+`reports/PriceWise_Ghana_Capstone_Presentation.pptx` (12 widescreen slides with speaker notes,
+all 9 300-DPI figures, and 3 attributed CC BY-SA 4.0 Wikimedia Commons photos of Ghanaian maize
+and yam farming in `reports/figures/photos/`).
+**Evidence:** `python -m scripts.build_slides` built 12 slides (4.3 MB); `ruff check scripts/build_slides.py` clean.
+**Next:** Final report PDF and 4 individual contribution statements (#20).
+
 ### 2026-12-10 - Farmer-facing app redesign (Eugene, branch feat/farmer-ui)
 **What we did:** Rebuilt `app/app.py` mobile-first for farmers/traders: crop buttons + market picker
 (no sidebar), one colour-coded verdict card (SELL now / HOLD / depends / no advice), money shown in
